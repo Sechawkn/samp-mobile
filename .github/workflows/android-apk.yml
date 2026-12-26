@@ -3,7 +3,7 @@ name: Build debug APK (compile-only)
 # The APK has no proprietary GTA:SA files, so it cannot run the game.
 on:
   push:
-    branches: [build/android-apk]
+    branches: [build/android-apk, feature/indonesian-localization]
   workflow_dispatch:
 
 permissions:

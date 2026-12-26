@@ -27,7 +27,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="模组安装与使用指南"
+                android:text="@string/ui_help_about_01"
                 android:textColor="@color/launcher_accent"
                 android:textSize="@dimen/_9ssp"
                 android:textStyle="bold" />
@@ -54,7 +54,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="游戏操作与常见问题"
+                android:text="@string/ui_help_about_02"
                 android:textColor="@color/launcher_accent"
                 android:textSize="@dimen/_9ssp"
                 android:textStyle="bold" />
@@ -81,7 +81,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="游戏内常用聊天指令"
+                android:text="@string/ui_help_about_03"
                 android:textColor="@color/launcher_accent"
                 android:textSize="@dimen/_9ssp"
                 android:textStyle="bold" />
@@ -90,7 +90,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:text="在游戏内打开聊天输入框即可直接输入以下指令"
+                android:text="@string/ui_help_about_04"
                 android:textColor="@color/launcher_text_dim"
                 android:textSize="@dimen/_7ssp" />
 
@@ -118,7 +118,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="关于客户端"
+                android:text="@string/ui_help_about_05"
                 android:textColor="@color/launcher_accent"
                 android:textSize="@dimen/_9ssp"
                 android:textStyle="bold" />
@@ -139,6 +139,18 @@
                 android:layout_marginTop="@dimen/_4sdp"
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/launcher_text_dim"
+                android:textSize="@dimen/_8ssp" />
+
+            <TextView
+                android:id="@+id/btn_app_language"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/launcher_btn_outline"
+                android:paddingHorizontal="@dimen/_12sdp"
+                android:paddingVertical="@dimen/_6sdp"
+                android:text="@string/language_label"
+                android:textColor="@color/launcher_text"
                 android:textSize="@dimen/_8ssp" />
         </LinearLayout>
 

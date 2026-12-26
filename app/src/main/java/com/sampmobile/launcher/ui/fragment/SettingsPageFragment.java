@@ -46,6 +46,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.joom.paranoid.Obfuscate;
+import com.sampmobile.launcher.ui.AppLanguage;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -466,6 +467,10 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         tv_help_commands = view.findViewById(R.id.tv_help_commands);
         tv_about_version_line = view.findViewById(R.id.tv_about_version_line);
         tv_about_summary = view.findViewById(R.id.tv_about_summary);
+        View btnAppLanguage = view.findViewById(R.id.btn_app_language);
+        if (btnAppLanguage != null) {
+            btnAppLanguage.setOnClickListener(v -> AppLanguage.showPicker(requireContext()));
+        }
 
         // 游戏数据包一键导入
         tv_gamedata_status = view.findViewById(R.id.tv_gamedata_status);

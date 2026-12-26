@@ -32,7 +32,7 @@
             android:layout_marginStart="@dimen/_5sdp"
             android:layout_weight="1"
             android:gravity="center_vertical"
-            android:text="id"
+            android:text="@string/ui_scoreboard_item_01"
             android:textColor="@android:color/white"
             android:textSize="@dimen/_8sdp"
             android:textStyle="bold" />
@@ -43,7 +43,7 @@
             android:layout_height="match_parent"
             android:layout_weight="5"
             android:gravity="center_vertical"
-            android:text="name"
+            android:text="@string/ui_scoreboard_item_02"
             android:textColor="@android:color/white"
             android:textSize="@dimen/_8sdp"
             android:textStyle="bold" />
@@ -55,7 +55,7 @@
             android:layout_weight="3"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_10sdp"
-            android:text="score"
+            android:text="@string/ui_scoreboard_item_03"
             android:textColor="@android:color/white"
             android:textSize="@dimen/_8sdp"
             android:textStyle="bold" />
@@ -67,7 +67,7 @@
             android:layout_weight="2"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_10sdp"
-            android:text="ping"
+            android:text="@string/ui_scoreboard_item_04"
             android:textColor="@android:color/white"
             android:textSize="@dimen/_8sdp"
             android:textStyle="bold" />
