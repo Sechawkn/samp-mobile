@@ -1,0 +1,104 @@
+name: Build debug APK (compile-only)
+
+# The APK has no proprietary GTA:SA files, so it cannot run the game.
+on:
+  push:
+    branches: [build/android-apk]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: gradle/actions/wrapper-validation@v6
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android SDK, NDK and CMake
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0" "ndk;25.1.8937393" "cmake;3.22.1" > /dev/null
+
+      - name: Unit tests and debug APK
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! ./gradlew testDebugUnitTest assembleDebug -PskipGtasaCheck=true --no-daemon --stacktrace 2>&1 | tee build.log; then
+            msg=$(grep -E -A6 '^\* What went wrong|^e: |error:|FAILED|Tests? completed' build.log | head -n 60 | cut -c1-240 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Build failed::$msg"
+            exit 1
+          fi
+
+      - name: Verify debug APK
+        shell: bash
+        run: |
+          set -uo pipefail
+          APK=app/build/outputs/apk/debug/samp.apk
+          PKG=com.sampmobile.launcher
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          fail=0
+          report=""
+          add() { echo "$1 | $2 | $3"; report+="$1 | $2 | $3%0A"; }
+          check() { if eval "$2" >/dev/null 2>&1; then add PASS "$1" "$3"; else add FAIL "$1" "$3"; fail=1; fi; }
+
+          if [ ! -f "$APK" ]; then
+            echo "::error title=APK verification::APK not found: $APK"
+            exit 1
+          fi
+
+          size=$(stat -c %s "$APK")
+          sha=$(sha256sum "$APK" | cut -d' ' -f1)
+          entries=$(unzip -Z1 "$APK" 2>/dev/null)
+          badging=$("$BT/aapt2" dump badging "$APK" 2>&1)
+
+          check "size" '[ "$size" -gt 0 ]' "$size bytes, sha256 $sha"
+          check "zip integrity" 'unzip -tq "$APK"' "unzip -t"
+          check "zip alignment" '"$BT/zipalign" -c 4 "$APK"' "zipalign -c 4"
+          check "signature" '"$BT/apksigner" verify "$APK"' "apksigner verify"
+          for e in classes.dex AndroidManifest.xml resources.arsc assets/monetloader_lib.zip; do
+            check "$e" 'grep -qxF "$e" <<<"$entries"' "entry present"
+          done
+          for abi in arm64-v8a armeabi-v7a; do
+            libs="libSAMPMOBILE.so libSCAnd.so $(cd app/src/main/jniLibs/$abi && ls *.so | tr '\n' ' ')"
+            missing=""
+            for l in $libs; do grep -qxF "lib/$abi/$l" <<<"$entries" || missing+="$l "; done
+            check "native libs $abi" '[ -z "$missing" ]' "$(wc -w <<<"$libs") expected, missing: ${missing:-none}"
+          done
+          check "no proprietary GTA files" '! grep -qE "libGTASA\.so|libImmEmulatorJ\.so|^assets/assetfile\.txt$" <<<"$entries"' "safe for public artifact"
+          check "package name" 'grep -q "^package: name=.$PKG. " <<<"$badging"' "$PKG"
+          check "launcher activity" 'grep -q "^launchable-activity: name=.$PKG\.SplashActivity. " <<<"$badging"' "$PKG.SplashActivity"
+
+          # Informational only: 16 KB page-size readiness of the arm64 libraries
+          tmp=$(mktemp -d)
+          unzip -q "$APK" 'lib/arm64-v8a/*' -d "$tmp"
+          align=""
+          for so in "$tmp"/lib/arm64-v8a/*.so; do
+            a=$(readelf -lW "$so" | awk '$1=="LOAD"{print $NF}' | sort -u | tr '\n' ' ')
+            echo "$(basename "$so") $a"
+            align+="$(basename "$so") $a%0A"
+          done
+
+          echo "::notice title=APK checks::$report"
+          echo "::notice title=arm64 LOAD alignment (info)::$align"
+          if [ "$fail" -ne 0 ]; then
+            echo "::error title=APK verification::One or more checks failed"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: samp-mobile-debug-compile-only
+          path: app/build/outputs/apk/debug/samp.apk
+          if-no-files-found: error
