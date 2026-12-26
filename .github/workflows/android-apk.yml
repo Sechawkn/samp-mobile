@@ -31,6 +31,12 @@ jobs:
           yes | "$SDKM" --licenses > /dev/null
           "$SDKM" "platforms;android-35" "build-tools;35.0.0" "ndk;25.1.8937393" "cmake;3.22.1" > /dev/null
 
+      # Sources include <bass.h> but the file is Bass.h, which fails on case-sensitive
+      # filesystems. Add an alias in the runner only; no source file is changed.
+      - name: Alias bass.h to Bass.h
+        working-directory: app/src/main/cpp/SAMPMOBILE/Deps/Bass
+        run: ln -s Bass.h bass.h
+
       - name: Unit tests and debug APK
         shell: bash
         run: |
