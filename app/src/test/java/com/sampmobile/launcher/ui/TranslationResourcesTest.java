@@ -19,11 +19,11 @@ import javax.xml.parsers.DocumentBuilderFactory;
 
 /** Every translatable string must exist in all languages with the same placeholders. */
 public class TranslationResourcesTest {
-    private static final Pattern PLACEHOLDER = Pattern.compile("%\\d+\\$[a-zA-Z]");
+    private static final Pattern PLACEHOLDER = Pattern.compile("%(\\d+\\$)?(\\.\\d+)?[a-zA-Z%]");
 
     private static Map<String, List<String>> read(String dir) throws Exception {
         Map<String, List<String>> result = new TreeMap<>();
-        for (String file : new String[]{"strings.xml", "strings_ui.xml"}) {
+        for (String file : new String[]{"strings.xml", "strings_ui.xml", "strings_java.xml"}) {
             NodeList nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder()
                     .parse(new File("src/main/res/" + dir + "/" + file))
                     .getElementsByTagName("string");

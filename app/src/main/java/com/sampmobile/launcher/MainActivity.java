@@ -1,5 +1,6 @@
 package com.sampmobile.launcher;
 
+import com.sampmobile.launcher.utils.Tr;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -138,15 +139,15 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         if (isFinishing() || isDestroyed()) {
             return false;
         }
-        StringBuilder msg = new StringBuilder("未检测到完整游戏数据包（缺少 ");
-        msg.append(String.join("、", missing));
-        msg.append("）。\n\n请先使用 tools/build_gamedata.py 生成 gamedata.zip 传到手机任意位置，然后点击下方一键导入。");
+        StringBuilder msg = new StringBuilder(Tr.s(R.string.java_main_activity_011, "未检测到完整游戏数据包（缺少 "));
+        msg.append(String.join(Tr.s(R.string.java_main_activity_012, "、"), missing));
+        msg.append(Tr.s(R.string.java_main_activity_013, "）。\n\n请先使用 tools/build_gamedata.py 生成 gamedata.zip 传到手机任意位置，然后点击下方一键导入。"));
         new AlertDialog.Builder(this)
-                .setTitle("缺少游戏数据包")
+                .setTitle(Tr.s(R.string.java_main_activity_014, "缺少游戏数据包"))
                 .setMessage(msg.toString())
-                .setPositiveButton("一键导入 .zip", (d, w) ->
+                .setPositiveButton(Tr.s(R.string.java_main_activity_015, "一键导入 .zip"), (d, w) ->
                         gameDataZipPicker.launch(new String[]{"application/zip", "application/octet-stream", "*/*"}))
-                .setNegativeButton("取消", null)
+                .setNegativeButton(Tr.s(R.string.java_main_activity_016, "取消"), null)
                 .show();
         return false;
     }

@@ -1,5 +1,6 @@
 package com.sampmobile.launcher.utils;
 
+import com.sampmobile.launcher.R;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
@@ -118,7 +119,7 @@ public class ModManager {
     }
 
     public static String getProcessAbiLabel() {
-        return is64BitProcess() ? "64位 (arm64-v8a)" : "32位 (armeabi-v7a)";
+        return is64BitProcess() ? Tr.s(R.string.java_mod_manager_376, "64位 (arm64-v8a)") : Tr.s(R.string.java_mod_manager_377, "32位 (armeabi-v7a)");
     }
 
     public static File getGameFilesDir(Context ctx) {
@@ -208,7 +209,7 @@ public class ModManager {
 
     public static ElfInfo inspectElfAbi(File file) {
         ElfInfo info = new ElfInfo();
-        info.abiName = "非 ELF 文件";
+        info.abiName = Tr.s(R.string.java_mod_manager_378, "非 ELF 文件");
         if (file == null || !file.isFile() || file.length() < 20) {
             return info;
         }
@@ -227,14 +228,14 @@ public class ModManager {
         info.valid = true;
         if (eiClass == 2 && eMachine == 183) { // ELFCLASS64 + EM_AARCH64
             info.is64Bit = true;
-            info.abiName = "64位 (arm64-v8a)";
+            info.abiName = Tr.s(R.string.java_mod_manager_376, "64位 (arm64-v8a)");
             info.matchesProcess = is64BitProcess();
         } else if (eiClass == 1 && eMachine == 40) { // ELFCLASS32 + EM_ARM
             info.is64Bit = false;
-            info.abiName = "32位 (armeabi-v7a)";
+            info.abiName = Tr.s(R.string.java_mod_manager_377, "32位 (armeabi-v7a)");
             info.matchesProcess = !is64BitProcess();
         } else {
-            info.abiName = "不兼容架构 (machine=" + eMachine + ")";
+            info.abiName = Tr.s(R.string.java_mod_manager_379, "不兼容架构 (machine=") + eMachine + ")";
             info.matchesProcess = false;
         }
         return info;
@@ -558,7 +559,7 @@ public class ModManager {
             destRoot = new File(getModLoaderDir(ctx), folderName + "_" + (suffix++));
         }
         if (!destRoot.mkdirs()) {
-            throw new IOException("无法创建目录: " + destRoot.getName());
+            throw new IOException(Tr.s(R.string.java_game_data_importer_351, "无法创建目录: ") + destRoot.getName());
         }
 
         String canonicalDest = destRoot.getCanonicalPath() + File.separator;
@@ -568,14 +569,14 @@ public class ModManager {
         final long MAX_ZIP_TOTAL_BYTES = 512L * 1024L * 1024L;
 
         try (InputStream raw = ctx.getContentResolver().openInputStream(uri)) {
-            if (raw == null) throw new IOException("无法读取所选文件");
+            if (raw == null) throw new IOException(Tr.s(R.string.java_mod_manager_380, "无法读取所选文件"));
             try (ZipInputStream zis = new ZipInputStream(raw)) {
                 byte[] buf = new byte[8192];
                 ZipEntry entry;
                 int entryCount = 0;
                 while ((entry = zis.getNextEntry()) != null) {
                     if (++entryCount > MAX_ZIP_ENTRIES) {
-                        throw new IOException("压缩包内条目数超过限制 (" + MAX_ZIP_ENTRIES + ")");
+                        throw new IOException(Tr.s(R.string.java_mod_manager_381, "压缩包内条目数超过限制 (") + MAX_ZIP_ENTRIES + ")");
                     }
                     String entryName = entry.getName().replace('\\', '/');
                     if (entryName.startsWith("/") || entryName.contains("..")) {
@@ -598,7 +599,7 @@ public class ModManager {
                             while ((n = zis.read(buf)) > 0) {
                                 totalExtractedBytes += n;
                                 if (totalExtractedBytes > MAX_ZIP_TOTAL_BYTES) {
-                                    throw new IOException("压缩包解压总大小超过 512 MB 限制");
+                                    throw new IOException(Tr.s(R.string.java_mod_manager_382, "压缩包解压总大小超过 512 MB 限制"));
                                 }
                                 fos.write(buf, 0, n);
                             }
@@ -615,7 +616,7 @@ public class ModManager {
 
         if (extractedFiles == 0) {
             deleteRecursive(destRoot);
-            throw new IOException("压缩包内未找到有效文件");
+            throw new IOException(Tr.s(R.string.java_mod_manager_383, "压缩包内未找到有效文件"));
         }
 
         // Flatten nested non-GTA wrapper folders (e.g. MyHud.zip -> Android/data/com.rockstargames.gtasa/files/texdb/... => texdb/...)
@@ -733,50 +734,50 @@ public class ModManager {
     static List<JPatchOption> buildKnownJPatchCatalog() {
         List<JPatchOption> list = new ArrayList<>();
         // Safe & high-value GTA:SA 2.10 fixes (exact keys from official net.rusjj.jpatch.ini)
-        list.add(new JPatchOption("Gameplay", "Fix210Crash", "修复 2.10 原版随机崩溃",
-                "应用 2.10 引擎崩溃补丁（推荐开启）", true, "1", true));
-        list.add(new JPatchOption("Gameplay", "GetCompositeMatrixFixPossibleCrash", "修复矩阵合成崩溃",
-                "防止模型/骨骼矩阵空指针崩溃", true, "1", true));
-        list.add(new JPatchOption("Gameplay", "FixCollisionAllocatingData", "修复碰撞分配异常",
-                "修复动态碰撞数据分配越界崩溃", true, "1", true));
-        list.add(new JPatchOption("Gameplay", "FixEnterVehicleTasks", "修复上车任务异常",
-                "修复部分情形下上车动作卡住问题", true, "1", true));
-        list.add(new JPatchOption("Gameplay", "FixChassisSwingingHighFPS", "高帧率载具防抖动",
-                "修复 60+ FPS 下车辆底盘剧烈晃动", true, "1", true));
-        list.add(new JPatchOption("Gameplay", "FixVehiclesSpeedHighFPS", "高帧率载具速度修正",
-                "修复高帧率下车辆加速与阻力异常", true, "1", true));
-        list.add(new JPatchOption("Visual", "FixFogWall", "修复雾气背后黑墙",
-                "修复默认着色器下远景雾墙显示异常", true, "1", true));
-        list.add(new JPatchOption("Visual", "FixWheelsRotationSpeed", "高帧率车轮转速修正",
-                "修复高帧率下车轮旋转速度过快", true, "1", true));
-        list.add(new JPatchOption("Visual", "FixGreenTextures", "修复绿色贴图异常",
-                "修复部分 GPU/贴图组合发绿问题", true, "1", true));
-        list.add(new JPatchOption("Visual", "SP_BilinearFilterForPlate", "修复车牌双线性过滤",
-                "提升载具车牌清晰度（SilentPatch）", true, "1", true));
-        list.add(new JPatchOption("Visual", "FixAdjustableSizeLowering", "修复 HUD 缩放偏移",
-                "修复 Adjustable.cfg 自定义 HUD 按钮尺寸偏移", true, "1", true));
-        list.add(new JPatchOption("Visual", "FixXclipseCrash", "修复 Xclipse/Adreno 着色器崩溃",
-                "增强部分新 GPU 驱动下的渲染稳定性", true, "1", true));
+        list.add(new JPatchOption("Gameplay", "Fix210Crash", Tr.s(R.string.java_mod_manager_384, "修复 2.10 原版随机崩溃"),
+                Tr.s(R.string.java_mod_manager_385, "应用 2.10 引擎崩溃补丁（推荐开启）"), true, "1", true));
+        list.add(new JPatchOption("Gameplay", "GetCompositeMatrixFixPossibleCrash", Tr.s(R.string.java_mod_manager_386, "修复矩阵合成崩溃"),
+                Tr.s(R.string.java_mod_manager_387, "防止模型/骨骼矩阵空指针崩溃"), true, "1", true));
+        list.add(new JPatchOption("Gameplay", "FixCollisionAllocatingData", Tr.s(R.string.java_mod_manager_388, "修复碰撞分配异常"),
+                Tr.s(R.string.java_mod_manager_389, "修复动态碰撞数据分配越界崩溃"), true, "1", true));
+        list.add(new JPatchOption("Gameplay", "FixEnterVehicleTasks", Tr.s(R.string.java_mod_manager_390, "修复上车任务异常"),
+                Tr.s(R.string.java_mod_manager_391, "修复部分情形下上车动作卡住问题"), true, "1", true));
+        list.add(new JPatchOption("Gameplay", "FixChassisSwingingHighFPS", Tr.s(R.string.java_mod_manager_392, "高帧率载具防抖动"),
+                Tr.s(R.string.java_mod_manager_393, "修复 60+ FPS 下车辆底盘剧烈晃动"), true, "1", true));
+        list.add(new JPatchOption("Gameplay", "FixVehiclesSpeedHighFPS", Tr.s(R.string.java_mod_manager_394, "高帧率载具速度修正"),
+                Tr.s(R.string.java_mod_manager_395, "修复高帧率下车辆加速与阻力异常"), true, "1", true));
+        list.add(new JPatchOption("Visual", "FixFogWall", Tr.s(R.string.java_mod_manager_396, "修复雾气背后黑墙"),
+                Tr.s(R.string.java_mod_manager_397, "修复默认着色器下远景雾墙显示异常"), true, "1", true));
+        list.add(new JPatchOption("Visual", "FixWheelsRotationSpeed", Tr.s(R.string.java_mod_manager_398, "高帧率车轮转速修正"),
+                Tr.s(R.string.java_mod_manager_399, "修复高帧率下车轮旋转速度过快"), true, "1", true));
+        list.add(new JPatchOption("Visual", "FixGreenTextures", Tr.s(R.string.java_mod_manager_400, "修复绿色贴图异常"),
+                Tr.s(R.string.java_mod_manager_401, "修复部分 GPU/贴图组合发绿问题"), true, "1", true));
+        list.add(new JPatchOption("Visual", "SP_BilinearFilterForPlate", Tr.s(R.string.java_mod_manager_402, "修复车牌双线性过滤"),
+                Tr.s(R.string.java_mod_manager_403, "提升载具车牌清晰度（SilentPatch）"), true, "1", true));
+        list.add(new JPatchOption("Visual", "FixAdjustableSizeLowering", Tr.s(R.string.java_mod_manager_404, "修复 HUD 缩放偏移"),
+                Tr.s(R.string.java_mod_manager_405, "修复 Adjustable.cfg 自定义 HUD 按钮尺寸偏移"), true, "1", true));
+        list.add(new JPatchOption("Visual", "FixXclipseCrash", Tr.s(R.string.java_mod_manager_406, "修复 Xclipse/Adreno 着色器崩溃"),
+                Tr.s(R.string.java_mod_manager_407, "增强部分新 GPU 驱动下的渲染稳定性"), true, "1", true));
 
         // Caution: overlap with SAMPMOBILE hooks/patches — disabled in SA-MP safe preset
-        list.add(new JPatchOption("Gameplay", "MultiTouch4", "JPatch 四指触控补丁 [联机冲突]",
-                "本端已内置 MultiTouch 拦截与 MonetLoader/CLEO 触控路由，建议关闭以免冲突", false, "0", true));
-        list.add(new JPatchOption("Gameplay", "BuffStreamingMem", "JPatch 固定流送扩容 [联机慎用]",
-                "本端已内置 CStreaming×3 扩容，重复开启可能加大内存压力", false, "0", true));
-        list.add(new JPatchOption("Gameplay", "DynamicStreamingMem", "JPatch 动态流送扩容 [联机慎用]",
-                "与本端内置流送内存策略重叠，联机安全预设默认关闭", false, "0", true));
-        list.add(new JPatchOption("Visual", "EnableAnimatedTextures", "JPatch UV 动画补丁 [联机冲突]",
-                "本端已自研 2.10 有界 UVAnim 驱动，建议关闭以免重复 Hook", false, "0", true));
-        list.add(new JPatchOption("Visual", "FixCrosshair", "JPatch 准星修正 [联机冲突]",
-                "本端已内置联机准星 Hook，建议关闭以免冲突", false, "0", true));
-        list.add(new JPatchOption("Gameplay", "ForceLoadDXT", "强制 DXT 贴图格式 [联机冲突]",
-                "本端已自动按实际存在的 texdb 格式加载，开启会导致黑贴图", false, "0", true));
-        list.add(new JPatchOption("Gameplay", "ForceLoadETC", "强制 ETC 贴图格式 [联机冲突]",
-                "本端已自动选择贴图格式，不建议强制覆盖", false, "0", true));
-        list.add(new JPatchOption("Gameplay", "ForceLoadPVR", "强制 PVR 贴图格式 [联机冲突]",
-                "本端已自动选择贴图格式，不建议强制覆盖", false, "0", true));
-        list.add(new JPatchOption("Visual", "AlwaysDrawWantedStars", "常显通缉星级 [联机慎用]",
-                "联机通缉星级由服务端控制，默认关闭", false, "0", true));
+        list.add(new JPatchOption("Gameplay", "MultiTouch4", Tr.s(R.string.java_mod_manager_408, "JPatch 四指触控补丁 [联机冲突]"),
+                Tr.s(R.string.java_mod_manager_409, "本端已内置 MultiTouch 拦截与 MonetLoader/CLEO 触控路由，建议关闭以免冲突"), false, "0", true));
+        list.add(new JPatchOption("Gameplay", "BuffStreamingMem", Tr.s(R.string.java_mod_manager_410, "JPatch 固定流送扩容 [联机慎用]"),
+                Tr.s(R.string.java_mod_manager_411, "本端已内置 CStreaming×3 扩容，重复开启可能加大内存压力"), false, "0", true));
+        list.add(new JPatchOption("Gameplay", "DynamicStreamingMem", Tr.s(R.string.java_mod_manager_412, "JPatch 动态流送扩容 [联机慎用]"),
+                Tr.s(R.string.java_mod_manager_413, "与本端内置流送内存策略重叠，联机安全预设默认关闭"), false, "0", true));
+        list.add(new JPatchOption("Visual", "EnableAnimatedTextures", Tr.s(R.string.java_mod_manager_414, "JPatch UV 动画补丁 [联机冲突]"),
+                Tr.s(R.string.java_mod_manager_415, "本端已自研 2.10 有界 UVAnim 驱动，建议关闭以免重复 Hook"), false, "0", true));
+        list.add(new JPatchOption("Visual", "FixCrosshair", Tr.s(R.string.java_mod_manager_416, "JPatch 准星修正 [联机冲突]"),
+                Tr.s(R.string.java_mod_manager_417, "本端已内置联机准星 Hook，建议关闭以免冲突"), false, "0", true));
+        list.add(new JPatchOption("Gameplay", "ForceLoadDXT", Tr.s(R.string.java_mod_manager_418, "强制 DXT 贴图格式 [联机冲突]"),
+                Tr.s(R.string.java_mod_manager_419, "本端已自动按实际存在的 texdb 格式加载，开启会导致黑贴图"), false, "0", true));
+        list.add(new JPatchOption("Gameplay", "ForceLoadETC", Tr.s(R.string.java_mod_manager_420, "强制 ETC 贴图格式 [联机冲突]"),
+                Tr.s(R.string.java_mod_manager_421, "本端已自动选择贴图格式，不建议强制覆盖"), false, "0", true));
+        list.add(new JPatchOption("Gameplay", "ForceLoadPVR", Tr.s(R.string.java_mod_manager_422, "强制 PVR 贴图格式 [联机冲突]"),
+                Tr.s(R.string.java_mod_manager_421, "本端已自动选择贴图格式，不建议强制覆盖"), false, "0", true));
+        list.add(new JPatchOption("Visual", "AlwaysDrawWantedStars", Tr.s(R.string.java_mod_manager_423, "常显通缉星级 [联机慎用]"),
+                Tr.s(R.string.java_mod_manager_424, "联机通缉星级由服务端控制，默认关闭"), false, "0", true));
         return list;
     }
 
@@ -816,7 +817,7 @@ public class ModManager {
                 if (dupKey) continue;
 
                 boolean isBool = isBooleanLike(v);
-                JPatchOption custom = new JPatchOption(sec, k, k, "来自 " + cfgFile.getName() + " [" + sec + "]", true, v, isBool);
+                JPatchOption custom = new JPatchOption(sec, k, k, Tr.s(R.string.java_mod_manager_425, "来自 ") + cfgFile.getName() + " [" + sec + "]", true, v, isBool);
                 custom.value = v;
                 custom.fromKnownCatalog = false;
                 options.add(custom);
@@ -1030,11 +1031,11 @@ public class ModManager {
         File dest = new File(targetDir, name);
         String canonicalTarget = targetDir.getCanonicalPath() + File.separator;
         if (!dest.getCanonicalPath().startsWith(canonicalTarget)) {
-            throw new IOException("非法文件名: " + name);
+            throw new IOException(Tr.s(R.string.java_mod_manager_426, "非法文件名: ") + name);
         }
         File tmp = new File(targetDir, name + ".importing");
         try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
-            if (in == null) throw new IOException("无法读取所选文件");
+            if (in == null) throw new IOException(Tr.s(R.string.java_mod_manager_380, "无法读取所选文件"));
             try (FileOutputStream out = new FileOutputStream(tmp)) {
                 byte[] buf = new byte[8192];
                 int n;
@@ -1049,7 +1050,7 @@ public class ModManager {
         if (dest.exists()) dest.delete();
         if (!tmp.renameTo(dest)) {
             tmp.delete();
-            throw new IOException("保存文件失败: " + name);
+            throw new IOException(Tr.s(R.string.java_mod_manager_427, "保存文件失败: ") + name);
         }
         return dest;
     }
@@ -1079,12 +1080,12 @@ public class ModManager {
             if (start > 0) {
                 int nl = text.indexOf('\n');
                 if (nl >= 0 && nl + 1 < text.length()) {
-                    text = "... (仅显示末尾日志)\n" + text.substring(nl + 1);
+                    text = Tr.s(R.string.java_mod_manager_428, "... (仅显示末尾日志)\n") + text.substring(nl + 1);
                 }
             }
             return text;
         } catch (IOException e) {
-            return "读取日志失败: " + e.getMessage();
+            return Tr.s(R.string.java_mod_manager_429, "读取日志失败: ") + e.getMessage();
         }
     }
 

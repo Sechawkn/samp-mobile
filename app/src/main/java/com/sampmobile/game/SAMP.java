@@ -1,5 +1,7 @@
 package com.sampmobile.game;
 
+import com.sampmobile.launcher.utils.Tr;
+import com.sampmobile.launcher.R;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
@@ -110,12 +112,12 @@ public class SAMP extends GTASA {
         loadLibraries();
 
         super.onCreate(savedInstanceState);
-        Toast.makeText(this, "SAMP 已启动", Toast.LENGTH_LONG).show();
+        Toast.makeText(this, Tr.s(R.string.java_samp_000, "SAMP 已启动"), Toast.LENGTH_LONG).show();
 
         File extDir = getExternalFilesDir(null);
         if (extDir == null) {
             Log.e(TAG, "External files directory is unavailable!");
-            Toast.makeText(this, "游戏数据存储目录不可用", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, Tr.s(R.string.java_samp_001, "游戏数据存储目录不可用"), Toast.LENGTH_LONG).show();
             finish();
             return;
         }

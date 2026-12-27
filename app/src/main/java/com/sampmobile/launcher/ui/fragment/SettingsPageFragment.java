@@ -1,5 +1,6 @@
 package com.sampmobile.launcher.ui.fragment;
 
+import com.sampmobile.launcher.utils.Tr;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentResolver;
@@ -90,16 +91,16 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     private static final int CAT_LOGS        = 7;
     private static final int CAT_HELP_ABOUT  = 8;
 
-    private static final String[] CATEGORY_TITLES = {
-            "联机",
-            "画面",
-            "镜头",
-            "操作",
-            "音频",
-            "界面与聊天",
-            "截图库",
-            "问题反馈",
-            "帮助与关于"
+    private final String[] CATEGORY_TITLES = {
+            Tr.s(R.string.java_settings_page_fragment_199, "联机"),
+            Tr.s(R.string.java_settings_page_fragment_200, "画面"),
+            Tr.s(R.string.java_settings_page_fragment_201, "镜头"),
+            Tr.s(R.string.java_settings_page_fragment_202, "操作"),
+            Tr.s(R.string.java_settings_page_fragment_203, "音频"),
+            Tr.s(R.string.java_settings_page_fragment_204, "界面与聊天"),
+            Tr.s(R.string.java_settings_page_fragment_205, "截图库"),
+            Tr.s(R.string.java_settings_page_fragment_206, "问题反馈"),
+            Tr.s(R.string.java_settings_page_fragment_207, "帮助与关于")
     };
 
     private int currentCategory = CAT_MULTIPLAYER;
@@ -182,27 +183,27 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
     private static final String[] SAMP_VERSION_ITEMS = {"0.3.7", "0.3.7-R4", "0.3.7-R5", "0.3.DL-R1"};
     private static final String[] CHARSET_ITEMS = {"GBK", "UTF-8", "BIG5", "CP1251"};
-    private static final String[] FPS_ITEMS = {"无限制", "30", "45", "60", "75", "90", "120", "144"};
+    private final String[] FPS_ITEMS = {Tr.s(R.string.java_settings_page_fragment_208, "无限制"), "30", "45", "60", "75", "90", "120", "144"};
     private static final int[] FPS_VALUES = {0, 30, 45, 60, 75, 90, 120, 144};
-    private static final String[] ASPECT_RATIO_ITEMS = {"自动适配屏幕", "16:9 标准宽屏", "20:9 全面屏", "21:9 超宽屏", "16:10 平板比例", "4:3 经典比例"};
-    private static final String[] VISUAL_FX_ITEMS = {"低", "中", "高", "极高"};
-    private static final String[] SHADOWS_ITEMS = {"关闭", "经典", "高级实时"};
-    private static final String[] CAR_REFL_ITEMS = {"关闭", "低", "中", "高"};
-    private static final String[] TRAFFIC_ITEMS = {"稀少", "适中", "密集"};
-    private static final String[] PED_ZOOM_ITEMS = {"近距", "标准", "远距"};
-    private static final String[] VEH_CAM_ITEMS = {"低视角", "高视角"};
-    private static final String[] TARGETING_ITEMS = {"锁定辅助", "自由准星"};
-    private static final String[] STEERING_ITEMS = {"虚拟摇杆", "左右按键", "滑动转向"};
-    private static final String[] LAYOUT_ITEMS = {"经典布局", "双侧自适应"};
-    private static final String[] ACCEL_ITEMS = {"关闭", "轻度", "重度"};
-    private static final String[] RADIO_STATION_ITEMS = {
-            "关闭电台", "Playback FM", "K-Rose", "K-DST", "Bounce FM",
+    private final String[] ASPECT_RATIO_ITEMS = {Tr.s(R.string.java_settings_page_fragment_209, "自动适配屏幕"), Tr.s(R.string.java_settings_page_fragment_210, "16:9 标准宽屏"), Tr.s(R.string.java_settings_page_fragment_211, "20:9 全面屏"), Tr.s(R.string.java_settings_page_fragment_212, "21:9 超宽屏"), Tr.s(R.string.java_settings_page_fragment_213, "16:10 平板比例"), Tr.s(R.string.java_settings_page_fragment_214, "4:3 经典比例")};
+    private final String[] VISUAL_FX_ITEMS = {Tr.s(R.string.java_settings_page_fragment_215, "低"), Tr.s(R.string.java_settings_page_fragment_216, "中"), Tr.s(R.string.java_settings_page_fragment_217, "高"), Tr.s(R.string.java_settings_page_fragment_218, "极高")};
+    private final String[] SHADOWS_ITEMS = {Tr.s(R.string.java_mods_manager_fragment_190, "关闭"), Tr.s(R.string.java_settings_page_fragment_219, "经典"), Tr.s(R.string.java_settings_page_fragment_220, "高级实时")};
+    private final String[] CAR_REFL_ITEMS = {Tr.s(R.string.java_mods_manager_fragment_190, "关闭"), Tr.s(R.string.java_settings_page_fragment_215, "低"), Tr.s(R.string.java_settings_page_fragment_216, "中"), Tr.s(R.string.java_settings_page_fragment_217, "高")};
+    private final String[] TRAFFIC_ITEMS = {Tr.s(R.string.java_settings_page_fragment_221, "稀少"), Tr.s(R.string.java_settings_page_fragment_222, "适中"), Tr.s(R.string.java_settings_page_fragment_223, "密集")};
+    private final String[] PED_ZOOM_ITEMS = {Tr.s(R.string.java_settings_page_fragment_224, "近距"), Tr.s(R.string.java_settings_page_fragment_225, "标准"), Tr.s(R.string.java_settings_page_fragment_226, "远距")};
+    private final String[] VEH_CAM_ITEMS = {Tr.s(R.string.java_settings_page_fragment_227, "低视角"), Tr.s(R.string.java_settings_page_fragment_228, "高视角")};
+    private final String[] TARGETING_ITEMS = {Tr.s(R.string.java_settings_page_fragment_229, "锁定辅助"), Tr.s(R.string.java_settings_page_fragment_230, "自由准星")};
+    private final String[] STEERING_ITEMS = {Tr.s(R.string.java_settings_page_fragment_231, "虚拟摇杆"), Tr.s(R.string.java_settings_page_fragment_232, "左右按键"), Tr.s(R.string.java_settings_page_fragment_233, "滑动转向")};
+    private final String[] LAYOUT_ITEMS = {Tr.s(R.string.java_settings_page_fragment_234, "经典布局"), Tr.s(R.string.java_settings_page_fragment_235, "双侧自适应")};
+    private final String[] ACCEL_ITEMS = {Tr.s(R.string.java_mods_manager_fragment_190, "关闭"), Tr.s(R.string.java_settings_page_fragment_236, "轻度"), Tr.s(R.string.java_settings_page_fragment_237, "重度")};
+    private final String[] RADIO_STATION_ITEMS = {
+            Tr.s(R.string.java_settings_page_fragment_238, "关闭电台"), "Playback FM", "K-Rose", "K-DST", "Bounce FM",
             "SF-UR", "Radio Los Santos", "Radio X", "CSR 103.9",
-            "K-Jah West", "Master Sounds", "WCTR", "自定义音乐"
+            "K-Jah West", "Master Sounds", "WCTR", Tr.s(R.string.java_settings_page_fragment_239, "自定义音乐")
     };
-    private static final String[] VOICE_MIC_MODE_ITEMS = {"按住说话", "点击切换"};
-    private static final String[] CROSSHAIR_STYLE_ITEMS = {"原版经典准星", "精简十字准星", "中心高亮圆点", "十字加圆点", "隐藏准星"};
-    private static final String[] FONT_FAMILY_ITEMS = {"默认中文黑体", "经典西文粗体", "自定义字体"};
+    private final String[] VOICE_MIC_MODE_ITEMS = {Tr.s(R.string.java_settings_page_fragment_240, "按住说话"), Tr.s(R.string.java_settings_page_fragment_241, "点击切换")};
+    private final String[] CROSSHAIR_STYLE_ITEMS = {Tr.s(R.string.java_settings_page_fragment_242, "原版经典准星"), Tr.s(R.string.java_settings_page_fragment_243, "精简十字准星"), Tr.s(R.string.java_settings_page_fragment_244, "中心高亮圆点"), Tr.s(R.string.java_settings_page_fragment_245, "十字加圆点"), Tr.s(R.string.java_settings_page_fragment_246, "隐藏准星")};
+    private final String[] FONT_FAMILY_ITEMS = {Tr.s(R.string.java_settings_page_fragment_247, "默认中文黑体"), Tr.s(R.string.java_settings_page_fragment_248, "经典西文粗体"), Tr.s(R.string.java_settings_page_fragment_249, "自定义字体")};
 
     private static final int[] PANEL_LAYOUTS = {
             R.layout.settings_panel_multiplayer,
@@ -486,9 +487,9 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         if (tv_gamedata_status == null || !isAdded()) return;
         List<String> missing = GameDataImporter.findMissingCoreFiles(requireContext().getExternalFilesDir(null));
         if (missing.isEmpty()) {
-            tv_gamedata_status.setText("状态：游戏数据包已就绪（可随时重新选择 .zip 覆盖导入）");
+            tv_gamedata_status.setText(Tr.s(R.string.java_settings_page_fragment_250, "状态：游戏数据包已就绪（可随时重新选择 .zip 覆盖导入）"));
         } else {
-            tv_gamedata_status.setText("状态：未就绪，缺少 " + String.join("、", missing));
+            tv_gamedata_status.setText(Tr.s(R.string.java_settings_page_fragment_251, "状态：未就绪，缺少 ") + String.join(Tr.s(R.string.java_main_activity_012, "、"), missing));
         }
     }
 
@@ -642,10 +643,10 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         dropdown_ped_cam_zoom.setOnItemClickListener((av, v, i, l) -> savePreference("ped_cam_zoom", i + 1));
 
         // 四档画质预设
-        btn_gfx_preset_low.setOnClickListener(v -> applyGraphicsPreset(0, 0, 0, 60, 40, "省电流畅"));
-        btn_gfx_preset_med.setOnClickListener(v -> applyGraphicsPreset(1, 1, 1, 80, 60, "均衡标准"));
-        btn_gfx_preset_high.setOnClickListener(v -> applyGraphicsPreset(2, 1, 2, 100, 75, "高清画质"));
-        btn_gfx_preset_ultra.setOnClickListener(v -> applyGraphicsPreset(3, 2, 3, 100, 100, "极致画质"));
+        btn_gfx_preset_low.setOnClickListener(v -> applyGraphicsPreset(0, 0, 0, 60, 40, Tr.s(R.string.java_settings_page_fragment_252, "省电流畅")));
+        btn_gfx_preset_med.setOnClickListener(v -> applyGraphicsPreset(1, 1, 1, 80, 60, Tr.s(R.string.java_settings_page_fragment_253, "均衡标准")));
+        btn_gfx_preset_high.setOnClickListener(v -> applyGraphicsPreset(2, 1, 2, 100, 75, Tr.s(R.string.java_settings_page_fragment_254, "高清画质")));
+        btn_gfx_preset_ultra.setOnClickListener(v -> applyGraphicsPreset(3, 2, 3, 100, 100, Tr.s(R.string.java_settings_page_fragment_255, "极致画质")));
 
         // 自定义游戏按键位置 (Change Button Position)
         if (btn_open_hud_editor != null) {
@@ -654,22 +655,22 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                 savePreference("open_hud_edit_on_start", next);
                 updateHudEditorButtonUI();
                 if (next) {
-                    Toast.makeText(requireContext(), "已开启：下次进入游戏将自动打开按键位置调整界面（游戏内也可随时点击底部 HUD 键或输入 /hudedit 打开）", Toast.LENGTH_LONG).show();
+                    Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_256, "已开启：下次进入游戏将自动打开按键位置调整界面（游戏内也可随时点击底部 HUD 键或输入 /hudedit 打开）"), Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(requireContext(), "已取消进服自动打开按键位置调整", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_257, "已取消进服自动打开按键位置调整"), Toast.LENGTH_SHORT).show();
                 }
             });
         }
         if (btn_reset_hud_editor != null) {
             btn_reset_hud_editor.setOnClickListener(v -> {
-                showAlertDialog("确定要删除自定义按键布局文件 (Adjustable.cfg)，恢复 GTA:SA 原版默认按键位置吗？", (d, w) -> {
+                showAlertDialog(Tr.s(R.string.java_settings_page_fragment_258, "确定要删除自定义按键布局文件 (Adjustable.cfg)，恢复 GTA:SA 原版默认按键位置吗？"), (d, w) -> {
                     File adjFile = new File(requireContext().getExternalFilesDir(null), "Adjustable.cfg");
                     if (adjFile.exists()) {
                         adjFile.delete();
                     }
                     savePreference("open_hud_edit_on_start", false);
                     updateHudEditorButtonUI();
-                    Toast.makeText(requireContext(), "已恢复默认游戏按键位置", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_259, "已恢复默认游戏按键位置"), Toast.LENGTH_SHORT).show();
                     d.dismiss();
                 }, (d, w) -> d.dismiss());
             });
@@ -684,19 +685,19 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             savePreference("chat_sizex", 360);
             savePreference("chat_sizey", 110);
             setWidgetsForSettings();
-            Toast.makeText(requireContext(), "聊天窗口布局与字号已恢复默认", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_260, "聊天窗口布局与字号已恢复默认"), Toast.LENGTH_SHORT).show();
         });
 
         // 截图模式切换
         btn_ss_mode_hud.setOnClickListener(v -> {
             savePreference("screenshot_mode", 0);
             updateScreenshotModeUI();
-            Toast.makeText(requireContext(), "已设为：含界面与聊天", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_261, "已设为：含界面与聊天"), Toast.LENGTH_SHORT).show();
         });
         btn_ss_mode_game.setOnClickListener(v -> {
             savePreference("screenshot_mode", 1);
             updateScreenshotModeUI();
-            Toast.makeText(requireContext(), "已设为：仅游戏画面", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_262, "已设为：仅游戏画面"), Toast.LENGTH_SHORT).show();
         });
         view.findViewById(R.id.btn_ss_refresh).setOnClickListener(v -> refreshScreenshotGallery());
         view.findViewById(R.id.btn_ss_clear_all).setOnClickListener(v -> confirmClearScreenshots());
@@ -704,7 +705,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         // 问题反馈操作按钮
         view.findViewById(R.id.btn_log_refresh).setOnClickListener(v -> {
             refreshDiagnosticStatus();
-            Toast.makeText(requireContext(), "运行状态检测已刷新", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_263, "运行状态检测已刷新"), Toast.LENGTH_SHORT).show();
         });
         view.findViewById(R.id.btn_log_copy_report).setOnClickListener(v -> copyDiagnosticReport());
         view.findViewById(R.id.btn_log_share).setOnClickListener(v -> shareDiagnosticLogFile());
@@ -720,7 +721,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     }
 
     private String fpsValueToLabel(int fps) {
-        if (fps <= 0) return "无限制";
+        if (fps <= 0) return Tr.s(R.string.java_settings_page_fragment_208, "无限制");
         return String.valueOf(fps);
     }
 
@@ -783,7 +784,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         savePreference("gta_resolution", res);
         savePreference("gta_draw_distance", dd);
         setWidgetsForSettings();
-        Toast.makeText(requireContext(), "已应用画质预设：" + label, Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_264, "已应用画质预设：") + label, Toast.LENGTH_SHORT).show();
     }
 
     private void updateGraphicsPresetUI() {
@@ -819,8 +820,8 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         int accentColor = LauncherThemeManager.getAccentColor(requireContext());
         btn_open_hud_editor.setBackgroundTintList(ColorStateList.valueOf(accentColor));
         btn_open_hud_editor.setText(scheduled
-                ? "✓ 已预约：下次进入游戏将自动打开按键调整"
-                : "进入游戏时自动打开按键位置调整");
+                ? Tr.s(R.string.java_settings_page_fragment_265, "✓ 已预约：下次进入游戏将自动打开按键调整")
+                : Tr.s(R.string.java_settings_page_fragment_266, "进入游戏时自动打开按键位置调整"));
     }
 
     private void setupSliders() {
@@ -972,7 +973,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
         switchButton.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked && buttonView.isPressed()) {
-                showAlertDialog("开启此选项后，启动器将跳过原始文件完整性检查。若因手工替换数据包导致游戏异常，请关闭此选项。",
+                showAlertDialog(Tr.s(R.string.java_settings_page_fragment_267, "开启此选项后，启动器将跳过原始文件完整性检查。若因手工替换数据包导致游戏异常，请关闭此选项。"),
                         (dialog, which) -> dialog.dismiss(), (dialog, which) -> {
                             switchButton.setChecked(false);
                             dialog.dismiss();
@@ -983,11 +984,11 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     }
 
     private void setupRestoreButton() {
-        restore_button.setOnClickListener(v -> showAlertDialog("确定要将所有联机、画面、镜头、操作、音频与界面设置恢复为默认值吗？", (dialog, which) -> {
+        restore_button.setOnClickListener(v -> showAlertDialog(Tr.s(R.string.java_settings_page_fragment_268, "确定要将所有联机、画面、镜头、操作、音频与界面设置恢复为默认值吗？"), (dialog, which) -> {
             Utils.restoreSettings(requireContext());
             LauncherThemeManager.setHue(requireContext(), LauncherThemeManager.DEFAULT_HUE);
             setWidgetsForSettings();
-            Toast.makeText(requireContext(), "已恢复全部默认设置", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_269, "已恢复全部默认设置"), Toast.LENGTH_SHORT).show();
             dialog.dismiss();
         }, (dialog, which) -> dialog.dismiss()));
     }
@@ -1146,7 +1147,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                     screenshotAdapter.notifyDataSetChanged();
                     tv_screenshots_empty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
                     tv_screenshots_summary.setText(String.format(Locale.US,
-                            "共 %d 张截图 (%.2f MB) · 点击图片可放大预览或保存到手机相册",
+                            Tr.s(R.string.java_settings_page_fragment_270, "共 %d 张截图 (%.2f MB) · 点击图片可放大预览或保存到手机相册"),
                             list.size(), finalBytes / (1024.0 * 1024.0)));
                 });
             }
@@ -1155,10 +1156,10 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
     private void confirmClearScreenshots() {
         if (screenshotFiles.isEmpty()) {
-            Toast.makeText(requireContext(), "截图库已经是空的", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_271, "截图库已经是空的"), Toast.LENGTH_SHORT).show();
             return;
         }
-        showAlertDialog("确定要清空截图库中的所有 " + screenshotFiles.size() + " 张截图吗？", (d, w) -> {
+        showAlertDialog(Tr.s(R.string.java_settings_page_fragment_272, "确定要清空截图库中的所有 ") + screenshotFiles.size() + Tr.s(R.string.java_settings_page_fragment_273, " 张截图吗？"), (d, w) -> {
             List<File> toDelete = new ArrayList<>(screenshotFiles);
             ioExecutor.execute(() -> {
                 for (File f : toDelete) {
@@ -1169,7 +1170,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                     act.runOnUiThread(() -> {
                         if (!isAdded() || getContext() == null) return;
                         refreshScreenshotGallery();
-                        Toast.makeText(getContext(), "已清空全部截图", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), Tr.s(R.string.java_settings_page_fragment_274, "已清空全部截图"), Toast.LENGTH_SHORT).show();
                     });
                 }
             });
@@ -1205,14 +1206,14 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         boolean isClean = file.getName().contains("_game");
         meta.setText(String.format(Locale.US, "%dx%d  ·  %.0f KB  ·  %s",
                 opts.outWidth, opts.outHeight, file.length() / 1024.0,
-                isClean ? "仅游戏画面" : "含界面与聊天"));
+                isClean ? Tr.s(R.string.java_settings_page_fragment_275, "仅游戏画面") : Tr.s(R.string.java_settings_page_fragment_276, "含界面与聊天")));
         box.addView(meta);
 
         new AlertDialog.Builder(ctx)
                 .setView(box)
-                .setPositiveButton("保存到手机相册", (d, w) -> saveScreenshotToSystemGallery(file))
-                .setNeutralButton("分享截图", (d, w) -> shareFile(file, "image/png", "分享游戏截图"))
-                .setNegativeButton("关闭", (d, w) -> d.dismiss())
+                .setPositiveButton(Tr.s(R.string.java_settings_page_fragment_277, "保存到手机相册"), (d, w) -> saveScreenshotToSystemGallery(file))
+                .setNeutralButton(Tr.s(R.string.java_settings_page_fragment_278, "分享截图"), (d, w) -> shareFile(file, "image/png", Tr.s(R.string.java_settings_page_fragment_279, "分享游戏截图")))
+                .setNegativeButton(Tr.s(R.string.java_mods_manager_fragment_190, "关闭"), (d, w) -> d.dismiss())
                 .show();
     }
 
@@ -1231,11 +1232,11 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                     values.put(MediaStore.Images.Media.IS_PENDING, 1);
                 }
                 Uri uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
-                if (uri == null) throw new Exception("相册写入失败");
+                if (uri == null) throw new Exception(Tr.s(R.string.java_settings_page_fragment_280, "相册写入失败"));
 
                 try (InputStream in = new FileInputStream(file);
                      OutputStream out = resolver.openOutputStream(uri)) {
-                    if (out == null) throw new Exception("相册输出流打开失败");
+                    if (out == null) throw new Exception(Tr.s(R.string.java_settings_page_fragment_281, "相册输出流打开失败"));
                     byte[] buf = new byte[8192];
                     int n;
                     while ((n = in.read(buf)) > 0) {
@@ -1251,7 +1252,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                 if (act != null && isAdded()) {
                     act.runOnUiThread(() -> {
                         if (!isAdded() || getContext() == null) return;
-                        Toast.makeText(getContext(), "已保存到手机相册", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getContext(), Tr.s(R.string.java_settings_page_fragment_282, "已保存到手机相册"), Toast.LENGTH_LONG).show();
                     });
                 }
             } catch (Exception e) {
@@ -1259,7 +1260,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                 if (act != null && isAdded()) {
                     act.runOnUiThread(() -> {
                         if (!isAdded() || getContext() == null) return;
-                        Toast.makeText(getContext(), "保存相册失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), Tr.s(R.string.java_settings_page_fragment_283, "保存相册失败: ") + e.getMessage(), Toast.LENGTH_SHORT).show();
                     });
                 }
             }
@@ -1339,9 +1340,9 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             btnRow.setOrientation(LinearLayout.HORIZONTAL);
             btnRow.setPadding(0, (int) (6 * dp), 0, 0);
 
-            TextView btnSave = makeMiniButton(ctx, "存相册", R.drawable.launcher_btn_outline, R.color.launcher_accent);
-            TextView btnShare = makeMiniButton(ctx, "分享", R.drawable.launcher_btn_outline, R.color.launcher_text);
-            TextView btnDel = makeMiniButton(ctx, "删除", R.drawable.launcher_btn_danger, R.color.launcher_danger);
+            TextView btnSave = makeMiniButton(ctx, Tr.s(R.string.java_settings_page_fragment_284, "存相册"), R.drawable.launcher_btn_outline, R.color.launcher_accent);
+            TextView btnShare = makeMiniButton(ctx, Tr.s(R.string.java_settings_page_fragment_285, "分享"), R.drawable.launcher_btn_outline, R.color.launcher_text);
+            TextView btnDel = makeMiniButton(ctx, Tr.s(R.string.java_mods_manager_fragment_197, "删除"), R.drawable.launcher_btn_danger, R.color.launcher_danger);
 
             btnRow.addView(btnSave);
             btnRow.addView(btnShare);
@@ -1374,19 +1375,19 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             String dateStr = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date(file.lastModified()));
             h.tvTitle.setText(dateStr);
             boolean isClean = file.getName().contains("_game");
-            h.tvBadge.setText(isClean ? "仅游戏画面" : "含界面与聊天");
+            h.tvBadge.setText(isClean ? Tr.s(R.string.java_settings_page_fragment_275, "仅游戏画面") : Tr.s(R.string.java_settings_page_fragment_276, "含界面与聊天"));
             h.tvBadge.setTextColor(accentColor);
             h.btnSave.setTextColor(accentColor);
-            h.tvMeta.setText(String.format(Locale.US, "文件大小：%.0f KB", file.length() / 1024.0));
+            h.tvMeta.setText(String.format(Locale.US, Tr.s(R.string.java_settings_page_fragment_286, "文件大小：%.0f KB"), file.length() / 1024.0));
 
             h.itemView.setOnClickListener(v -> previewScreenshot(file));
             h.ivThumb.setOnClickListener(v -> previewScreenshot(file));
             h.btnSave.setOnClickListener(v -> saveScreenshotToSystemGallery(file));
-            h.btnShare.setOnClickListener(v -> shareFile(file, "image/png", "分享游戏截图"));
+            h.btnShare.setOnClickListener(v -> shareFile(file, "image/png", Tr.s(R.string.java_settings_page_fragment_279, "分享游戏截图")));
             h.btnDelete.setOnClickListener(v -> {
                 file.delete();
                 refreshScreenshotGallery();
-                Toast.makeText(requireContext(), "截图已删除", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_287, "截图已删除"), Toast.LENGTH_SHORT).show();
             });
         }
 
@@ -1429,18 +1430,18 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                 act.runOnUiThread(() -> {
                     if (!isAdded() || getView() == null) return;
                     if (hasCrash) {
-                        tv_diag_status_title.setText("运行诊断状态：检测到历史异常记录");
+                        tv_diag_status_title.setText(Tr.s(R.string.java_settings_page_fragment_288, "运行诊断状态：检测到历史异常记录"));
                         tv_diag_status_desc.setText(String.format(Locale.US,
-                                "系统已在后台自动保存 %d 份运行诊断记录。如您刚遇到闪退或卡顿，可直接点击下方「一键复制故障反馈信息」发送给客服或开发者协助排查。",
+                                Tr.s(R.string.java_settings_page_fragment_289, "系统已在后台自动保存 %d 份运行诊断记录。如您刚遇到闪退或卡顿，可直接点击下方「一键复制故障反馈信息」发送给客服或开发者协助排查。"),
                                 finalLogCount));
                     } else if (finalLogCount > 0) {
-                        tv_diag_status_title.setText("运行诊断状态：正常");
+                        tv_diag_status_title.setText(Tr.s(R.string.java_settings_page_fragment_290, "运行诊断状态：正常"));
                         tv_diag_status_desc.setText(String.format(Locale.US,
-                                "客户端运行环境自检通过，当前已归档 %d 份运行记录，近期未发现崩溃异常。",
+                                Tr.s(R.string.java_settings_page_fragment_291, "客户端运行环境自检通过，当前已归档 %d 份运行记录，近期未发现崩溃异常。"),
                                 finalLogCount));
                     } else {
-                        tv_diag_status_title.setText("运行诊断状态：就绪");
-                        tv_diag_status_desc.setText("当前尚无历史故障记录。进入游戏后系统将在后台自动守护并记录运行状态。");
+                        tv_diag_status_title.setText(Tr.s(R.string.java_settings_page_fragment_292, "运行诊断状态：就绪"));
+                        tv_diag_status_desc.setText(Tr.s(R.string.java_settings_page_fragment_293, "当前尚无历史故障记录。进入游戏后系统将在后台自动守护并记录运行状态。"));
                     }
                 });
             }
@@ -1451,23 +1452,23 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         File baseDir = appCtx.getExternalFilesDir(null);
         File logcatDir = baseDir != null ? new File(baseDir, "logcat") : null;
         StringBuilder sb = new StringBuilder();
-        sb.append("========== SA-MP Mobile 故障反馈诊断信息 ==========\n");
+        sb.append(Tr.s(R.string.java_settings_page_fragment_294, "========== SA-MP Mobile 故障反馈诊断信息 ==========\n"));
         sb.append(buildDeviceSummaryLine(appCtx)).append("\n\n");
 
         File latest = findLatestClientLog(logcatDir);
         if (latest != null && latest.exists()) {
             List<String> crashes = extractCrashAndErrorLines(latest);
             if (!crashes.isEmpty()) {
-                sb.append("--- 异常摘要 (").append(latest.getName()).append(") ---\n");
+                sb.append(Tr.s(R.string.java_settings_page_fragment_295, "--- 异常摘要 (")).append(latest.getName()).append(") ---\n");
                 for (String line : crashes) {
                     sb.append(line).append("\n");
                 }
                 sb.append("\n");
             }
-            sb.append("--- 最近一次客户端运行记录 (").append(latest.getName()).append(") ---\n");
+            sb.append(Tr.s(R.string.java_settings_page_fragment_296, "--- 最近一次客户端运行记录 (")).append(latest.getName()).append(") ---\n");
             sb.append(readFileTail(latest, 160));
         } else {
-            sb.append("尚未生成客户端运行日志记录。\n");
+            sb.append(Tr.s(R.string.java_settings_page_fragment_297, "尚未生成客户端运行日志记录。\n"));
         }
         return sb.toString();
     }
@@ -1482,8 +1483,8 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             if (act != null && isAdded()) {
                 act.runOnUiThread(() -> {
                     if (!isAdded() || getContext() == null) return;
-                    copyTextToClipboard("SA-MP Mobile 故障反馈", report);
-                    Toast.makeText(getContext(), "故障反馈信息已复制到剪贴板，可直接粘贴发送！", Toast.LENGTH_LONG).show();
+                    copyTextToClipboard(Tr.s(R.string.java_settings_page_fragment_298, "SA-MP Mobile 故障反馈"), report);
+                    Toast.makeText(getContext(), Tr.s(R.string.java_settings_page_fragment_299, "故障反馈信息已复制到剪贴板，可直接粘贴发送！"), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -1496,7 +1497,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         ioExecutor.execute(() -> {
             try {
                 File baseDir = appCtx.getExternalFilesDir(null);
-                if (baseDir == null) throw new IllegalStateException("存储目录不可用");
+                if (baseDir == null) throw new IllegalStateException(Tr.s(R.string.java_settings_page_fragment_300, "存储目录不可用"));
                 File dir = new File(baseDir, "logcat");
                 if (!dir.exists()) dir.mkdirs();
                 File reportFile = new File(dir, "SAMP_Feedback_Report.log");
@@ -1508,7 +1509,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                 if (act != null && isAdded()) {
                     act.runOnUiThread(() -> {
                         if (!isAdded() || getContext() == null) return;
-                        shareFile(reportFile, "text/plain", "导出故障反馈日志文件");
+                        shareFile(reportFile, "text/plain", Tr.s(R.string.java_settings_page_fragment_301, "导出故障反馈日志文件"));
                     });
                 }
             } catch (Exception e) {
@@ -1516,7 +1517,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                 if (act != null && isAdded()) {
                     act.runOnUiThread(() -> {
                         if (!isAdded() || getContext() == null) return;
-                        Toast.makeText(getContext(), "导出反馈文件失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), Tr.s(R.string.java_settings_page_fragment_302, "导出反馈文件失败: ") + e.getMessage(), Toast.LENGTH_SHORT).show();
                     });
                 }
             }
@@ -1527,7 +1528,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         Context ctx = getContext();
         if (ctx == null) return;
         final Context appCtx = ctx.getApplicationContext();
-        showAlertDialog("确定要清理所有历史日志缓存文件吗？", (d, w) -> {
+        showAlertDialog(Tr.s(R.string.java_settings_page_fragment_303, "确定要清理所有历史日志缓存文件吗？"), (d, w) -> {
             ioExecutor.execute(() -> {
                 File baseDir = appCtx.getExternalFilesDir(null);
                 File logcatDir = baseDir != null ? new File(baseDir, "logcat") : null;
@@ -1542,7 +1543,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
                     act.runOnUiThread(() -> {
                         if (!isAdded() || getContext() == null) return;
                         refreshDiagnosticStatus();
-                        Toast.makeText(getContext(), "日志缓存已清理", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), Tr.s(R.string.java_settings_page_fragment_304, "日志缓存已清理"), Toast.LENGTH_SHORT).show();
                     });
                 }
             });
@@ -1605,7 +1606,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
     private String buildDeviceSummaryLine(Context appCtx) {
         boolean is64 = android.os.Process.is64Bit();
-        String abi = is64 ? "64位" : "32位";
+        String abi = is64 ? Tr.s(R.string.java_settings_page_fragment_305, "64位") : Tr.s(R.string.java_settings_page_fragment_306, "32位");
         File extDir = appCtx.getExternalFilesDir(null);
         long freeMB = 0;
         if (extDir != null && extDir.exists()) {
@@ -1613,8 +1614,8 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             freeMB = (stat.getAvailableBlocksLong() * stat.getBlockSizeLong()) / (1024 * 1024);
         }
         return String.format(Locale.US,
-                "版本: v%s (%s) | 设备: %s %s | 系统: Android %s | 剩余空间: %d MB\n"
-                + "模组开关: Modloader=%b, AML=%b, JPatch=%b, MonetLoader=%b, CLEO=%b",
+                Tr.s(R.string.java_settings_page_fragment_307, "版本: v%s (%s) | 设备: %s %s | 系统: Android %s | 剩余空间: %d MB\n")
+                + Tr.s(R.string.java_settings_page_fragment_308, "模组开关: Modloader=%b, AML=%b, JPatch=%b, MonetLoader=%b, CLEO=%b"),
                 BuildConfig.VERSION_NAME, abi,
                 Build.MANUFACTURER, Build.MODEL, Build.VERSION.RELEASE, freeMB,
                 settings_prefs.getBoolean("modloader", false),
@@ -1630,52 +1631,52 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
     private void populateHelpAndAbout() {
         tv_help_mods_body.setText(
-                "1. 在哪里开启和管理模组？\n"
-                + "请返回启动器主界面，点击最左侧导航栏的「模组」板块。您可以在模组板块中统一开启或关闭各类加载器，并单独管理每一个模组包与脚本。\n\n"
-                + "2. 如何安装车包、人物皮肤、武器与贴图音效模组？\n"
-                + "客户端支持免打包文件替换。只需将下载好的模组文件夹（内含 .dff 模型、.txd 贴图或音效文件）放入游戏数据目录的 modloader/ 文件夹下，随后在主界面「模组」板块开启资源加载器即可自动生效，不会破坏原始数据包。\n\n"
-                + "3. 如何使用 Lua 辅助脚本与原生扩展插件？\n"
-                + "• Lua 脚本：将 .lua 脚本文件放入 monetloader/ 目录，并在主界面「模组」板块中启用脚本加载器；\n"
-                + "• 原生插件与画质补丁：在主界面「模组」板块中可一键开启扩展插件与引擎修复补丁，点击「画质补丁配置」还可按需开关各项渲染优化。\n\n"
-                + "4. 安装新模组后进游戏闪退怎么办？\n"
-                + "不同模组之间可能存在模型 ID 冲突或旧版脚本不兼容。只需在主界面「模组」板块中暂时关闭最近新增的模组开关，即可立即恢复正常进服；也可在本页「问题反馈」中一键复制故障信息交由开发者排查。");
+                Tr.s(R.string.java_settings_page_fragment_309, "1. 在哪里开启和管理模组？\n")
+                + Tr.s(R.string.java_settings_page_fragment_310, "请返回启动器主界面，点击最左侧导航栏的「模组」板块。您可以在模组板块中统一开启或关闭各类加载器，并单独管理每一个模组包与脚本。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_311, "2. 如何安装车包、人物皮肤、武器与贴图音效模组？\n")
+                + Tr.s(R.string.java_settings_page_fragment_312, "客户端支持免打包文件替换。只需将下载好的模组文件夹（内含 .dff 模型、.txd 贴图或音效文件）放入游戏数据目录的 modloader/ 文件夹下，随后在主界面「模组」板块开启资源加载器即可自动生效，不会破坏原始数据包。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_313, "3. 如何使用 Lua 辅助脚本与原生扩展插件？\n")
+                + Tr.s(R.string.java_settings_page_fragment_314, "• Lua 脚本：将 .lua 脚本文件放入 monetloader/ 目录，并在主界面「模组」板块中启用脚本加载器；\n")
+                + Tr.s(R.string.java_settings_page_fragment_315, "• 原生插件与画质补丁：在主界面「模组」板块中可一键开启扩展插件与引擎修复补丁，点击「画质补丁配置」还可按需开关各项渲染优化。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_316, "4. 安装新模组后进游戏闪退怎么办？\n")
+                + Tr.s(R.string.java_settings_page_fragment_317, "不同模组之间可能存在模型 ID 冲突或旧版脚本不兼容。只需在主界面「模组」板块中暂时关闭最近新增的模组开关，即可立即恢复正常进服；也可在本页「问题反馈」中一键复制故障信息交由开发者排查。"));
 
         tv_help_faq_body.setText(
-                "1. 如何使用自由镜头、调整摇杆大小或自定义游戏按键位置？\n"
-                + "• 自由镜头：在「镜头设置」中开启「自由镜头（镜头不自动回正）」，行走或驾车时镜头将始终停留在您旋转到的方向；\n"
-                + "• 分段灵敏度：在「镜头设置」中可分别调节步行、载具与开镜瞄准时的独立镜头灵敏度；\n"
-                + "• 自定义按键位置：在「操作设置」中点击「进入游戏时自动打开按键位置调整」（或在游戏内展开底部快捷栏点击 HUD 键 / 输入 /hudedit），即可像单机版一样自由拖拽和缩放屏幕按键。\n\n"
-                + "2. 步战时如何切换视角远近、开镜瞄准、格挡或乘坐副驾驶？\n"
-                + "• 切换视角：点击游戏画面右上角的镜头图标即可在近距、标准、远距视角间切换，也可在「镜头设置」中设定默认距离；\n"
-                + "• 瞄准与射击：持枪时点击右侧独立准星按钮进入瞄准状态，轻点开火键单发点射、按住连续射击；\n"
-                + "• 近战格挡：徒手或持近战武器时按住格挡键即可保持防御姿态；\n"
-                + "• 乘坐副驾驶：靠近载具时点击屏幕右侧出现的 G 键图标，或展开底部功能键盘点击 G。\n\n"
-                + "3. 进入服务器后中文显示为乱码怎么解决？\n"
-                + "在「联机设置」中修改「服务器文字编码」：国内大多数服务器使用 GBK 编码，部分新版服务器使用 UTF-8，港台服务器常使用 BIG5。\n\n"
-                + "4. 如何拍摄不含聊天框和界面按钮的纯净游戏截图？\n"
-                + "在「截图库」中将截图范围设为「仅游戏画面」，或在游戏聊天框直接输入 /ss game，即可拍摄隐藏所有界面与按键的纯净游戏画面。");
+                Tr.s(R.string.java_settings_page_fragment_318, "1. 如何使用自由镜头、调整摇杆大小或自定义游戏按键位置？\n")
+                + Tr.s(R.string.java_settings_page_fragment_319, "• 自由镜头：在「镜头设置」中开启「自由镜头（镜头不自动回正）」，行走或驾车时镜头将始终停留在您旋转到的方向；\n")
+                + Tr.s(R.string.java_settings_page_fragment_320, "• 分段灵敏度：在「镜头设置」中可分别调节步行、载具与开镜瞄准时的独立镜头灵敏度；\n")
+                + Tr.s(R.string.java_settings_page_fragment_321, "• 自定义按键位置：在「操作设置」中点击「进入游戏时自动打开按键位置调整」（或在游戏内展开底部快捷栏点击 HUD 键 / 输入 /hudedit），即可像单机版一样自由拖拽和缩放屏幕按键。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_322, "2. 步战时如何切换视角远近、开镜瞄准、格挡或乘坐副驾驶？\n")
+                + Tr.s(R.string.java_settings_page_fragment_323, "• 切换视角：点击游戏画面右上角的镜头图标即可在近距、标准、远距视角间切换，也可在「镜头设置」中设定默认距离；\n")
+                + Tr.s(R.string.java_settings_page_fragment_324, "• 瞄准与射击：持枪时点击右侧独立准星按钮进入瞄准状态，轻点开火键单发点射、按住连续射击；\n")
+                + Tr.s(R.string.java_settings_page_fragment_325, "• 近战格挡：徒手或持近战武器时按住格挡键即可保持防御姿态；\n")
+                + Tr.s(R.string.java_settings_page_fragment_326, "• 乘坐副驾驶：靠近载具时点击屏幕右侧出现的 G 键图标，或展开底部功能键盘点击 G。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_327, "3. 进入服务器后中文显示为乱码怎么解决？\n")
+                + Tr.s(R.string.java_settings_page_fragment_328, "在「联机设置」中修改「服务器文字编码」：国内大多数服务器使用 GBK 编码，部分新版服务器使用 UTF-8，港台服务器常使用 BIG5。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_329, "4. 如何拍摄不含聊天框和界面按钮的纯净游戏截图？\n")
+                + Tr.s(R.string.java_settings_page_fragment_330, "在「截图库」中将截图范围设为「仅游戏画面」，或在游戏聊天框直接输入 /ss game，即可拍摄隐藏所有界面与按键的纯净游戏画面。"));
 
         tv_help_commands.setText(
-                "/ss 或 /screenshot      立即截图（也可点击底部快捷键盘 F8）\n"
-                + "/ss game               强制拍摄一张不含界面与聊天的纯净画面\n"
-                + "/hudedit               打开游戏内触控按键位置与大小编辑器\n"
-                + "/freecam               实时开关自由镜头（镜头不自动回正）\n"
-                + "/headmove              开关角色头部随视角方向转动\n"
-                + "/pagesize [5-20]       修改聊天窗口同时显示的消息行数\n"
-                + "/timestamp             开关聊天消息前方的接收时间显示\n"
-                + "/clearmychat           清空当前聊天窗口的历史消息\n"
-                + "/save [备注]           记录当前人物或车辆坐标\n"
-                + "/dl                    开关周围载具编号与距离坐标显示\n"
-                + "/dw                    开关右侧击杀通报列表\n"
-                + "/q 或 /quit            断开服务器连接并退出游戏");
+                Tr.s(R.string.java_settings_page_fragment_331, "/ss 或 /screenshot      立即截图（也可点击底部快捷键盘 F8）\n")
+                + Tr.s(R.string.java_settings_page_fragment_332, "/ss game               强制拍摄一张不含界面与聊天的纯净画面\n")
+                + Tr.s(R.string.java_settings_page_fragment_333, "/hudedit               打开游戏内触控按键位置与大小编辑器\n")
+                + Tr.s(R.string.java_settings_page_fragment_334, "/freecam               实时开关自由镜头（镜头不自动回正）\n")
+                + Tr.s(R.string.java_settings_page_fragment_335, "/headmove              开关角色头部随视角方向转动\n")
+                + Tr.s(R.string.java_settings_page_fragment_336, "/pagesize [5-20]       修改聊天窗口同时显示的消息行数\n")
+                + Tr.s(R.string.java_settings_page_fragment_337, "/timestamp             开关聊天消息前方的接收时间显示\n")
+                + Tr.s(R.string.java_settings_page_fragment_338, "/clearmychat           清空当前聊天窗口的历史消息\n")
+                + Tr.s(R.string.java_settings_page_fragment_339, "/save [备注]           记录当前人物或车辆坐标\n")
+                + Tr.s(R.string.java_settings_page_fragment_340, "/dl                    开关周围载具编号与距离坐标显示\n")
+                + Tr.s(R.string.java_settings_page_fragment_341, "/dw                    开关右侧击杀通报列表\n")
+                + Tr.s(R.string.java_settings_page_fragment_342, "/q 或 /quit            断开服务器连接并退出游戏"));
 
         tv_about_version_line.setText(String.format(Locale.US,
-                "SA-MP Mobile 移动端联机客户端  ·  版本 v%s",
+                Tr.s(R.string.java_settings_page_fragment_343, "SA-MP Mobile 移动端联机客户端  ·  版本 v%s"),
                 BuildConfig.VERSION_NAME));
 
         tv_about_summary.setText(
-                "专为移动端打造的圣安地列斯多人联机启动器与游戏客户端，全面支持 0.3.7 与 0.3.DL 服务器协议，集成原生画质调节、纯净截图库与模块化扩展支持。\n\n"
-                + "开源致谢：基于 Alyn SA-MP Mobile 二次开发，致谢 AML / MonetLoader / CLEO 等社区开源项目。");
+                Tr.s(R.string.java_settings_page_fragment_344, "专为移动端打造的圣安地列斯多人联机启动器与游戏客户端，全面支持 0.3.7 与 0.3.DL 服务器协议，集成原生画质调节、纯净截图库与模块化扩展支持。\n\n")
+                + Tr.s(R.string.java_settings_page_fragment_345, "开源致谢：基于 Alyn SA-MP Mobile 二次开发，致谢 AML / MonetLoader / CLEO 等社区开源项目。"));
     }
 
     // ════════════════════════════════════════════════════════════════════════
@@ -1684,7 +1685,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
     private void shareFile(File file, String mimeType, String chooserTitle) {
         if (file == null || !file.exists()) {
-            Toast.makeText(requireContext(), "文件不存在", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_346, "文件不存在"), Toast.LENGTH_SHORT).show();
             return;
         }
         try {
@@ -1696,7 +1697,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             startActivity(Intent.createChooser(intent, chooserTitle));
         } catch (Exception e) {
-            Toast.makeText(requireContext(), "分享失败: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), Tr.s(R.string.java_settings_page_fragment_347, "分享失败: ") + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -1722,10 +1723,10 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
     private void showAlertDialog(String message, DialogInterface.OnClickListener positiveListener, DialogInterface.OnClickListener negativeListener) {
         new AlertDialog.Builder(requireActivity())
-                .setTitle("提示")
+                .setTitle(Tr.s(R.string.java_settings_page_fragment_348, "提示"))
                 .setMessage(message)
-                .setPositiveButton("确定", positiveListener)
-                .setNegativeButton("取消", negativeListener)
+                .setPositiveButton(Tr.s(R.string.java_update_activity_033, "确定"), positiveListener)
+                .setNegativeButton(Tr.s(R.string.java_main_activity_016, "取消"), negativeListener)
                 .show();
     }
 }

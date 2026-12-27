@@ -130,8 +130,8 @@ NetGame::NetGame(const char* host, int port, const char* playerName, const char*
 	m_lanMode = false;
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("{FFFFFF}SA-MP {B9C9BF}%s {FFFFFF}Started", Client::sampVersion().c_str());
-		pUI->chat()->addInfoMessage("-> Use /clientcmds for client commands");
+		pUI->chat()->addDebugMessage("{FFFFFF}SA-MP {B9C9BF}%s {FFFFFF}Dimulai", Client::sampVersion().c_str());
+		pUI->chat()->addInfoMessage("-> Ketik /clientcmds untuk melihat perintah klien");
 	}
 }
 
@@ -399,7 +399,7 @@ void NetGame::ShutdownForGameModeRestart()
 	}
 
 	if (pUI) {
-		pUI->chat()->addInfoMessage("The server is restarting..");
+		pUI->chat()->addInfoMessage("Server sedang restart..");
 	}
 }
 
@@ -451,7 +451,7 @@ void NetGame::ProcessConnecting()
 {
 	if ((GetTickCount() - m_lastConnectAttempt) > 1000) {
 		if (pUI) {
-			pUI->chat()->addDebugMessage("Connecting to %s:%d...", m_host, m_port);
+			pUI->chat()->addDebugMessage("Menghubungkan ke %s:%d...", m_host, m_port);
 		}
 
 		m_rakClient->Connect(m_host, m_port, 0, 0, 2);
@@ -564,7 +564,7 @@ void NetGame::Packet_AuthKey(Packet* pkt)
 void NetGame::Packet_ConnectAttemptFailed(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("The server didn't respond. Retrying..");
+		pUI->chat()->addDebugMessage("Server tidak merespons. Mencoba lagi..");
 	}
 
 	if (pAudioStream) {
@@ -581,7 +581,7 @@ void NetGame::Packet_ConnectAttemptFailed(Packet* pkt)
 void NetGame::Packet_NoFreeIncomingConnections(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("The server is full. Retrying..");
+		pUI->chat()->addDebugMessage("Server penuh. Mencoba lagi..");
 	}
 
 	if (Settings::voice()) {
@@ -594,7 +594,7 @@ void NetGame::Packet_NoFreeIncomingConnections(Packet* pkt)
 void NetGame::Packet_DisconnectionNotification(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Server closed the connection.");
+		pUI->chat()->addDebugMessage("Server menutup koneksi.");
 	}
 
 	if (pAudioStream) {
@@ -625,7 +625,7 @@ void NetGame::Packet_ConnectionSucceeded(Packet* pkt)
 	uiChallenge ^= iVersion;
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Connected. Joining the game...");
+		pUI->chat()->addDebugMessage("Terhubung. Masuk ke game...");
 	}
 
 	SetGameState(GAMESTATE_AWAIT_JOIN);
@@ -660,21 +660,21 @@ void NetGame::Packet_ConnectionSucceeded(Packet* pkt)
 void NetGame::Packet_FailedInitializeEncription(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Failed to initialize encryption.");
+		pUI->chat()->addDebugMessage("Gagal menyiapkan enkripsi.");
 	}
 }
 
 void NetGame::Packet_ConnectionBanned(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("You are banned from this server.");
+		pUI->chat()->addDebugMessage("Anda diblokir dari server ini.");
 	}
 }
 
 void NetGame::Packet_InvalidPassword(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Wrong server password.");
+		pUI->chat()->addDebugMessage("Kata sandi server salah.");
 	}
 	m_rakClient->Disconnect(0);
 }
@@ -686,7 +686,7 @@ void NetGame::Packet_ConnectionLost(Packet* pkt)
 	}
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage("Lost connection to the server. Reconnecting..");
+		pUI->chat()->addDebugMessage("Koneksi ke server terputus. Menyambung ulang..");
 	}
 
 	ShutdownForGameModeRestart();

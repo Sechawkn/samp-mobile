@@ -615,7 +615,7 @@ void ScrSetPlayerSkin(RPCParameters* rpcParams)
 		}
 	}
 	else {
-		if (pUI) pUI->chat()->addDebugMessage("Warning: SetPlayerSkin %d isn't a valid ped model.", iModel);
+		if (pUI) pUI->chat()->addDebugMessage("Peringatan: SetPlayerSkin %d bukan model ped yang valid.", iModel);
 	}
 }
 
@@ -856,7 +856,7 @@ void ScrShowTextDraw(RPCParameters* rpcParams)
 		pTextDrawPool->New(wTextDrawID, &textDrawTransmit, szText);
 	}
 	else {
-		if (pUI) pUI->chat()->addInfoMessage("Warning: ignoring large TetDraw size=%u", wTextLength);
+		if (pUI) pUI->chat()->addInfoMessage("Peringatan: TextDraw terlalu besar diabaikan, ukuran=%u", wTextLength);
 	}
 }
 

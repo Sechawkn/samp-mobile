@@ -18,7 +18,7 @@ void EditObject::startEditAttachedObject(int slot)
 
 	CPlayerPed* pPlayerPed = pNetGame->GetPlayerPool()->GetLocalPlayer()->GetPlayerPed();
 	if (!pPlayerPed || !pPlayerPed->IsValidAttach(slot)) {
-		if (pUI) pUI->chat()->addDebugMessage("Invalid attach slot %d", slot);
+		if (pUI) pUI->chat()->addDebugMessage("Slot attach %d tidak valid", slot);
 		return;
 	}
 
@@ -33,7 +33,7 @@ void EditObject::startEditObject(uint16_t objectId)
 
 	CObject* pObject = pNetGame->GetObjectPool()->GetAt(objectId);
 	if (!pObject) {
-		if (pUI) pUI->chat()->addDebugMessage("Invalid object id %d", objectId);
+		if (pUI) pUI->chat()->addDebugMessage("ID object %d tidak valid", objectId);
 		return;
 	}
 
@@ -117,7 +117,7 @@ void EditObject::applyClick(int button, bool state)
 		}
 		pObject = pNetGame->GetObjectPool()->GetAt(EditObject::m_id);
 		if (!pObject || !pObject->m_entity) {
-			if (pUI) pUI->chat()->addDebugMessage("Invalid object id %d", EditObject::m_id);
+			if (pUI) pUI->chat()->addDebugMessage("ID object %d tidak valid", EditObject::m_id);
 			EditObject::cancelEdit();
 			return;
 		}
@@ -309,7 +309,7 @@ void EditObject::applySave()
 			if (pNetGame->GetObjectPool() && EditObject::m_id >= 0) {
 				CObject* pObject = pNetGame->GetObjectPool()->GetAt(EditObject::m_id);
 				if (!pObject || !pObject->m_entity) {
-					if (pUI) pUI->chat()->addDebugMessage("Invalid object id %d", EditObject::m_id);
+					if (pUI) pUI->chat()->addDebugMessage("ID object %d tidak valid", EditObject::m_id);
 				}
 				else {
 					RwMatrix matrix = pObject->m_entity->GetMatrix().ToRwMatrix();

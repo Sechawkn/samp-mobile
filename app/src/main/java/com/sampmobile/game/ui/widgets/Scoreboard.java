@@ -1,5 +1,6 @@
 package com.sampmobile.game.ui.widgets;
 
+import com.sampmobile.launcher.utils.Tr;
 import android.app.Activity;
 import android.util.Log;
 import android.view.View;
@@ -67,14 +68,14 @@ public class Scoreboard {
 
     public void clearStats() {
         scoreboard_server.setText("SAMP");
-        scoreboard_players.setText("玩家: 1000");
+        scoreboard_players.setText(Tr.s(R.string.java_scoreboard_009, "玩家: 1000"));
         playerData.clear();
         scoreboardAdapter.notifyDataSetChanged();
     }
 
     public void setStats(String server, int players) {
         scoreboard_server.setText(server);
-        scoreboard_players.setText("玩家: " + players);
+        scoreboard_players.setText(Tr.s(R.string.java_scoreboard_010, "玩家: ") + players);
     }
 
     public void addPlayer(int id, String name, int score, int ping, String color) {

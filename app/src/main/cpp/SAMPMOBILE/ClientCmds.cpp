@@ -20,7 +20,7 @@ extern AudioStream* pAudioStream;
 void cmdQuit(const std::string& params)
 {
 	if (pUI) {
-		pUI->chat()->addInfoMessage("-> Exiting game...");
+		pUI->chat()->addInfoMessage("-> Keluar dari game...");
 	}
 
 	if (pNetGame) {
@@ -66,7 +66,7 @@ void cmdSave(const std::string& params)
 
 	if (!fileOut) {
 		if (pUI) {
-			pUI->chat()->addInfoMessage("Save failed");
+			pUI->chat()->addInfoMessage("Gagal menyimpan");
 		}
 
 		return;
@@ -93,7 +93,7 @@ void cmdSave(const std::string& params)
 		fclose(fileOut);
 
 		if (pUI) {
-			pUI->chat()->addInfoMessage("-> Successfully saved vehicle position");
+			pUI->chat()->addInfoMessage("-> Posisi kendaraan tersimpan");
 		}
 
 		return;
@@ -113,7 +113,7 @@ void cmdSave(const std::string& params)
 			params.c_str());
 
 	if (pUI) {
-		pUI->chat()->addInfoMessage("-> Successfully saved onfoot position");
+		pUI->chat()->addInfoMessage("-> Posisi karakter tersimpan");
 	}
 
 	fclose(fileOut);
@@ -168,7 +168,7 @@ void cmdFreeCam(const std::string& params)
 	Settings::setFreeCam(!Settings::freeCam());
 	Settings::applyDynamicCameraAndFreeCam();
 	if (pUI) {
-		pUI->chat()->addInfoMessage("-> FreeCamera (自由镜头): %s", Settings::freeCam() ? "ON" : "OFF");
+		pUI->chat()->addInfoMessage("-> FreeCamera (kamera bebas): %s", Settings::freeCam() ? "ON" : "OFF");
 	}
 }
 
@@ -181,18 +181,18 @@ void cmdPageSize(const std::string& params)
 {
 	if (!pUI) return;
 	if (params.empty()) {
-		pUI->chat()->addInfoMessage("-> Usage: /pagesize [5-20] (Current: %d)", Settings::chatstrings());
+		pUI->chat()->addInfoMessage("-> Cara pakai: /pagesize [5-20] (Sekarang: %d)", Settings::chatstrings());
 		return;
 	}
 	int lines = std::atoi(params.c_str());
 	if (lines < 5 || lines > 20) {
-		pUI->chat()->addInfoMessage("-> PageSize must be between 5 and 20 lines");
+		pUI->chat()->addInfoMessage("-> PageSize harus 5 sampai 20 baris");
 		return;
 	}
 	UISettings::setChatStrings(lines);
 	pUI->chat()->setFixedSize(UISettings::chatSize());
 	pUI->chat()->performLayout();
-	pUI->chat()->addInfoMessage("-> Chat PageSize set to %d lines", lines);
+	pUI->chat()->addInfoMessage("-> PageSize chat diatur %d baris", lines);
 }
 
 void cmdScreenshot(const std::string& params)
@@ -211,19 +211,19 @@ void cmdCmds(const std::string& params)
 {
 	if (pUI) {
 		pUI->chat()->addInfoMessage(" ");
-		pUI->chat()->addInfoMessage("Client Commands:");
-		pUI->chat()->addInfoMessage("/quit (/q) -> Exit Game");
-		pUI->chat()->addInfoMessage("/ss (/screenshot) [hud|game] -> Take Screenshot (or F8 key)");
-		pUI->chat()->addInfoMessage("/hudedit -> Open Touch Button Position Editor");
-		pUI->chat()->addInfoMessage("/freecam -> Toggle Free Camera (No Auto-Center)");
-		pUI->chat()->addInfoMessage("/headmove -> Toggle Character Head Rotation");
-		pUI->chat()->addInfoMessage("/pagesize [5-20] -> Change Chat Line Count");
-		pUI->chat()->addInfoMessage("/timestamp -> Toggle Chat Timestamp");
-		pUI->chat()->addInfoMessage("/clearmychat -> Clear Local Chat Window");
-		pUI->chat()->addInfoMessage("/save [note] -> Save Position to SAMP/savedpositions.txt");
-		pUI->chat()->addInfoMessage("/dl -> Toggle 3D Entity Debug Labels");
-		pUI->chat()->addInfoMessage("/dw -> Toggle Death / Kill Window");
-		pUI->chat()->addInfoMessage("/rcon -> Send RCON Command (e.g. /rcon login [pass])");
+		pUI->chat()->addInfoMessage("Perintah Klien:");
+		pUI->chat()->addInfoMessage("/quit (/q) -> Keluar game");
+		pUI->chat()->addInfoMessage("/ss (/screenshot) [hud|game] -> Ambil screenshot (atau tombol F8)");
+		pUI->chat()->addInfoMessage("/hudedit -> Buka editor posisi tombol sentuh");
+		pUI->chat()->addInfoMessage("/freecam -> Kamera bebas nyala/mati");
+		pUI->chat()->addInfoMessage("/headmove -> Gerak kepala karakter nyala/mati");
+		pUI->chat()->addInfoMessage("/pagesize [5-20] -> Ubah jumlah baris chat");
+		pUI->chat()->addInfoMessage("/timestamp -> Waktu chat nyala/mati");
+		pUI->chat()->addInfoMessage("/clearmychat -> Bersihkan chat di layar");
+		pUI->chat()->addInfoMessage("/save [catatan] -> Simpan posisi ke SAMP/savedpositions.txt");
+		pUI->chat()->addInfoMessage("/dl -> Label debug 3D nyala/mati");
+		pUI->chat()->addInfoMessage("/dw -> Daftar kill nyala/mati");
+		pUI->chat()->addInfoMessage("/rcon -> Kirim perintah RCON (mis. /rcon login [pass])");
 		pUI->chat()->addInfoMessage(" ");
 	}
 }
@@ -231,18 +231,18 @@ void cmdCmds(const std::string& params)
 void cmdJetpack(const std::string& params)
 {
 	if (pGame->FindPlayerPed()->IsInVehicle()) {
-		pUI->chat()->addInfoMessage("-> You can't use jetpack while in vehicle");
+		pUI->chat()->addInfoMessage("-> Jetpack tidak bisa dipakai di dalam kendaraan");
 		return;
 	}
 
 	pGame->FindPlayerPed()->StartJetpack();
-	pUI->chat()->addInfoMessage("-> Jetpack started");
+	pUI->chat()->addInfoMessage("-> Jetpack aktif");
 }
 
 void cmdCleo(const std::string& params)
 {
 	if (!CleoEngine::isEnabled()) {
-		if (pUI) pUI->chat()->addInfoMessage("-> CLEO 未开启（请在启动器设置/模组管理中启用 CLEO）");
+		if (pUI) pUI->chat()->addInfoMessage("-> CLEO belum aktif (aktifkan CLEO di pengaturan mod pada launcher)");
 		return;
 	}
 	CleoEngine::toggleMenu();
