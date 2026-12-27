@@ -122,5 +122,5 @@
     <string name="stat_language">Bahasa</string>
     <string name="restore_defaults">Kembalikan bawaan</string>
     <string name="view_logs">Log</string>
-    <string name="language_current">Bahasa: Indonesia</string>
+    <string name="language_system">Ikuti sistem</string>
 </resources>

@@ -8,9 +8,10 @@ public class AppLanguageTest {
     @Test
     public void mapsStoredTagsToDialogRows() {
         assertEquals(0, AppLanguage.indexOf(""));
-        assertEquals(0, AppLanguage.indexOf("id-ID"));
-        assertEquals(0, AppLanguage.indexOf("in"));
-        assertEquals(1, AppLanguage.indexOf("en-US,id"));
-        assertEquals(0, AppLanguage.indexOf("zh-CN"));
+        assertEquals(1, AppLanguage.indexOf("id-ID"));
+        assertEquals(1, AppLanguage.indexOf("in"));
+        assertEquals(2, AppLanguage.indexOf("en-US,id"));
+        assertEquals(3, AppLanguage.indexOf("zh-CN"));
+        assertEquals(0, AppLanguage.indexOf("fr-FR"));
     }
 }
