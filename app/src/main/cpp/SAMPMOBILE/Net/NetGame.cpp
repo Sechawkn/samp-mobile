@@ -131,8 +131,8 @@ NetGame::NetGame(const char* host, int port, const char* playerName, const char*
 	m_lanMode = false;
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("{FFFFFF}SA-MP {B9C9BF}%s {FFFFFF}Dimulai", "{FFFFFF}SA-MP {B9C9BF}%s {FFFFFF}Started"), Client::sampVersion().c_str());
-		pUI->chat()->addInfoMessage(Lang::t("-> Ketik /clientcmds untuk melihat perintah klien", "-> Use /clientcmds for client commands"));
+		pUI->chat()->addDebugMessage(LANG_T("{FFFFFF}SA-MP {B9C9BF}%s {FFFFFF}Dimulai", "{FFFFFF}SA-MP {B9C9BF}%s {FFFFFF}Started"), Client::sampVersion().c_str());
+		pUI->chat()->addInfoMessage(LANG_T("-> Ketik /clientcmds untuk melihat perintah klien", "-> Use /clientcmds for client commands"));
 	}
 }
 
@@ -400,7 +400,7 @@ void NetGame::ShutdownForGameModeRestart()
 	}
 
 	if (pUI) {
-		pUI->chat()->addInfoMessage(Lang::t("Server sedang restart..", "The server is restarting.."));
+		pUI->chat()->addInfoMessage(LANG_T("Server sedang restart..", "The server is restarting.."));
 	}
 }
 
@@ -452,7 +452,7 @@ void NetGame::ProcessConnecting()
 {
 	if ((GetTickCount() - m_lastConnectAttempt) > 1000) {
 		if (pUI) {
-			pUI->chat()->addDebugMessage(Lang::t("Menghubungkan ke %s:%d...", "Connecting to %s:%d..."), m_host, m_port);
+			pUI->chat()->addDebugMessage(LANG_T("Menghubungkan ke %s:%d...", "Connecting to %s:%d..."), m_host, m_port);
 		}
 
 		m_rakClient->Connect(m_host, m_port, 0, 0, 2);
@@ -565,7 +565,7 @@ void NetGame::Packet_AuthKey(Packet* pkt)
 void NetGame::Packet_ConnectAttemptFailed(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Server tidak merespons. Mencoba lagi..", "The server didn't respond. Retrying.."));
+		pUI->chat()->addDebugMessage(LANG_T("Server tidak merespons. Mencoba lagi..", "The server didn't respond. Retrying.."));
 	}
 
 	if (pAudioStream) {
@@ -582,7 +582,7 @@ void NetGame::Packet_ConnectAttemptFailed(Packet* pkt)
 void NetGame::Packet_NoFreeIncomingConnections(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Server penuh. Mencoba lagi..", "The server is full. Retrying.."));
+		pUI->chat()->addDebugMessage(LANG_T("Server penuh. Mencoba lagi..", "The server is full. Retrying.."));
 	}
 
 	if (Settings::voice()) {
@@ -595,7 +595,7 @@ void NetGame::Packet_NoFreeIncomingConnections(Packet* pkt)
 void NetGame::Packet_DisconnectionNotification(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Server menutup koneksi.", "Server closed the connection."));
+		pUI->chat()->addDebugMessage(LANG_T("Server menutup koneksi.", "Server closed the connection."));
 	}
 
 	if (pAudioStream) {
@@ -626,7 +626,7 @@ void NetGame::Packet_ConnectionSucceeded(Packet* pkt)
 	uiChallenge ^= iVersion;
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Terhubung. Masuk ke game...", "Connected. Joining the game..."));
+		pUI->chat()->addDebugMessage(LANG_T("Terhubung. Masuk ke game...", "Connected. Joining the game..."));
 	}
 
 	SetGameState(GAMESTATE_AWAIT_JOIN);
@@ -661,21 +661,21 @@ void NetGame::Packet_ConnectionSucceeded(Packet* pkt)
 void NetGame::Packet_FailedInitializeEncription(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Gagal menyiapkan enkripsi.", "Failed to initialize encryption."));
+		pUI->chat()->addDebugMessage(LANG_T("Gagal menyiapkan enkripsi.", "Failed to initialize encryption."));
 	}
 }
 
 void NetGame::Packet_ConnectionBanned(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Anda diblokir dari server ini.", "You are banned from this server."));
+		pUI->chat()->addDebugMessage(LANG_T("Anda diblokir dari server ini.", "You are banned from this server."));
 	}
 }
 
 void NetGame::Packet_InvalidPassword(Packet* pkt)
 {
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Kata sandi server salah.", "Wrong server password."));
+		pUI->chat()->addDebugMessage(LANG_T("Kata sandi server salah.", "Wrong server password."));
 	}
 	m_rakClient->Disconnect(0);
 }
@@ -687,7 +687,7 @@ void NetGame::Packet_ConnectionLost(Packet* pkt)
 	}
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Koneksi ke server terputus. Menyambung ulang..", "Lost connection to the server. Reconnecting.."));
+		pUI->chat()->addDebugMessage(LANG_T("Koneksi ke server terputus. Menyambung ulang..", "Lost connection to the server. Reconnecting.."));
 	}
 
 	ShutdownForGameModeRestart();

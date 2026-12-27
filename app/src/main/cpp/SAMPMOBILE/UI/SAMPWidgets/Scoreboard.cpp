@@ -102,10 +102,10 @@ void Scoreboard::draw(ImGuiRenderer* renderer)
 	ImGui::TextColored(ImVec4(0.57f, 0.65f, 0.78f, 1.1f), " id");
 	ImGui::SetColumnWidth(-1, size().x * 0.1);
 	ImGui::NextColumn();
-	ImGui::TextColored(ImVec4(0.57f, 0.65f, 0.78f, 1.1f), Lang::t(" nama", " name"));
+	ImGui::TextColored(ImVec4(0.57f, 0.65f, 0.78f, 1.1f), LANG_T(" nama", " name"));
 	ImGui::SetColumnWidth(-1, size().x * 0.45);
 	ImGui::NextColumn();
-	ImGui::TextColored(ImVec4(0.57f, 0.65f, 0.78f, 1.1f), Lang::t(" skor", " score"));
+	ImGui::TextColored(ImVec4(0.57f, 0.65f, 0.78f, 1.1f), LANG_T(" skor", " score"));
 	ImGui::SetColumnWidth(-1, size().x * 0.2);
 	ImGui::NextColumn();
 	ImGui::TextColored(ImVec4(0.57f, 0.65f, 0.78f, 1.1f), " ping");

@@ -139,7 +139,7 @@ void InitGame(RPCParameters* rpcParams)
 	spdlog::info("vehicleFriendlyFire, {}", pNetGame->m_netSet->vehicleFriendlyFire);
 
 	if (pUI) {
-		pUI->chat()->addDebugMessage(Lang::t("Terhubung ke {B9C9BF}%s", "Connected to {B9C9BF}%s"), Encoding::cp2utf(pNetGame->m_hostName).c_str());
+		pUI->chat()->addDebugMessage(LANG_T("Terhubung ke {B9C9BF}%s", "Connected to {B9C9BF}%s"), Encoding::cp2utf(pNetGame->m_hostName).c_str());
 		pUI->voicebutton()->setVisible(Settings::voice() && Settings::voiceMicEnable());
 	}
 
@@ -397,29 +397,29 @@ void ConnectionRejected(RPCParameters* rpcParams)
 	switch (byteRejectReason) {
 		case REJECT_REASON_BAD_VERSION:
 			if (pUI) {
-				pUI->chat()->addInfoMessage(Lang::t("KONEKSI DITOLAK: Versi tidak sesuai.", "CONNECTION REJECTED: Incorrect Version."));
+				pUI->chat()->addInfoMessage(LANG_T("KONEKSI DITOLAK: Versi tidak sesuai.", "CONNECTION REJECTED: Incorrect Version."));
 			}
 
 			break;
 
 		case REJECT_REASON_BAD_NICKNAME:
 			if (pUI) {
-				pUI->chat()->addInfoMessage(Lang::t("KONEKSI DITOLAK: Nickname tidak dapat diterima", "CONNECTION REJECTED: Unacceptable NickName"));
-				pUI->chat()->addInfoMessage(Lang::t("Pilih nickname lain dengan 3-20 karakter", "Please choose another nick between and 3-20 characters"));
-				pUI->chat()->addInfoMessage(Lang::t("Gunakan hanya a-z, A-Z, 0-9", "Please use only a-z, A-Z, 0-9"));
-				pUI->chat()->addInfoMessage(Lang::t("Ketik /quit untuk keluar atau tekan ESC lalu pilih Quit Game", "Use /quit to exit or press ESC and select Quit Game"));
+				pUI->chat()->addInfoMessage(LANG_T("KONEKSI DITOLAK: Nickname tidak dapat diterima", "CONNECTION REJECTED: Unacceptable NickName"));
+				pUI->chat()->addInfoMessage(LANG_T("Pilih nickname lain dengan 3-20 karakter", "Please choose another nick between and 3-20 characters"));
+				pUI->chat()->addInfoMessage(LANG_T("Gunakan hanya a-z, A-Z, 0-9", "Please use only a-z, A-Z, 0-9"));
+				pUI->chat()->addInfoMessage(LANG_T("Ketik /quit untuk keluar atau tekan ESC lalu pilih Quit Game", "Use /quit to exit or press ESC and select Quit Game"));
 			}
 			pNetGame->SetGameState(GAMESTATE_WAIT_CONNECT);
 			break;
 
 		case REJECT_REASON_BAD_MOD:
 			if (pUI) {
-				pUI->chat()->addInfoMessage(Lang::t("KONEKSI DITOLAK: Versi mod tidak cocok.", "CONNECTION REJECTED: Bad mod version."));
+				pUI->chat()->addInfoMessage(LANG_T("KONEKSI DITOLAK: Versi mod tidak cocok.", "CONNECTION REJECTED: Bad mod version."));
 			}
 			break;
 		case REJECT_REASON_BAD_PLAYERID:
 			if (pUI) {
-				pUI->chat()->addInfoMessage(Lang::t("KONEKSI DITOLAK: Tidak ada slot pemain.", "CONNECTION REJECTED: Unable to allocate a player slot."));
+				pUI->chat()->addInfoMessage(LANG_T("KONEKSI DITOLAK: Tidak ada slot pemain.", "CONNECTION REJECTED: Unable to allocate a player slot."));
 			}
 			break;
 	}
@@ -536,7 +536,7 @@ void WorldPlayerAdd(RPCParameters* rpcParams)
 			}
 			else {
 				if (pUI && pUI->chat()) {
-					pUI->chat()->addDebugMessage(Lang::t("Peringatan: Gagal spawn pemain(%u)", "Warning: Couldn't spawn player(%u)"), playerId);
+					pUI->chat()->addDebugMessage(LANG_T("Peringatan: Gagal spawn pemain(%u)", "Warning: Couldn't spawn player(%u)"), playerId);
 				}
 			}
 		}
@@ -1223,7 +1223,7 @@ void EditObject(RPCParameters* rpcParams)
 	// would mutate an unrelated object and send bogus results back
 	if (bPlayerObject) {
 		spdlog::warn("RPC: EditObject - player objects unsupported, ignoring (id {})", objectId);
-		if (pUI && pUI->chat()) pUI->chat()->addDebugMessage(Lang::t("Edit PlayerObject belum didukung", "PlayerObject editing not supported"));
+		if (pUI && pUI->chat()) pUI->chat()->addDebugMessage(LANG_T("Edit PlayerObject belum didukung", "PlayerObject editing not supported"));
 		return;
 	}
 	EditObject::startEditObject(objectId);

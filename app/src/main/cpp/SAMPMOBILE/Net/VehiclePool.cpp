@@ -131,7 +131,7 @@ bool CVehiclePool::New(NEW_VEHICLE* new_veh)
 	if (new_veh->VehicleID >= MAX_VEHICLES) return false;
 
 	if (m_pVehicles[new_veh->VehicleID]) {
-		if (pUI) pUI->chat()->addDebugMessage(Lang::t("Peringatan: kendaraan %u belum dihapus", "Warning: vehicle %u was not deleted"), new_veh->VehicleID);
+		if (pUI) pUI->chat()->addDebugMessage(LANG_T("Peringatan: kendaraan %u belum dihapus", "Warning: vehicle %u was not deleted"), new_veh->VehicleID);
 		Delete(new_veh->VehicleID);
 	}
 

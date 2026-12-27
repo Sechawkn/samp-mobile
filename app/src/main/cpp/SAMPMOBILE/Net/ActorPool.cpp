@@ -26,7 +26,7 @@ void CActorPool::New(NEW_ACTOR* pNewActor)
 	if (pNewActor->ActorID >= MAX_ACTORS) return;
 
 	if (m_pActors[pNewActor->ActorID]) {
-		if (pUI) pUI->chat()->addDebugMessage(Lang::t("Peringatan: actor %u belum dihapus", "Warning: actor %u was not deleted"), pNewActor->ActorID);
+		if (pUI) pUI->chat()->addDebugMessage(LANG_T("Peringatan: actor %u belum dihapus", "Warning: actor %u was not deleted"), pNewActor->ActorID);
 		Delete(pNewActor->ActorID);
 	}
 

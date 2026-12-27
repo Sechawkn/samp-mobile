@@ -125,7 +125,7 @@ void CEntity::SetModelIndex(uint uiModel)
 
 			if (iTryCount > 2000) {
 				if (pUI && pUI->chat()) {
-					pUI->chat()->addDebugMessage(Lang::t("Peringatan: Model %u tidak termuat tepat waktu!", "Warning: Model %u wouldn't load in time!"), uiModel);
+					pUI->chat()->addDebugMessage(LANG_T("Peringatan: Model %u tidak termuat tepat waktu!", "Warning: Model %u wouldn't load in time!"), uiModel);
 				}
 				return;
 			}

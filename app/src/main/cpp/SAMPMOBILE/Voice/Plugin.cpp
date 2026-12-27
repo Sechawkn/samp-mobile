@@ -161,7 +161,7 @@ void Plugin::MainLoop()
 		if (pressed && !s_mutedNoticeShown) {
 			s_mutedNoticeShown = true;
 			if (pUI && pUI->chat()) {
-				pUI->chat()->addInfoMessage(Lang::t("-> Anda sedang di-mute", "-> You are muted"));
+				pUI->chat()->addInfoMessage(LANG_T("-> Anda sedang di-mute", "-> You are muted"));
 			}
 		}
 		else if (!pressed) {

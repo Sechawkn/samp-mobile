@@ -1144,7 +1144,7 @@ void CLocalPlayer::ProcessOnFootWorldBounds()
 
 	if (m_pPlayerPed->EnforceWorldBoundries(pNetGame->m_netSet->worldBounds[0], pNetGame->m_netSet->worldBounds[1], pNetGame->m_netSet->worldBounds[2], pNetGame->m_netSet->worldBounds[3])) {
 		m_pPlayerPed->SetArmedWeapon(0);
-		pGame->DisplayGameText(Lang::t("Tetap di dalam ~r~batas dunia", "Stay within the ~r~world boundries"), 1000, 5);
+		pGame->DisplayGameText(LANG_T("Tetap di dalam ~r~batas dunia", "Stay within the ~r~world boundries"), 1000, 5);
 	}
 }
 
@@ -1164,7 +1164,7 @@ void CLocalPlayer::ProcessInCarWorldBounds()
 						pNetGame->m_netSet->worldBounds[0], pNetGame->m_netSet->worldBounds[1],
 						pNetGame->m_netSet->worldBounds[2],
 						pNetGame->m_netSet->worldBounds[3])) {
-					pGame->DisplayGameText(Lang::t("Tetap di dalam ~r~batas dunia", "Stay within the ~r~world boundries"), 1000, 5);
+					pGame->DisplayGameText(LANG_T("Tetap di dalam ~r~batas dunia", "Stay within the ~r~world boundries"), 1000, 5);
 				}
 			}
 		}

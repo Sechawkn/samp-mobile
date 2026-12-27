@@ -745,8 +745,8 @@ static void CaptureCurrentFramebufferToPng(int mode)
 	std::string fileLabel(filename);
 
 	if (pUI && pUI->chat()) {
-		pUI->chat()->addInfoMessage(Lang::t("-> Screenshot diambil (%s): %s", "-> Screenshot Taken (%s): %s"),
-			mode == 1 ? Lang::t("Hanya game", "Game Only") : "HUD+Chat", filename);
+		pUI->chat()->addInfoMessage(LANG_T("-> Screenshot diambil (%s): %s", "-> Screenshot Taken (%s): %s"),
+			mode == 1 ? LANG_T("Hanya game", "Game Only") : "HUD+Chat", filename);
 	}
 
 	std::thread([pixels = std::move(pixels), w, h, fullPath, fileLabel]() {
@@ -1784,7 +1784,7 @@ DECL_HOOK(int, CRadar_SetCoordBlip, uint32_t BlpType, sa::CVector vecPosition, u
 
 			if (pUI && pUI->chat())
 			{
-				pUI->chat()->addInfoMessage(Lang::t("-> Teleport ke: %.2f %.2f %.2f", "-> Teleported to: %.2f %.2f %.2f"), vecPosition.x, vecPosition.y, vecPosition.z);
+				pUI->chat()->addInfoMessage(LANG_T("-> Teleport ke: %.2f %.2f %.2f", "-> Teleported to: %.2f %.2f %.2f"), vecPosition.x, vecPosition.y, vecPosition.z);
 			}
 		}
 	}

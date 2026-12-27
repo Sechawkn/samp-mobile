@@ -321,9 +321,9 @@ void Client::process()
 			if (pUI) {
 				if (pUI->buttonpanel()) pUI->buttonpanel()->setVisible(false);
 				if (pUI->chat()) {
-					pUI->chat()->addInfoMessage(Lang::t("-> GTA: SA %s dimulai", "-> GTA: SA %s started"), VER_x32 ? "v2.10 (armeabi-v7a)" : "v2.10 (arm64-v8a)");
-					pUI->chat()->addInfoMessage(Lang::t("-> Ketik /j untuk memakai jetpack", "-> Type /j to start jetpack"));
-					pUI->chat()->addInfoMessage(Lang::t("-> Ketuk peta untuk teleport ke mana saja", "-> Click on map to teleport anywhere"));
+					pUI->chat()->addInfoMessage(LANG_T("-> GTA: SA %s dimulai", "-> GTA: SA %s started"), VER_x32 ? "v2.10 (armeabi-v7a)" : "v2.10 (arm64-v8a)");
+					pUI->chat()->addInfoMessage(LANG_T("-> Ketik /j untuk memakai jetpack", "-> Type /j to start jetpack"));
+					pUI->chat()->addInfoMessage(LANG_T("-> Ketuk peta untuk teleport ke mana saja", "-> Click on map to teleport anywhere"));
 				}
 			}
 
