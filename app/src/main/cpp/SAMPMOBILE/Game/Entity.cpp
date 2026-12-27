@@ -3,6 +3,7 @@
 //
 
 #include "Game.h"
+#include "../Lang.h"
 #include "../Net/NetGame.h"
 #include "../UI/UI.h"
 #include "../Client.h"
@@ -124,7 +125,7 @@ void CEntity::SetModelIndex(uint uiModel)
 
 			if (iTryCount > 2000) {
 				if (pUI && pUI->chat()) {
-					pUI->chat()->addDebugMessage("Peringatan: Model %u tidak termuat tepat waktu!", uiModel);
+					pUI->chat()->addDebugMessage(Lang::t("Peringatan: Model %u tidak termuat tepat waktu!", "Warning: Model %u wouldn't load in time!"), uiModel);
 				}
 				return;
 			}

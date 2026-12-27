@@ -1,5 +1,6 @@
 package com.sampmobile.launcher.utils;
 
+import com.sampmobile.launcher.ui.AppLanguage;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -80,6 +81,7 @@ public class Utils {
             JSONObject sObj = new JSONObject();
             jSONObject.getJSONObject("client").put("settings", sObj);
             sObj.put("nick_name", settings_prefs.getString("nick_name", "samp_player"));
+            sObj.put("language", AppLanguage.current(ctx));
             sObj.put("samp_version", settings_prefs.getInt("samp_version", 0));
             sObj.put("game_version", settings_prefs.getInt("game_version", 0));
             sObj.put("new_interface", settings_prefs.getBoolean("new_interface", false));

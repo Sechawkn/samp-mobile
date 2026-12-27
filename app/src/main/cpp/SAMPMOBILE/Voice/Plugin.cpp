@@ -1,4 +1,5 @@
 #include "../Client.h"
+#include "../Lang.h"
 #include "../UI/UI.h"
 
 #include "Plugin.h"
@@ -160,7 +161,7 @@ void Plugin::MainLoop()
 		if (pressed && !s_mutedNoticeShown) {
 			s_mutedNoticeShown = true;
 			if (pUI && pUI->chat()) {
-				pUI->chat()->addInfoMessage("-> Anda sedang di-mute");
+				pUI->chat()->addInfoMessage(Lang::t("-> Anda sedang di-mute", "-> You are muted"));
 			}
 		}
 		else if (!pressed) {

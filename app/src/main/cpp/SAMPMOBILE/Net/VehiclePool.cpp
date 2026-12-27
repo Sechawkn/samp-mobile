@@ -1,4 +1,5 @@
 #include "../Game/Game.h"
+#include "../Lang.h"
 #include "../UI/UI.h"
 #include "NetGame.h"
 #include "../Client.h"
@@ -130,7 +131,7 @@ bool CVehiclePool::New(NEW_VEHICLE* new_veh)
 	if (new_veh->VehicleID >= MAX_VEHICLES) return false;
 
 	if (m_pVehicles[new_veh->VehicleID]) {
-		if (pUI) pUI->chat()->addDebugMessage("Peringatan: kendaraan %u belum dihapus", new_veh->VehicleID);
+		if (pUI) pUI->chat()->addDebugMessage(Lang::t("Peringatan: kendaraan %u belum dihapus", "Warning: vehicle %u was not deleted"), new_veh->VehicleID);
 		Delete(new_veh->VehicleID);
 	}
 

@@ -45,9 +45,9 @@ public class TranslationResourcesTest {
     }
 
     @Test
-    public void indonesianAndChineseMatchEnglish() throws Exception {
-        Map<String, List<String>> english = read("values");
-        assertEquals(english, read("values-in"));
-        assertEquals(english, read("values-zh"));
+    public void englishAndChineseMatchIndonesian() throws Exception {
+        Map<String, List<String>> indonesian = read("values");
+        assertEquals(indonesian, read("values-en"));
+        assertEquals(indonesian, read("values-zh"));
     }
 }

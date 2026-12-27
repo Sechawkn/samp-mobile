@@ -3,6 +3,7 @@
 //
 
 #include "Game.h"
+#include "../Lang.h"
 #include "../Client.h"
 #include "../UI/UI.h"
 #include "../Net/NetGame.h"
@@ -153,7 +154,7 @@ CVehicle::CVehicle(int iType, float fX, float fY, float fZ, float fRotation, boo
 
 		m_pVehicle = ((sa::CTrain*) pCreatedTrain)->pLinkedToForward; // todo check this?
 		if (!m_pVehicle) {
-			if (pUI) pUI->chat()->addDebugMessage("Peringatan: gerbong kereta tidak valid");
+			if (pUI) pUI->chat()->addDebugMessage(Lang::t("Peringatan: gerbong kereta tidak valid", "Warning: bad train carriages"));
 			m_entity = nullptr;
 			m_pVehicle = nullptr;
 			pCreatedTrain = nullptr;

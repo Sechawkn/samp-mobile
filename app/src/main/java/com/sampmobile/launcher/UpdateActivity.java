@@ -1,5 +1,6 @@
 package com.sampmobile.launcher;
 
+import com.sampmobile.launcher.ui.AppLanguage;
 import com.sampmobile.launcher.utils.Tr;
 import android.annotation.SuppressLint;
 import android.content.ComponentName;
@@ -30,6 +31,11 @@ import com.sampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class UpdateActivity extends AppCompatActivity {
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(AppLanguage.wrap(newBase));
+    }
+
     private final Messenger mMessenger = new Messenger(new IncomingHandler());
     private Messenger mService;
     public UpdateMode mUpdateMode = UpdateMode.Undefined;

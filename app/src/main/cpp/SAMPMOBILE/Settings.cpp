@@ -1,4 +1,6 @@
 #include "Settings.h"
+#include "Lang.h"
+#include <cstring>
 #include "Client.h"
 #include "Game/Game.h"
 #include "Enums/WidgetIDs.h"
@@ -113,7 +115,13 @@ bool Settings::m_showbuttonpanel = true;
 bool Settings::m_showscreenshotbtn = true;
 bool Settings::m_gtasubtitles = true;
 bool Settings::m_chatshadow = true;
+bool Settings::m_english = false;     // false = Indonesian
 int Settings::m_screenshotmode = 0;  // 0 = With HUD & Chat, 1 = Game Only
+
+bool Lang::english()
+{
+	return Settings::english();
+}
 
 void Settings::initialize()
 {
@@ -196,6 +204,9 @@ void Settings::initialize()
 	m_sampversion = readIntFrom(s, "samp_version", 0, 0, 3);
 	m_systemkeyboard = readBoolFrom(s, "system_keyboard", true);
 	m_timestamp = readBoolFrom(s, "timestamp", false);
+	char language[8] = "id";
+	readStringFrom(s, "language", language, sizeof(language));
+	m_english = strcmp(language, "en") == 0;
 	m_fastconnect = readBoolFrom(s, "fast_connect", false);
 	m_voice = readBoolFrom(s, "voice_chat", false);
 	m_displayfps = readBoolFrom(s, "display_fps", false);

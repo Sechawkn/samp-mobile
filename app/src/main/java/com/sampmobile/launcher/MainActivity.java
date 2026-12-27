@@ -1,5 +1,6 @@
 package com.sampmobile.launcher;
 
+import com.sampmobile.launcher.ui.AppLanguage;
 import com.sampmobile.launcher.utils.Tr;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -65,6 +66,11 @@ import com.sampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class MainActivity extends AppCompatActivity implements LauncherThemeManager.ThemeListener {
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(AppLanguage.wrap(newBase));
+    }
+
 
     private static final int PAGE_SERVERS = 0;
     private static final int PAGE_MODS = 1;
@@ -198,6 +204,7 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         initButtons();
         LauncherThemeManager.addListener(this);
         onThemeColorChanged(LauncherThemeManager.getAccentColor(this));
+        AppLanguage.dropUnsupportedChoice();
 
         scheduleSettingsPrewarm();
     }

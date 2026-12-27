@@ -1,4 +1,5 @@
 #include "CleoEngine.h"
+#include "../Lang.h"
 
 #include "../Client.h"
 #include "../Settings.h"
@@ -1935,7 +1936,7 @@ void CleoEngine::renderMenu(ImGuiRenderer* renderer, const ImVec2& displaySize)
 	int activeIdx = -1;
 
 	if (g_scriptMenu.active) {
-		title = g_scriptMenu.title.empty() ? "CLEO MENU" : g_scriptMenu.title;
+		title = g_scriptMenu.title.empty() ? Lang::t("MENU CLEO", "CLEO MENU") : g_scriptMenu.title;
 		closeText = g_scriptMenu.closeLabel.empty() ? "CLOSE" : g_scriptMenu.closeLabel;
 		page = g_scriptMenu.page;
 		totalItems = static_cast<int>(g_scriptMenu.items.size());
@@ -1952,9 +1953,9 @@ void CleoEngine::renderMenu(ImGuiRenderer* renderer, const ImVec2& displaySize)
 			if (!s.invokable && s.thread.m_bActive) ++runningAuto;
 		}
 		char hdr[128];
-		snprintf(hdr, sizeof(hdr), "Menu CLEO  (%zu .csi | %zu .csa berjalan)", inv.size(), runningAuto);
+		snprintf(hdr, sizeof(hdr), Lang::t("Menu CLEO  (%zu .csi | %zu .csa berjalan)", "CLEO Menu  (%zu .csi | %zu .csa running)"), inv.size(), runningAuto);
 		title = hdr;
-		closeText = "Tutup";
+		closeText = Lang::t("Tutup", "Close");
 		page = g_builtinMenu.page;
 		totalItems = static_cast<int>(inv.size());
 		int start = page * kMenuItemsPerPage;
@@ -1962,7 +1963,7 @@ void CleoEngine::renderMenu(ImGuiRenderer* renderer, const ImVec2& displaySize)
 		for (int i = start; i < end; ++i) {
 			const CleoScript& sc = g_scripts[inv[i]];
 			std::string label = sc.displayName;
-			if (sc.thread.m_bActive) label += "  [aktif]";
+			if (sc.thread.m_bActive) label += Lang::t("  [aktif]", "  [running]");
 			rows.emplace_back(inv[i], label);
 		}
 	}
@@ -2001,7 +2002,7 @@ void CleoEngine::renderMenu(ImGuiRenderer* renderer, const ImVec2& displaySize)
 	float curY = y1 + headerH + pad * 0.5f;
 	if (rows.empty()) {
 		renderer->drawText(ImVec2(x1 + pad, curY + (rowH - itemFont) * 0.5f), dimText,
-		                   "Tidak ada script .csi (script .csa berjalan otomatis)", true, itemFont * 0.9f);
+		                   Lang::t("Tidak ada script .csi (script .csa berjalan otomatis)", "No .csi scripts found (.csa scripts run automatically)"), true, itemFont * 0.9f);
 		curY += rowH;
 	} else {
 		for (size_t i = 0; i < rows.size(); ++i) {
@@ -2039,9 +2040,9 @@ void CleoEngine::renderMenu(ImGuiRenderer* renderer, const ImVec2& displaySize)
 	};
 
 	const int totalPages = std::max(1, (totalItems + kMenuItemsPerPage - 1) / kMenuItemsPerPage);
-	drawBtn(g_menuPrevRect, "< Mundur", btnBg, page > 0 ? whiteText : dimText);
+	drawBtn(g_menuPrevRect, Lang::t("< Mundur", "< Prev"), btnBg, page > 0 ? whiteText : dimText);
 	char nextLbl[48];
-	snprintf(nextLbl, sizeof(nextLbl), "Lanjut (%d/%d) >", page + 1, totalPages);
+	snprintf(nextLbl, sizeof(nextLbl), Lang::t("Lanjut (%d/%d) >", "Next (%d/%d) >"), page + 1, totalPages);
 	drawBtn(g_menuNextRect, nextLbl, btnBg, (page + 1 < totalPages) ? whiteText : dimText);
 	drawBtn(g_menuCloseRect, closeText, ImColor(135, 34, 34, 235), whiteText);
 }

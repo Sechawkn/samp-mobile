@@ -1,4 +1,5 @@
 #include "../UI/UI.h"
+#include "../Lang.h"
 #include "../Client.h"
 #include "../Game/Game.h"
 #include "../Game/AudioStream.h"
@@ -615,7 +616,7 @@ void ScrSetPlayerSkin(RPCParameters* rpcParams)
 		}
 	}
 	else {
-		if (pUI) pUI->chat()->addDebugMessage("Peringatan: SetPlayerSkin %d bukan model ped yang valid.", iModel);
+		if (pUI) pUI->chat()->addDebugMessage(Lang::t("Peringatan: SetPlayerSkin %d bukan model ped yang valid.", "Warning: SetPlayerSkin %d isn't a valid ped model."), iModel);
 	}
 }
 
@@ -856,7 +857,7 @@ void ScrShowTextDraw(RPCParameters* rpcParams)
 		pTextDrawPool->New(wTextDrawID, &textDrawTransmit, szText);
 	}
 	else {
-		if (pUI) pUI->chat()->addInfoMessage("Peringatan: TextDraw terlalu besar diabaikan, ukuran=%u", wTextLength);
+		if (pUI) pUI->chat()->addInfoMessage(Lang::t("Peringatan: TextDraw terlalu besar diabaikan, ukuran=%u", "Warning: ignoring large TetDraw size=%u"), wTextLength);
 	}
 }
 

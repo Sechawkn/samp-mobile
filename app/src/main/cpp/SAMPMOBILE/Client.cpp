@@ -1,4 +1,5 @@
 #include <atomic>
+#include "Lang.h"
 #include <thread>
 #include <unistd.h>
 #include <sys/syscall.h>
@@ -320,9 +321,9 @@ void Client::process()
 			if (pUI) {
 				if (pUI->buttonpanel()) pUI->buttonpanel()->setVisible(false);
 				if (pUI->chat()) {
-					pUI->chat()->addInfoMessage("-> GTA: SA %s dimulai", VER_x32 ? "v2.10 (armeabi-v7a)" : "v2.10 (arm64-v8a)");
-					pUI->chat()->addInfoMessage("-> Ketik /j untuk memakai jetpack");
-					pUI->chat()->addInfoMessage("-> Ketuk peta untuk teleport ke mana saja");
+					pUI->chat()->addInfoMessage(Lang::t("-> GTA: SA %s dimulai", "-> GTA: SA %s started"), VER_x32 ? "v2.10 (armeabi-v7a)" : "v2.10 (arm64-v8a)");
+					pUI->chat()->addInfoMessage(Lang::t("-> Ketik /j untuk memakai jetpack", "-> Type /j to start jetpack"));
+					pUI->chat()->addInfoMessage(Lang::t("-> Ketuk peta untuk teleport ke mana saja", "-> Click on map to teleport anywhere"));
 				}
 			}
 

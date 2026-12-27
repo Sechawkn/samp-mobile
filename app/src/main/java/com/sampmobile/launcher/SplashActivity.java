@@ -1,5 +1,6 @@
 package com.sampmobile.launcher;
 
+import com.sampmobile.launcher.ui.AppLanguage;
 import com.sampmobile.launcher.utils.Tr;
 import android.Manifest;
 import android.content.ComponentName;
@@ -37,6 +38,11 @@ import com.sampmobile.launcher.utils.Utils;
 
 @Obfuscate
 public class SplashActivity extends AppCompatActivity implements GLSurfaceView.Renderer, EasyPermissions.PermissionCallbacks {
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(AppLanguage.wrap(newBase));
+    }
+
     private static final int PERMISSION_REQUEST_CODE = 1337;
 
     private static String[] getRequiredPermissions() {

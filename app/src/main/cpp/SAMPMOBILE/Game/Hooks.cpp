@@ -1,4 +1,5 @@
 #include <atomic>
+#include "../Lang.h"
 #include <sys/sysinfo.h>
 #include <sys/stat.h>
 #include <EGL/egl.h>
@@ -744,8 +745,8 @@ static void CaptureCurrentFramebufferToPng(int mode)
 	std::string fileLabel(filename);
 
 	if (pUI && pUI->chat()) {
-		pUI->chat()->addInfoMessage("-> Screenshot diambil (%s): %s",
-			mode == 1 ? "Hanya game" : "HUD+Chat", filename);
+		pUI->chat()->addInfoMessage(Lang::t("-> Screenshot diambil (%s): %s", "-> Screenshot Taken (%s): %s"),
+			mode == 1 ? Lang::t("Hanya game", "Game Only") : "HUD+Chat", filename);
 	}
 
 	std::thread([pixels = std::move(pixels), w, h, fullPath, fileLabel]() {
@@ -1783,7 +1784,7 @@ DECL_HOOK(int, CRadar_SetCoordBlip, uint32_t BlpType, sa::CVector vecPosition, u
 
 			if (pUI && pUI->chat())
 			{
-				pUI->chat()->addInfoMessage("-> Teleport ke: %.2f %.2f %.2f", vecPosition.x, vecPosition.y, vecPosition.z);
+				pUI->chat()->addInfoMessage(Lang::t("-> Teleport ke: %.2f %.2f %.2f", "-> Teleported to: %.2f %.2f %.2f"), vecPosition.x, vecPosition.y, vecPosition.z);
 			}
 		}
 	}

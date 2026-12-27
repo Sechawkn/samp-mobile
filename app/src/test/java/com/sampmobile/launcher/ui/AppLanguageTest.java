@@ -6,12 +6,13 @@ import org.junit.Test;
 
 public class AppLanguageTest {
     @Test
-    public void mapsStoredTagsToDialogRows() {
-        assertEquals(0, AppLanguage.indexOf(""));
-        assertEquals(1, AppLanguage.indexOf("id-ID"));
-        assertEquals(1, AppLanguage.indexOf("in"));
-        assertEquals(2, AppLanguage.indexOf("en-US,id"));
-        assertEquals(3, AppLanguage.indexOf("zh-CN"));
-        assertEquals(0, AppLanguage.indexOf("fr-FR"));
+    public void indonesianUnlessEnglishWasChosen() {
+        assertEquals("id", AppLanguage.normalize(""));
+        assertEquals("id", AppLanguage.normalize(null));
+        assertEquals("id", AppLanguage.normalize("id-ID"));
+        assertEquals("id", AppLanguage.normalize("in"));
+        assertEquals("id", AppLanguage.normalize("zh-CN"));
+        assertEquals("en", AppLanguage.normalize("en"));
+        assertEquals("en", AppLanguage.normalize("en-US,id"));
     }
 }

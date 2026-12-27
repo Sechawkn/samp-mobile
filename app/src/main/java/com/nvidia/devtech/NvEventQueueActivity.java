@@ -22,6 +22,7 @@
 package com.nvidia.devtech;
 
 
+import com.sampmobile.launcher.ui.AppLanguage;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
@@ -78,6 +79,11 @@ import javax.microedition.khronos.opengles.GL11;
  */
 @Obfuscate
 public abstract class NvEventQueueActivity extends AppCompatActivity implements SensorEventListener {
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(AppLanguage.wrap(newBase));
+    }
+
 
     protected Handler handler = null;
 

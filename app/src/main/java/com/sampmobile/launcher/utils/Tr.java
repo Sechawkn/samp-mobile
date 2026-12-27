@@ -2,7 +2,7 @@ package com.sampmobile.launcher.utils;
 
 import android.content.Context;
 
-import androidx.core.content.ContextCompat;
+import com.sampmobile.launcher.ui.AppLanguage;
 
 /** Localised strings for code that has no Context at hand. */
 public final class Tr {
@@ -21,6 +21,6 @@ public final class Tr {
      */
     public static String s(int id, String original) {
         Context context = app;
-        return context == null ? original : ContextCompat.getContextForLanguage(context).getString(id);
+        return context == null ? original : AppLanguage.wrap(context).getString(id);
     }
 }

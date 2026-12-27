@@ -32,6 +32,7 @@ public:
 	static bool newinterface() { return m_newinterface; }
 	static bool systemkeyboard() { return m_systemkeyboard; }
 	static bool timestamp() { return m_timestamp; }
+	static bool english() { return m_english; }
 	static bool fastconnect() { return m_fastconnect; }
 	static bool voice() { return m_voice; }
 	static bool displayfps() { return m_displayfps; }
@@ -140,6 +141,7 @@ private:
 	static char m_nick[30];
 	static int m_sampversion;
 	static bool m_newinterface;
+	static bool m_english;
 	static bool m_systemkeyboard;
 	static bool m_timestamp;
 	static bool m_fastconnect;
