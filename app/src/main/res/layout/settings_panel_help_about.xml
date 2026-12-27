@@ -140,18 +140,6 @@
                 android:lineSpacingExtra="4dp"
                 android:textColor="@color/launcher_text_dim"
                 android:textSize="@dimen/_8ssp" />
-
-            <TextView
-                android:id="@+id/btn_app_language"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/launcher_btn_outline"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:paddingVertical="@dimen/_6sdp"
-                android:text="@string/language_label"
-                android:textColor="@color/launcher_text"
-                android:textSize="@dimen/_8ssp" />
         </LinearLayout>
 
     </LinearLayout>

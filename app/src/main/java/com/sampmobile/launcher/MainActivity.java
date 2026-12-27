@@ -198,6 +198,7 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         initButtons();
         LauncherThemeManager.addListener(this);
         onThemeColorChanged(LauncherThemeManager.getAccentColor(this));
+        com.sampmobile.launcher.ui.AppLanguage.applyDefault();
 
         scheduleSettingsPrewarm();
     }

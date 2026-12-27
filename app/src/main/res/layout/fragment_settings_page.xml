@@ -22,6 +22,20 @@
             android:layout_height="match_parent"
             android:layout_weight="1" />
 
+        <TextView
+            android:id="@+id/btn_app_language"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_24sdp"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/launcher_btn_outline"
+            android:gravity="center"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/language_current"
+            android:textColor="@color/launcher_text"
+            android:textSize="@dimen/_8ssp"
+            android:textStyle="bold" />
+
         <LinearLayout
             android:id="@+id/restore_button"
             android:layout_width="wrap_content"

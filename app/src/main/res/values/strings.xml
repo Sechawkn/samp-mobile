@@ -143,5 +143,5 @@
     <string name="stat_language">Language</string>
     <string name="restore_defaults">Restore defaults</string>
     <string name="view_logs">Logs</string>
-    <string name="language_system">Follow system</string>
+    <string name="language_current">Language: English</string>
 </resources>
