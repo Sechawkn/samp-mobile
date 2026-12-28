@@ -1,5 +1,8 @@
 package com.sampmobile.launcher;
 
+import com.sampmobile.launcher.gamedata.GameDataActivity;
+import com.sampmobile.launcher.gamedata.GameDataController;
+import com.sampmobile.launcher.gamedata.GameDataStatus;
 import com.sampmobile.launcher.ui.AppLanguage;
 import com.sampmobile.launcher.utils.Tr;
 import android.Manifest;
@@ -185,6 +188,9 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                                             .putBoolean("offline_mode", true)
                                             .commit();
                                     Utils.saveSettings(this);
+                                    if (openGameDataIfNeeded()) {
+                                        return;
+                                    }
                                     // start game
                                     try {
                                         Intent intent = new Intent(this, com.sampmobile.game.SAMP.class);
@@ -215,6 +221,9 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
 
     private void startMain() {
         if (!isFinishing()) {
+            if (openGameDataIfNeeded()) {
+                return;
+            }
             try {
                 Intent intent = new Intent(SplashActivity.this, MainActivity.class);
                 intent.putExtra("extra_check", "sampmobile1337");
@@ -224,6 +233,18 @@ public class SplashActivity extends AppCompatActivity implements GLSurfaceView.R
                 e.printStackTrace();
             }
         }
+    }
+
+    /** Shows the Game Data page first when the data is missing or damaged. */
+    private boolean openGameDataIfNeeded() {
+        GameDataController.recoverIfIdle(this);
+        if (GameDataStatus.inspect(getExternalFilesDir(null), false).playable()) {
+            return false;
+        }
+        startActivity(new Intent(this, GameDataActivity.class)
+                .putExtra(GameDataActivity.EXTRA_FROM_SPLASH, true));
+        finish();
+        return true;
     }
 
     @Override

@@ -153,6 +153,8 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
                 .setMessage(msg.toString())
                 .setPositiveButton(Tr.s(R.string.java_main_activity_015, "一键导入 .zip"), (d, w) ->
                         gameDataZipPicker.launch(new String[]{"application/zip", "application/octet-stream", "*/*"}))
+                .setNeutralButton(R.string.gd_open, (d, w) ->
+                        startActivity(new Intent(this, com.sampmobile.launcher.gamedata.GameDataActivity.class)))
                 .setNegativeButton(Tr.s(R.string.java_main_activity_016, "取消"), null)
                 .show();
         return false;

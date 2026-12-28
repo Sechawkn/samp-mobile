@@ -32,6 +32,10 @@ public final class GameDataImportDialog {
         if (activity == null || activity.isFinishing() || activity.isDestroyed() || zipUri == null) {
             return;
         }
+        if (com.sampmobile.launcher.gamedata.GameDataController.state().running) {
+            Toast.makeText(activity, R.string.gd_stage_download, Toast.LENGTH_LONG).show();
+            return;
+        }
         File filesDir = activity.getExternalFilesDir(null);
         if (filesDir == null) {
             Toast.makeText(activity, Tr.s(R.string.java_game_data_import_dialog_035, "无法访问应用外部存储目录"), Toast.LENGTH_LONG).show();

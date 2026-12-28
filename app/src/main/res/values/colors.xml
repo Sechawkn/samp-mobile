@@ -105,6 +105,7 @@
     <color name="launcher_text">#F4F2EE</color>
     <color name="launcher_text_dim">#A09C96</color>
     <color name="launcher_gold">#F2B32C</color>
+    <color name="launcher_neon">#39FF88</color>
     <color name="launcher_danger">#F0555A</color>
 
     <!-- launcher glass layers (drawn over the sunset backdrop) -->

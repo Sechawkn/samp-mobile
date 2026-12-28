@@ -56,6 +56,19 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/btn_open_gamedata"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_26sdp"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:background="@drawable/launcher_btn_outline"
+                    android:gravity="center"
+                    android:paddingHorizontal="@dimen/_12sdp"
+                    android:text="@string/gd_open"
+                    android:textColor="@color/launcher_text"
+                    android:textSize="@dimen/_8ssp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/btn_import_gamedata_zip"
                     android:tag="theme_accent_bg"
                     android:layout_width="wrap_content"

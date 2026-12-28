@@ -480,6 +480,11 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             btn_import_gamedata_zip.setOnClickListener(v ->
                     gameDataZipPicker.launch(new String[]{"application/zip", "application/octet-stream", "*/*"}));
         }
+        View openGameData = view.findViewById(R.id.btn_open_gamedata);
+        if (openGameData != null) {
+            openGameData.setOnClickListener(v -> startActivity(new android.content.Intent(
+                    requireContext(), com.sampmobile.launcher.gamedata.GameDataActivity.class)));
+        }
         refreshGameDataStatus();
     }
 

@@ -109,6 +109,16 @@
         <item name="rippleColor">#33FFFFFF</item>
     </style>
 
+    <style name="GameDataButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/_28sdp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/_14sdp</item>
+        <item name="android:paddingEnd">@dimen/_14sdp</item>
+        <item name="android:textSize">@dimen/_9ssp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="MyRatingBar" parent="Widget.AppCompat.RatingBar">
         <item name="colorControlNormal">@color/white</item>
         <item name="colorControlActivated">@color/colorPrimary</item>
