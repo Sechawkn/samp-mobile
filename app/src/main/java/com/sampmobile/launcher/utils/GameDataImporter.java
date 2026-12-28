@@ -54,6 +54,10 @@ public final class GameDataImporter {
 
     private GameDataImporter() {}
 
+    public static List<String> requiredCoreFiles() {
+        return java.util.Collections.unmodifiableList(Arrays.asList(REQUIRED_CORE_FILES));
+    }
+
     public interface ProgressListener {
         void onProgress(int percent, int extractedFiles, String currentPath);
     }
