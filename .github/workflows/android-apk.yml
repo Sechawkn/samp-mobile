@@ -3,7 +3,7 @@ name: Build debug APK (compile-only)
 # The APK has no proprietary GTA:SA files, so it cannot run the game.
 on:
   push:
-    branches: [build/android-apk, feature/indonesian-localization]
+    branches: [build/android-apk, feature/indonesian-localization, feature/data-downloader]
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,32 @@ jobs:
             echo "::error title=Build failed::$msg"
             exit 1
           fi
+
+      # Signing happens after Gradle, so build plugins never see the key.
+      # Without the secrets the APK keeps the runner's temporary debug signature.
+      - name: Sign with the stable key
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/debug/samp.apk
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning title=Signing::Signing secrets are not set; APK uses a temporary debug key"
+            exit 0
+          fi
+          KS="$RUNNER_TEMP/signing.keystore"
+          trap 'rm -f "$KS"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD "$APK"
+          rm -f "$APK.idsig"
+          cert=$("$BT/apksigner" verify --print-certs "$APK" | grep -m1 "SHA-256" | awk '{print $NF}')
+          echo "::notice title=Signing::Signed with the stable key, certificate SHA-256 $cert"
 
       - name: Verify debug APK
         shell: bash
