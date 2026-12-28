@@ -35,6 +35,7 @@ public class GameDataActivity extends AppCompatActivity implements GameDataContr
     public static final String EXTRA_FROM_SPLASH = "from_splash";
 
     private boolean checking;
+    private GameDataStatus lastStatus;
 
     private final ActivityResultLauncher<String[]> zipPicker =
             registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::importZip);
@@ -192,7 +193,9 @@ public class GameDataActivity extends AppCompatActivity implements GameDataContr
 
     private void render() {
         GameDataController.State state = GameDataController.state();
-        GameDataStatus data = status();
+        // scanning every installed file is too slow to repeat on each progress update
+        if (lastStatus == null || !state.running) lastStatus = status();
+        GameDataStatus data = lastStatus;
         boolean busy = state.running || checking;
         boolean hasSource = !GameDataController.sourceUrl(this).isEmpty();
 
