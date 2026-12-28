@@ -101,6 +101,11 @@ public final class GameDataImportDialog {
                         cancelled
                 );
 
+                // imported files may differ from the downloaded package, so forget its record
+                if (res.extractedFiles > 0) {
+                    com.sampmobile.launcher.gamedata.InstallRecord.clear(filesDir);
+                }
+
                 // Ensure settings.json exists after clean import
                 if (!res.cancelled && res.extractedFiles > 0) {
                     try {

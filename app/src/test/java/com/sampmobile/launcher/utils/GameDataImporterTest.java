@@ -118,4 +118,25 @@ public class GameDataImporterTest {
         zos.write(content.getBytes(StandardCharsets.UTF_8));
         zos.closeEntry();
     }
+
+    @Test
+    public void cancelledImportKeepsExistingFile() throws Exception {
+        java.io.File dir = java.nio.file.Files.createTempDirectory("import").toFile();
+        java.io.File existing = new java.io.File(dir, "data/big.dat");
+        existing.getParentFile().mkdirs();
+        java.nio.file.Files.write(existing.toPath(), "previous".getBytes("UTF-8"));
+
+        java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+        try (java.util.zip.ZipOutputStream zip = new java.util.zip.ZipOutputStream(bytes)) {
+            zip.putNextEntry(new java.util.zip.ZipEntry("data/big.dat"));
+            zip.write(new byte[500_000]);
+        }
+        java.util.concurrent.atomic.AtomicBoolean cancelled = new java.util.concurrent.atomic.AtomicBoolean();
+        GameDataImporter.importFromStream(new java.io.ByteArrayInputStream(bytes.toByteArray()),
+                bytes.size(), dir, (percent, count, path) -> cancelled.set(true), cancelled);
+
+        org.junit.Assert.assertEquals("previous",
+                new String(java.nio.file.Files.readAllBytes(existing.toPath()), "UTF-8"));
+        org.junit.Assert.assertFalse(new java.io.File(dir, "data/big.dat.importing").exists());
+    }
 }

@@ -271,7 +271,11 @@ public final class GameDataImporter {
                     throw new IOException(Tr.s(R.string.java_game_data_importer_353, "无法创建子目录: ") + parent.getAbsolutePath());
                 }
 
-                try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                // Write next to the destination and rename when complete, so a cancel,
+                // a broken archive or a killed app leaves the previous file untouched.
+                File partFile = new File(outFile.getPath() + ".importing");
+                boolean complete = false;
+                try (FileOutputStream fos = new FileOutputStream(partFile)) {
                     int n;
                     while ((n = zis.read(buf)) > 0) {
                         if (cancelled != null && cancelled.get()) {
@@ -291,12 +295,20 @@ public final class GameDataImporter {
                             }
                         }
                     }
+                    complete = !wasCancelled;
+                } finally {
+                    if (!complete) {
+                        //noinspection ResultOfMethodCallIgnored
+                        partFile.delete();
+                    }
                 }
                 if (wasCancelled) {
-                    // Clean up partial file on cancel
-                    //noinspection ResultOfMethodCallIgnored
-                    outFile.delete();
                     break;
+                }
+                if (!partFile.renameTo(outFile)) {
+                    //noinspection ResultOfMethodCallIgnored
+                    partFile.delete();
+                    throw new IOException(Tr.s(R.string.java_game_data_importer_353, "无法创建子目录: ") + outFile.getAbsolutePath());
                 }
                 extractedFiles++;
                 zis.closeEntry();
