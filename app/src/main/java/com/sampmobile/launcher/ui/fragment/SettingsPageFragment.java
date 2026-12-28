@@ -566,6 +566,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
 
         // 启动器主题配色预设与自定义滑条
         int[][] themePresets = {
+                {R.id.btn_theme_emerald, LauncherThemeManager.DEFAULT_HUE},
                 {R.id.btn_theme_gold, 38},
                 {R.id.btn_theme_cyan, 186},
                 {R.id.btn_theme_green, 145},

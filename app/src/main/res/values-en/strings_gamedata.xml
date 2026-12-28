@@ -44,4 +44,5 @@
     <string name="gd_err_extraction">Installing the files failed. Your old data is still in place.</string>
     <string name="gd_err_cancelled">Cancelled. The download can be resumed later.</string>
     <string name="gd_notification_channel">Game data download</string>
+    <string name="gd_theme_emerald">Emerald</string>
 </resources>

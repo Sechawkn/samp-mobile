@@ -44,4 +44,5 @@
     <string name="gd_err_extraction">Gagal memasang file. Data lama tetap dipakai.</string>
     <string name="gd_err_cancelled">Dibatalkan. Unduhan bisa dilanjutkan nanti.</string>
     <string name="gd_notification_channel">Unduhan data game</string>
+    <string name="gd_theme_emerald">Zamrud</string>
 </resources>

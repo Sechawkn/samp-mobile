@@ -34,8 +34,8 @@ import java.util.List;
 
 public class LauncherThemeManager {
     public static final String PREF_HUE = "launcher_theme_hue";
-    public static final int DEFAULT_HUE = 38; // Classic GTA/SAMP Gold (#F2B32C)
-    public static final int XML_DEFAULT_ACCENT = 0xFFF2B32C;
+    public static final int DEFAULT_HUE = 160; // Dark Green Gaming emerald (#10B981)
+    public static final int XML_DEFAULT_ACCENT = 0xFF10B981;
 
     private static final int TAG_THEME_ROLE = R.id.tag_theme_role;
     private static final String ROLE_ACCENT_TEXT = "role_accent_text";
@@ -77,6 +77,8 @@ public class LauncherThemeManager {
     }
 
     public static int hueToAccentColor(int hue) {
+        // the default is the exact brand emerald; other hues keep the previous formula
+        if (hue == DEFAULT_HUE) return XML_DEFAULT_ACCENT;
         float[] hsv = new float[]{hue % 360, 0.84f, 0.96f};
         return Color.HSVToColor(hsv);
     }
@@ -90,14 +92,9 @@ public class LauncherThemeManager {
         return Color.argb(alpha, Color.red(c), Color.green(c), Color.blue(c));
     }
 
-    private static boolean isDefaultGoldColor(int color) {
-        if (color == XML_DEFAULT_ACCENT || color == hueToAccentColor(DEFAULT_HUE)) {
-            return true;
-        }
-        int r = Color.red(color);
-        int g = Color.green(color);
-        int b = Color.blue(color);
-        return (Math.abs(r - 0xF2) <= 10 && Math.abs(g - 0xB3) <= 18 && Math.abs(b - 0x2C) <= 18);
+    /** True for a view that still has the accent colour written in the XML. */
+    private static boolean isXmlAccentColor(int color) {
+        return color == XML_DEFAULT_ACCENT;
     }
 
     private static int withAlpha(int color, int alpha) {
@@ -185,10 +182,10 @@ public class LauncherThemeManager {
      * - GtaSaSliderView (track & thumb)
      * - Switch (ON track pill color)
      * - TextInputLayout (dropdown arrow tint & active box stroke)
-     * - MaterialButton (outline stroke & text if originally gold)
-     * - TextView (section headers, card titles, slider percentage labels, badges, links originally gold)
-     * - ImageView (icons originally tinted gold)
-     * - View (2dp accent underline bars originally gold)
+     * - MaterialButton (outline stroke & text if originally the default accent)
+     * - TextView (section headers, card titles, slider percentage labels, badges, links originally the default accent)
+     * - ImageView (icons originally tinted with the default accent)
+     * - View (2dp accent underline bars originally the default accent)
      */
     public static void applyThemeToTree(View root, int accentColor) {
         if (root == null) return;
@@ -240,7 +237,7 @@ public class LauncherThemeManager {
         if (root instanceof MaterialButton) {
             MaterialButton mb = (MaterialButton) root;
             if (role == null) {
-                if (isDefaultGoldColor(mb.getCurrentTextColor())) {
+                if (isXmlAccentColor(mb.getCurrentTextColor())) {
                     role = ROLE_ACCENT_BTN_OUTLINE;
                     mb.setTag(TAG_THEME_ROLE, role);
                 }
@@ -252,7 +249,7 @@ public class LauncherThemeManager {
         } else if (root instanceof TextView) {
             TextView tv = (TextView) root;
             if (role == null) {
-                if (isDefaultGoldColor(tv.getCurrentTextColor())) {
+                if (isXmlAccentColor(tv.getCurrentTextColor())) {
                     role = ROLE_ACCENT_TEXT;
                     tv.setTag(TAG_THEME_ROLE, role);
                 }
@@ -264,7 +261,7 @@ public class LauncherThemeManager {
             ImageView iv = (ImageView) root;
             if (role == null) {
                 ColorStateList tint = iv.getImageTintList();
-                if (tint != null && isDefaultGoldColor(tint.getDefaultColor())) {
+                if (tint != null && isXmlAccentColor(tint.getDefaultColor())) {
                     role = ROLE_ACCENT_IMAGE_TINT;
                     iv.setTag(TAG_THEME_ROLE, role);
                 }
@@ -275,7 +272,7 @@ public class LauncherThemeManager {
         } else {
             if (role == null) {
                 Drawable bg = root.getBackground();
-                if (bg instanceof ColorDrawable && isDefaultGoldColor(((ColorDrawable) bg).getColor())) {
+                if (bg instanceof ColorDrawable && isXmlAccentColor(((ColorDrawable) bg).getColor())) {
                     role = ROLE_ACCENT_BG_SOLID;
                     root.setTag(TAG_THEME_ROLE, role);
                 }

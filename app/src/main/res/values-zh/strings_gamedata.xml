@@ -44,4 +44,5 @@
     <string name="gd_err_extraction">安装文件失败，原有数据保持不变。</string>
     <string name="gd_err_cancelled">已取消，稍后可继续下载。</string>
     <string name="gd_notification_channel">游戏数据下载</string>
+    <string name="gd_theme_emerald">翡翠</string>
 </resources>
