@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gd_title">Choose your game files</string>
+    <string name="gd_lite_desc">All data needed to run the client, without full audio. Smaller download.</string>
+    <string name="gd_full_desc">Lite data plus all game audio, including SFX and STREAMS.</string>
+    <string name="gd_size">Download %1$s, installed %2$s</string>
+    <string name="gd_size_unknown">Size not available</string>
+    <string name="gd_size_loading">Checking size…</string>
+    <string name="gd_download">Download</string>
+    <string name="gd_source_label">Data package server address</string>
+    <string name="gd_source_hint">https://…</string>
+    <string name="gd_source_save">Save address</string>
+    <string name="gd_source_empty">No download server yet. Enter a server address, or import a .zip file.</string>
+    <string name="gd_source_https">The address must start with https://</string>
+    <string name="gd_import">Import .zip</string>
+    <string name="gd_repair">Check data</string>
+    <string name="gd_reinstall">Download again</string>
+    <string name="gd_later">Later</string>
+    <string name="gd_continue">Continue</string>
+    <string name="gd_cancel">Cancel</string>
+    <string name="gd_open">Download game data</string>
+    <string name="gd_status_missing">Game data is not installed.</string>
+    <string name="gd_status_lite">Lite package installed.</string>
+    <string name="gd_status_full">Full package installed.</string>
+    <string name="gd_status_manual">Game data present (imported manually).</string>
+    <string name="gd_status_damaged">Data is damaged or incomplete: %1$d file(s) affected.</string>
+    <string name="gd_checking">Checking all files…</string>
+    <string name="gd_check_ok">All files are intact.</string>
+    <string name="gd_stage_manifest">Getting the file list…</string>
+    <string name="gd_stage_download">Downloading</string>
+    <string name="gd_stage_extract">Extracting and verifying</string>
+    <string name="gd_stage_done">Done. Game data installed.</string>
+    <string name="gd_stage_cancelling">Cancelling…</string>
+    <string name="gd_confirm_title">Replace game data?</string>
+    <string name="gd_confirm_message">The %1$s package will replace the current game data. Old data is only replaced after the new package passes verification. Your settings and mods are not deleted.</string>
+    <string name="gd_err_no_source">No download server address is set.</string>
+    <string name="gd_err_manifest">The package list on the server is invalid.</string>
+    <string name="gd_err_network">Connection failed. Try again to resume the download.</string>
+    <string name="gd_err_http">The server refused the request or the file was not found.</string>
+    <string name="gd_err_storage">Not enough storage space.</string>
+    <string name="gd_err_storage_needed">Not enough storage space. About %1$s is needed.</string>
+    <string name="gd_err_verify">The download failed verification. Your old data was not changed.</string>
+    <string name="gd_err_archive">The archive is damaged or unsafe. Your old data was not changed.</string>
+    <string name="gd_err_extraction">Installing the files failed. Your old data is still in place.</string>
+    <string name="gd_err_cancelled">Cancelled. The download can be resumed later.</string>
+    <string name="gd_notification_channel">Game data download</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gd_title">选择游戏文件</string>
+    <string name="gd_lite_desc">运行客户端所需的全部数据，不含完整音频，体积更小。</string>
+    <string name="gd_full_desc">Lite 数据加全部游戏音频（含 SFX 和 STREAMS）。</string>
+    <string name="gd_size">下载 %1$s，安装后 %2$s</string>
+    <string name="gd_size_unknown">大小未知</string>
+    <string name="gd_size_loading">正在查询大小…</string>
+    <string name="gd_download">下载</string>
+    <string name="gd_source_label">数据包服务器地址</string>
+    <string name="gd_source_hint">https://…</string>
+    <string name="gd_source_save">保存地址</string>
+    <string name="gd_source_empty">尚未设置下载服务器。请填写服务器地址，或导入 .zip 文件。</string>
+    <string name="gd_source_https">地址必须以 https:// 开头</string>
+    <string name="gd_import">导入 .zip</string>
+    <string name="gd_repair">检查数据</string>
+    <string name="gd_reinstall">重新下载</string>
+    <string name="gd_later">稍后</string>
+    <string name="gd_continue">继续</string>
+    <string name="gd_cancel">取消</string>
+    <string name="gd_open">下载游戏数据</string>
+    <string name="gd_status_missing">尚未安装游戏数据。</string>
+    <string name="gd_status_lite">已安装 Lite 数据包。</string>
+    <string name="gd_status_full">已安装 Full 数据包。</string>
+    <string name="gd_status_manual">游戏数据已就绪（手动导入）。</string>
+    <string name="gd_status_damaged">数据损坏或不完整：%1$d 个文件有问题。</string>
+    <string name="gd_checking">正在校验所有文件…</string>
+    <string name="gd_check_ok">所有文件完好。</string>
+    <string name="gd_stage_manifest">正在获取文件列表…</string>
+    <string name="gd_stage_download">下载中</string>
+    <string name="gd_stage_extract">解压并校验中</string>
+    <string name="gd_stage_done">完成，游戏数据已安装。</string>
+    <string name="gd_stage_cancelling">正在取消…</string>
+    <string name="gd_confirm_title">替换游戏数据？</string>
+    <string name="gd_confirm_message">将安装 %1$s 数据包替换当前游戏数据。仅在新数据包通过校验后才会替换旧数据。设置和模组不会被删除。</string>
+    <string name="gd_err_no_source">尚未设置下载服务器地址。</string>
+    <string name="gd_err_manifest">服务器上的数据包清单无效。</string>
+    <string name="gd_err_network">连接失败。重试即可继续下载。</string>
+    <string name="gd_err_http">服务器拒绝请求或文件不存在。</string>
+    <string name="gd_err_storage">存储空间不足。</string>
+    <string name="gd_err_storage_needed">存储空间不足，大约需要 %1$s。</string>
+    <string name="gd_err_verify">下载的文件校验失败，原有数据未被更改。</string>
+    <string name="gd_err_archive">压缩包损坏或不安全，原有数据未被更改。</string>
+    <string name="gd_err_extraction">安装文件失败，原有数据保持不变。</string>
+    <string name="gd_err_cancelled">已取消，稍后可继续下载。</string>
+    <string name="gd_notification_channel">游戏数据下载</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gd_title">Pilih file game Anda</string>
+    <string name="gd_lite_desc">Semua data yang diperlukan untuk menjalankan client, tanpa audio lengkap. Ukuran lebih kecil.</string>
+    <string name="gd_full_desc">Data Lite ditambah semua audio game, termasuk SFX dan STREAMS.</string>
+    <string name="gd_size">Unduhan %1$s, terpasang %2$s</string>
+    <string name="gd_size_unknown">Ukuran belum diketahui</string>
+    <string name="gd_size_loading">Memeriksa ukuran…</string>
+    <string name="gd_download">Unduh</string>
+    <string name="gd_source_label">Alamat server paket data</string>
+    <string name="gd_source_hint">https://…</string>
+    <string name="gd_source_save">Simpan alamat</string>
+    <string name="gd_source_empty">Belum ada server unduhan. Isi alamat server, atau impor file .zip.</string>
+    <string name="gd_source_https">Alamat harus diawali https://</string>
+    <string name="gd_import">Impor .zip</string>
+    <string name="gd_repair">Periksa data</string>
+    <string name="gd_reinstall">Unduh ulang</string>
+    <string name="gd_later">Nanti</string>
+    <string name="gd_continue">Lanjut</string>
+    <string name="gd_cancel">Batal</string>
+    <string name="gd_open">Unduh data game</string>
+    <string name="gd_status_missing">Data game belum ada.</string>
+    <string name="gd_status_lite">Paket Lite terpasang.</string>
+    <string name="gd_status_full">Paket Full terpasang.</string>
+    <string name="gd_status_manual">Data game tersedia (diimpor manual).</string>
+    <string name="gd_status_damaged">Data rusak atau tidak lengkap: %1$d file bermasalah.</string>
+    <string name="gd_checking">Memeriksa semua file…</string>
+    <string name="gd_check_ok">Semua file utuh.</string>
+    <string name="gd_stage_manifest">Mengambil daftar file…</string>
+    <string name="gd_stage_download">Mengunduh</string>
+    <string name="gd_stage_extract">Mengekstrak dan memverifikasi</string>
+    <string name="gd_stage_done">Selesai. Data game terpasang.</string>
+    <string name="gd_stage_cancelling">Membatalkan…</string>
+    <string name="gd_confirm_title">Ganti data game?</string>
+    <string name="gd_confirm_message">Paket %1$s akan dipasang menggantikan data game saat ini. Data lama baru diganti setelah paket baru lolos pemeriksaan. Pengaturan dan mod Anda tidak dihapus.</string>
+    <string name="gd_err_no_source">Belum ada alamat server unduhan.</string>
+    <string name="gd_err_manifest">Daftar paket di server tidak valid.</string>
+    <string name="gd_err_network">Koneksi gagal. Coba lagi untuk melanjutkan unduhan.</string>
+    <string name="gd_err_http">Server menolak atau file tidak ditemukan.</string>
+    <string name="gd_err_storage">Ruang penyimpanan tidak cukup.</string>
+    <string name="gd_err_storage_needed">Ruang penyimpanan tidak cukup. Dibutuhkan sekitar %1$s.</string>
+    <string name="gd_err_verify">File unduhan tidak lolos verifikasi. Data lama tidak diubah.</string>
+    <string name="gd_err_archive">Arsip rusak atau tidak aman. Data lama tidak diubah.</string>
+    <string name="gd_err_extraction">Gagal memasang file. Data lama tetap dipakai.</string>
+    <string name="gd_err_cancelled">Dibatalkan. Unduhan bisa dilanjutkan nanti.</string>
+    <string name="gd_notification_channel">Unduhan data game</string>
+</resources>
