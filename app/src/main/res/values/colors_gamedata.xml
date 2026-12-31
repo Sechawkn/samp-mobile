@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gd_bg">#050706</color>
+    <color name="gd_text">#F2F7F4</color>
+    <color name="gd_text_dim">#A5B3AB</color>
+    <color name="gd_neon">#39FF88</color>
+    <color name="gd_emerald">#10B981</color>
+</resources>

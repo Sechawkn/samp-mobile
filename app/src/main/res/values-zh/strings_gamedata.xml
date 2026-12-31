@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gd_title">选择游戏文件</string>
-    <string name="gd_lite_desc">运行客户端所需的全部数据，不含完整音频，体积更小。</string>
-    <string name="gd_full_desc">Lite 数据加全部游戏音频（含 SFX 和 STREAMS）。</string>
     <string name="gd_size">下载 %1$s，安装后 %2$s</string>
     <string name="gd_size_unknown">大小未知</string>
     <string name="gd_size_loading">正在查询大小…</string>
@@ -45,4 +43,8 @@
     <string name="gd_err_cancelled">已取消，稍后可继续下载。</string>
     <string name="gd_notification_channel">游戏数据下载</string>
     <string name="gd_theme_emerald">翡翠</string>
+    <string name="gd_overline">游戏文件</string>
+    <string name="gd_desc">请选择您希望在启动器中使用的数据包。</string>
+    <string name="gd_lite_sub">下载体积更小</string>
+    <string name="gd_full_sub">完整游戏数据</string>
 </resources>

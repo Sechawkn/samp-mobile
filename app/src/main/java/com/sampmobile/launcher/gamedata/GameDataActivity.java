@@ -4,7 +4,6 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -24,7 +23,6 @@ import com.sampmobile.launcher.MainActivity;
 import com.sampmobile.launcher.R;
 import com.sampmobile.launcher.ui.AppLanguage;
 import com.sampmobile.launcher.ui.GameDataImportDialog;
-import com.sampmobile.launcher.utils.LauncherThemeManager;
 
 import java.io.File;
 import java.util.Locale;
@@ -70,9 +68,6 @@ public class GameDataActivity extends AppCompatActivity implements GameDataContr
     protected void onResume() {
         super.onResume();
         GameDataController.addListener(this);
-        int accent = LauncherThemeManager.getAccentColor(this);
-        LauncherThemeManager.applyThemeToTree(findViewById(R.id.gd_root), accent);
-        ((ProgressBar) findViewById(R.id.gd_bar)).setProgressTintList(ColorStateList.valueOf(accent));
         render();
     }
 
@@ -106,8 +101,8 @@ public class GameDataActivity extends AppCompatActivity implements GameDataContr
         String url = GameDataController.sourceUrl(this);
         for (PackageType type : PackageType.values()) {
             TextView view = findViewById(type == PackageType.LITE ? R.id.gd_lite_size : R.id.gd_full_size);
+            view.setVisibility(url.isEmpty() ? View.GONE : View.VISIBLE);
             if (url.isEmpty()) {
-                view.setText(R.string.gd_size_unknown);
                 continue;
             }
             view.setText(R.string.gd_size_loading);
@@ -223,6 +218,7 @@ public class GameDataActivity extends AppCompatActivity implements GameDataContr
 
         boolean done = !state.running && state.error == null && state.stage == GameDataSession.Stage.DONE;
         boolean show = state.running || state.error != null || done;
+        findViewById(R.id.gd_desc).setVisibility(show ? View.GONE : View.VISIBLE);
         findViewById(R.id.gd_progress_panel).setVisibility(show ? View.VISIBLE : View.GONE);
         if (!show) return;
 
