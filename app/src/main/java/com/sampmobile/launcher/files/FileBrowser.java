@@ -1,10 +1,10 @@
 package com.sampmobile.launcher.files;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -75,13 +75,24 @@ public final class FileBrowser {
 
     private static boolean deleteTree(File file) {
         // a symlinked folder is removed as a link: its target is not ours to delete
-        if (!Files.isSymbolicLink(file.toPath())) {
+        if (!isLink(file)) {
             File[] children = file.listFiles();
             if (children != null) {
                 for (File child : children) deleteTree(child);
             }
         }
         return file.delete();
+    }
+
+    // java.nio.file needs API 26 and the app supports 24, so links are told apart by their canonical path
+    private static boolean isLink(File file) {
+        try {
+            File parent = file.getParentFile().getCanonicalFile();
+            File here = new File(parent, file.getName());
+            return !here.getCanonicalFile().equals(here);
+        } catch (IOException e) {
+            return true; // unreadable: do not walk into it
+        }
     }
 
     /** A name in {@code dir} that does not overwrite anything: "a.txt", then "a (2).txt", ... */
@@ -100,7 +111,7 @@ public final class FileBrowser {
         File target = freeName(dir, name);
         File part = freeName(dir, target.getName() + ".importing");
         try {
-            try (OutputStream out = Files.newOutputStream(part.toPath())) {
+            try (OutputStream out = new FileOutputStream(part)) {
                 byte[] buffer = new byte[65536];
                 int n;
                 while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);

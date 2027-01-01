@@ -923,7 +923,9 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         } else if (Utils.addServerToFavorites(this, address)) {
             Toast.makeText(this, R.string.server_added, Toast.LENGTH_LONG).show();
         }
-        updateFavoriteButton(server);
+        // the star of another row may have been toggled: the detail panel shows the selected one
+        ServerModel shown = serverAdapter.getSelected();
+        if (shown != null) updateFavoriteButton(shown);
         if (currentTab == ServerAdapter.MODE_FAVORITES) {
             refreshServers();
         }
