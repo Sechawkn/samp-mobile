@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"  android:orientation="horizontal" android:id="@+id/page_home" android:padding="@dimen/_8sdp">
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="match_parent"  android:orientation="vertical" android:layout_weight="1.7">
+<LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_22sdp"  android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_18sdp"  android:textColor="@color/launcher_accent" android:textSize="@dimen/_7ssp" android:id="@+id/home_version_pill" android:background="@drawable/rd_icon_tile" android:gravity="center" android:paddingHorizontal="@dimen/_10sdp"/>
+<Space android:layout_width="@dimen/_0sdp" android:layout_height="@dimen/_1sdp" android:layout_weight="1" />
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp"  android:text="@string/home_change" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/home_change" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" />
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp"  android:text="@string/nav_offline_short" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/nav_offline" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_marginStart="@dimen/_6sdp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp"  android:text="@string/menu_exit" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/nav_exit" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_marginStart="@dimen/_6sdp"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_0sdp"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:padding="@dimen/_14sdp" android:layout_marginTop="@dimen/_8sdp" android:id="@+id/home_selected_card">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:gravity="center_vertical">
+<View android:layout_width="@dimen/_3sdp" android:layout_height="@dimen/_14sdp"  android:background="@drawable/rd_accent_bar" android:tag="theme_accent_bg" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/home_selected" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_marginStart="@dimen/_6sdp"/>
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content"  android:text="@string/home_none" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_18ssp" android:id="@+id/home_server_name" android:maxLines="2" android:ellipsize="end" android:layout_marginTop="@dimen/_8sdp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content"  android:textColor="@color/ui_text_faint" android:textSize="@dimen/_8ssp" android:id="@+id/home_server_address" android:maxLines="1"/>
+<Space android:layout_width="@dimen/_1sdp" android:layout_height="@dimen/_0sdp" android:layout_weight="1" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" >
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/rd_tile" android:padding="@dimen/_8sdp" android:layout_marginEnd="@dimen/_6sdp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_14ssp" android:id="@+id/home_online"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/home_online" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_7ssp" />
+</LinearLayout>
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/rd_tile" android:padding="@dimen/_8sdp" android:layout_marginEnd="@dimen/_6sdp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_14ssp" android:id="@+id/home_slots"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/home_slots" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_7ssp" />
+</LinearLayout>
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/rd_tile" android:padding="@dimen/_8sdp" android:layout_marginEnd="@dimen/_6sdp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_14ssp" android:id="@+id/home_version"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/set_version" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_7ssp" />
+</LinearLayout>
+</LinearLayout>
+<ProgressBar android:id="@+id/home_players_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="@dimen/_8sdp" android:max="100" android:progressDrawable="@drawable/ui_progress_mini" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:layout_marginTop="@dimen/_8sdp">
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="@dimen/_40sdp"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:gravity="center_vertical" android:paddingHorizontal="@dimen/_10sdp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/home_nickname" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_6ssp" />
+<EditText android:id="@+id/home_nickname" android:layout_width="match_parent" android:layout_height="wrap_content"  android:background="@null" android:padding="0dp" android:hint="@string/home_nickname_hint" android:inputType="textNoSuggestions" android:imeOptions="actionDone|flagNoExtractUi" android:maxLength="24" android:singleLine="true" android:importantForAutofill="no" android:textColor="@color/launcher_text" android:textColorHint="@color/ui_text_faint" android:textSize="@dimen/_10ssp" />
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_40sdp"  android:text="@string/home_choose" android:textStyle="bold" android:textColor="@color/launcher_on_accent" android:textSize="@dimen/_9ssp" android:id="@+id/home_primary" android:background="@drawable/launcher_btn_primary" android:tag="theme_accent_bg" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_marginStart="@dimen/_8sdp" android:minWidth="@dimen/_130sdp"/>
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="match_parent"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:padding="@dimen/_10sdp" android:layout_marginStart="@dimen/_8sdp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/tab_servers" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_11ssp" android:layout_weight="1"/>
+<ImageView android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp"  android:id="@+id/home_search" android:src="@drawable/ic_search_small" android:tint="@color/launcher_text" android:padding="@dimen/_6sdp" />
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/_0sdp" android:layout_weight="1">
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/home_list" android:layout_width="match_parent" android:layout_height="match_parent"  android:scrollbars="none" />
+<TextView android:layout_width="match_parent" android:layout_height="match_parent"  android:text="@string/home_favorites_empty" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:id="@+id/home_list_empty" android:gravity="center"/>
+</FrameLayout>
+<TextView android:layout_width="match_parent" android:layout_height="@dimen/_30sdp"  android:text="@string/home_add_server" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/home_add" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" />
+</LinearLayout>
+</LinearLayout>

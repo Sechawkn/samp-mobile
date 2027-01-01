@@ -30,160 +30,29 @@
         <!-- ══════════ NAV RAIL (first level) ══════════ -->
         <FrameLayout
             android:id="@+id/nav_rail"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:background="@drawable/nav_rail_bg">
+            android:layout_width="wrap_content" android:layout_height="match_parent" >
 
-            <View
-                android:id="@+id/nav_indicator"
-                android:layout_width="@dimen/_58sdp"
-                android:layout_height="@dimen/_44sdp"
-                android:visibility="invisible" />
-
-            <LinearLayout
-                android:layout_width="@dimen/_58sdp"
-                android:layout_height="match_parent"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="@dimen/_36sdp"
-                    android:layout_height="@dimen/_36sdp"
-                    android:layout_marginTop="@dimen/_9sdp"
-                    android:layout_marginBottom="@dimen/_7sdp"
-                    android:background="@drawable/launcher_img_clip"
-                    android:clipToOutline="true"
-                    android:contentDescription="@string/app_name"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/brand_art" />
-
-                <LinearLayout
-                    android:id="@+id/nav_servers"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_44sdp"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="@dimen/_15sdp"
-                        android:layout_height="@dimen/_15sdp"
-                        android:src="@drawable/ic_website"
-                        android:tint="@color/launcher_text_dim"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_3sdp"
-                        android:text="@string/tab_servers"
-                        android:textColor="@color/launcher_text_dim"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/nav_mods"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_44sdp"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="@dimen/_15sdp"
-                        android:layout_height="@dimen/_15sdp"
-                        android:src="@drawable/ic_mods"
-                        android:tint="@color/launcher_text_dim"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_3sdp"
-                        android:text="@string/tab_mods"
-                        android:textColor="@color/launcher_text_dim"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/nav_settings"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_44sdp"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="@dimen/_15sdp"
-                        android:layout_height="@dimen/_15sdp"
-                        android:src="@drawable/settings_icon"
-                        android:tint="@color/launcher_text_dim"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_3sdp"
-                        android:text="@string/tab_settings"
-                        android:textColor="@color/launcher_text_dim"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <Space
-                    android:layout_width="1dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <LinearLayout
-                    android:id="@+id/nav_offline"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_34sdp"
-                    android:background="@drawable/ui_row_bg"
-                    android:contentDescription="@string/offline_mode"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="@dimen/_12sdp"
-                        android:layout_height="@dimen/_12sdp"
-                        android:src="@drawable/ic_person"
-                        android:tint="@color/launcher_text_dim"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:text="@string/nav_offline_short"
-                        android:textColor="@color/launcher_text_dim"
-                        android:textSize="@dimen/_6ssp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/nav_exit"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_34sdp"
-                    android:layout_marginBottom="@dimen/_5sdp"
-                    android:background="@drawable/ui_row_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="@dimen/_12sdp"
-                        android:layout_height="@dimen/_12sdp"
-                        android:src="@drawable/ic_power"
-                        android:tint="@color/launcher_text_dim"
-                        tools:ignore="ContentDescription" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:text="@string/menu_exit"
-                        android:textColor="@color/launcher_text_dim"
-                        android:textSize="@dimen/_6ssp" />
-                </LinearLayout>
-            </LinearLayout>
+            <FrameLayout android:layout_width="@dimen/_50sdp" android:layout_height="match_parent"  android:layout_margin="@dimen/_6sdp" android:background="@drawable/nav_rail_card">
+            <View android:id="@+id/nav_indicator" android:layout_width="match_parent" android:layout_height="@dimen/_44sdp"  android:visibility="invisible" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"  android:orientation="vertical" android:gravity="center_horizontal">
+<ImageView android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp"  android:layout_marginTop="@dimen/_8sdp" android:layout_marginBottom="@dimen/_6sdp" android:background="@drawable/launcher_img_clip" android:clipToOutline="true" android:contentDescription="@string/app_name" android:scaleType="centerCrop" android:src="@drawable/brand_art" />
+<FrameLayout android:id="@+id/nav_play" android:layout_width="match_parent" android:layout_height="@dimen/_44sdp"  android:contentDescription="@string/nav_play">
+<ImageView android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_19sdp"  android:layout_gravity="center" android:src="@drawable/ic_nav_play" android:tint="@color/launcher_text_dim" />
+</FrameLayout>
+<FrameLayout android:id="@+id/nav_servers" android:layout_width="match_parent" android:layout_height="@dimen/_44sdp"  android:contentDescription="@string/tab_servers">
+<ImageView android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_19sdp"  android:layout_gravity="center" android:src="@drawable/ic_nav_servers" android:tint="@color/launcher_text_dim" />
+</FrameLayout>
+<FrameLayout android:id="@+id/nav_files" android:layout_width="match_parent" android:layout_height="@dimen/_44sdp"  android:contentDescription="@string/nav_files">
+<ImageView android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_19sdp"  android:layout_gravity="center" android:src="@drawable/ic_nav_files" android:tint="@color/launcher_text_dim" />
+</FrameLayout>
+<FrameLayout android:id="@+id/nav_account" android:layout_width="match_parent" android:layout_height="@dimen/_44sdp"  android:contentDescription="@string/nav_account">
+<ImageView android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_19sdp"  android:layout_gravity="center" android:src="@drawable/ic_nav_account" android:tint="@color/launcher_text_dim" />
+</FrameLayout>
+<FrameLayout android:id="@+id/nav_settings" android:layout_width="match_parent" android:layout_height="@dimen/_44sdp"  android:contentDescription="@string/tab_settings">
+<ImageView android:layout_width="@dimen/_19sdp" android:layout_height="@dimen/_19sdp"  android:layout_gravity="center" android:src="@drawable/ic_nav_settings" android:tint="@color/launcher_text_dim" />
+</FrameLayout>
+</LinearLayout>
+            </FrameLayout>
         </FrameLayout>
 
         <!-- ══════════ PAGES ══════════ -->
@@ -193,94 +62,30 @@
             android:layout_height="match_parent"
             android:layout_weight="1">
 
+            <include layout="@layout/page_home" />
+
             <!-- ── page: servers ── -->
             <LinearLayout
                 android:id="@+id/page_servers"
+                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical">
 
-                <!-- second-level tabs | search | add | refresh -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/_38sdp"
-                    android:background="@drawable/ui_header_bg"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="@dimen/_6sdp"
-                    android:paddingEnd="@dimen/_10sdp">
-
-                    <com.sampmobile.launcher.ui.widget.GtaTabStrip
-                        android:id="@+id/server_tabs"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1" />
-
-                    <EditText
-                        android:id="@+id/search_edit_text"
-                        android:layout_width="@dimen/_150sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_marginStart="@dimen/_8sdp"
-                        android:background="@drawable/ui_search_bg"
-                        android:drawableStart="@drawable/ic_search_small"
-                        android:drawablePadding="@dimen/_5sdp"
-                        android:drawableTint="@color/launcher_text_dim"
-                        android:hint="@string/search_hint"
-                        android:imeOptions="actionSearch|flagNoExtractUi"
-                        android:importantForAutofill="no"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:paddingStart="@dimen/_9sdp"
-                        android:paddingEnd="@dimen/_10sdp"
-                        android:textColor="@color/launcher_text"
-                        android:textColorHint="@color/launcher_text_dim"
-                        android:textSize="@dimen/_8ssp" />
-
-                    <LinearLayout
-                        android:id="@+id/btn_add"
-                        android:layout_width="wrap_content"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_marginStart="@dimen/_6sdp"
-                        android:background="@drawable/launcher_btn_outline"
-                        android:contentDescription="@string/add_server"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:paddingStart="@dimen/_8sdp"
-                        android:paddingEnd="@dimen/_10sdp">
-
-                        <ImageView
-                            android:layout_width="@dimen/_9sdp"
-                            android:layout_height="@dimen/_9sdp"
-                            android:src="@drawable/ic_add"
-                            android:tint="@color/launcher_accent"
-                            tools:ignore="ContentDescription" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/_4sdp"
-                            android:text="@string/add_server_short"
-                            android:textColor="@color/launcher_text"
-                            android:textSize="@dimen/_8ssp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <ImageView
-                        android:id="@+id/btn_refresh"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:layout_marginStart="@dimen/_6sdp"
-                        android:background="@drawable/launcher_btn_outline"
-                        android:contentDescription="@string/refresh"
-                        android:padding="@dimen/_5sdp"
-                        android:src="@drawable/ic_restore"
-                        android:tint="@color/launcher_text" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/ui_hairline" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="@dimen/_8sdp" android:layout_marginTop="@dimen/_8sdp">
+<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/tab_servers" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_16ssp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_7ssp" android:id="@+id/servers_summary"/>
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"  android:orientation="horizontal" android:padding="@dimen/_2sdp" android:background="@drawable/rd_segment_bg">
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp"  android:text="@string/srv_tab_hosted" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_8ssp" android:id="@+id/tab_hosted" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp"  android:text="@string/tab_favorites" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_8ssp" android:id="@+id/tab_fav" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_22sdp"  android:text="@string/tab_recent" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_8ssp" android:id="@+id/tab_recent" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp"/>
+</LinearLayout>
+<EditText android:id="@+id/search_edit_text" android:layout_width="@dimen/_120sdp" android:layout_height="@dimen/_28sdp" android:layout_marginStart="@dimen/_6sdp" android:background="@drawable/ui_search_bg" android:drawableStart="@drawable/ic_search_small" android:drawablePadding="@dimen/_5sdp" android:drawableTint="@color/launcher_text_dim" android:hint="@string/search_hint" android:imeOptions="actionSearch|flagNoExtractUi" android:importantForAutofill="no" android:inputType="text" android:maxLines="1" android:paddingHorizontal="@dimen/_9sdp" android:textColor="@color/launcher_text" android:textColorHint="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" />
+<ImageView android:layout_width="@dimen/_28sdp" android:layout_height="@dimen/_28sdp"  android:id="@+id/btn_refresh" android:src="@drawable/ic_restore" android:tint="@color/launcher_text" android:padding="@dimen/_6sdp" android:layout_marginStart="@dimen/_6sdp" android:background="@drawable/launcher_btn_outline" android:contentDescription="@string/refresh"/>
+<TextView android:layout_width="wrap_content" android:layout_height="@dimen/_28sdp"  android:text="@string/add_server_short" android:textStyle="bold" android:textColor="@color/launcher_on_accent" android:textSize="@dimen/_9ssp" android:id="@+id/btn_add" android:background="@drawable/launcher_btn_primary" android:tag="theme_accent_bg" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_marginStart="@dimen/_6sdp"/>
+</LinearLayout>
 
                 <!-- list + detail -->
                 <LinearLayout
@@ -308,33 +113,11 @@
                             android:paddingStart="@dimen/_14sdp"
                             android:paddingEnd="@dimen/_14sdp">
 
-                            <TextView
-                                android:id="@+id/list_count"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:letterSpacing="0.06"
-                                android:maxLines="1"
-                                android:textColor="@color/ui_text_faint"
-                                android:textSize="@dimen/_7ssp" />
-
-                            <TextView
-                                android:layout_width="@dimen/_52sdp"
-                                android:layout_height="wrap_content"
-                                android:gravity="end"
-                                android:letterSpacing="0.06"
-                                android:text="@string/column_players"
-                                android:textColor="@color/ui_text_faint"
-                                android:textSize="@dimen/_7ssp" />
-
-                            <TextView
-                                android:layout_width="@dimen/_44sdp"
-                                android:layout_height="wrap_content"
-                                android:gravity="end"
-                                android:letterSpacing="0.06"
-                                android:text="@string/column_ping"
-                                android:textColor="@color/ui_text_faint"
-                                android:textSize="@dimen/_7ssp" />
+                            <TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/srv_col_server" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" android:layout_weight="1"/>
+<TextView android:layout_width="@dimen/_70sdp" android:layout_height="wrap_content"  android:text="@string/column_players" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" />
+<TextView android:layout_width="@dimen/_44sdp" android:layout_height="wrap_content"  android:text="@string/column_ping" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" android:gravity="end"/>
+<Space android:layout_width="@dimen/_36sdp" android:layout_height="@dimen/_1sdp"  />
+<TextView android:id="@+id/list_count" android:layout_width="1px" android:layout_height="1px"  android:visibility="gone" />
                         </LinearLayout>
 
                         <FrameLayout
@@ -375,6 +158,7 @@
                     <!-- detail panel -->
                     <FrameLayout
                         android:id="@+id/info_card"
+                        android:visibility="gone"
                         android:layout_width="@dimen/_196sdp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="@dimen/_8sdp"
@@ -419,6 +203,8 @@
                                     android:textColor="@color/launcher_text"
                                     android:textSize="@dimen/_11ssp"
                                     android:textStyle="bold" />
+
+                                <ImageView android:layout_width="@dimen/_24sdp" android:layout_height="@dimen/_24sdp"  android:id="@+id/btn_close_detail" android:src="@drawable/ic_back" android:tint="@color/launcher_text" android:padding="@dimen/_6sdp" android:background="@drawable/launcher_btn_outline" android:contentDescription="@string/srv_close" android:rotation="180"/>
 
                                 <ImageView
                                     android:id="@+id/btn_favorite"
@@ -758,6 +544,10 @@
             </LinearLayout>
 
             <!-- ── page: mods ── -->
+            <FrameLayout android:id="@+id/page_files" android:layout_width="match_parent" android:layout_height="match_parent"  android:visibility="gone" />
+
+            <include layout="@layout/page_account" />
+
             <androidx.fragment.app.FragmentContainerView
                 android:id="@+id/page_mods"
                 android:layout_width="match_parent"

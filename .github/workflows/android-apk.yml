@@ -3,7 +3,7 @@ name: Build debug APK (compile-only)
 # The APK has no proprietary GTA:SA files, so it cannot run the game.
 on:
   push:
-    branches: [build/android-apk, feature/indonesian-localization, feature/data-downloader]
+    branches: [build/android-apk, feature/indonesian-localization, feature/data-downloader, feature/ui-redesign-v0.3.0]
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,24 @@ jobs:
             echo "::error title=Build failed::$msg"
             exit 1
           fi
+
+      # Report only: the inherited code base has findings of its own. The annotation lists the errors.
+      - name: Android lint
+        shell: bash
+        run: |
+          ./gradlew lintDebug -PskipGtasaCheck=true --no-daemon > lint.log 2>&1 || true
+          python3 - <<'PY'
+          import collections, glob, xml.etree.ElementTree as ET
+          files = glob.glob('app/build/reports/lint-results*.xml')
+          if not files:
+              print('::warning title=Lint::no report was produced')
+              raise SystemExit
+          issues = ET.parse(files[0]).getroot().findall('issue')
+          count = collections.Counter(i.get('severity') for i in issues)
+          errors = ['%s %s:%s' % (i.get('id'), i.find('location').get('file').split('/src/')[-1], i.find('location').get('line'))
+                    for i in issues if i.get('severity') in ('Error', 'Fatal')]
+          print('::notice title=Lint::%s%%0A%s' % (dict(count), '%0A'.join(errors[:60])))
+          PY
 
       - name: Verify debug APK
         shell: bash

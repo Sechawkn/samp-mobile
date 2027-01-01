@@ -73,7 +73,6 @@ import com.sampmobile.launcher.R;
 import com.sampmobile.launcher.ui.GameDataImportDialog;
 import com.sampmobile.launcher.ui.widget.GtaOptionView;
 import com.sampmobile.launcher.ui.widget.GtaSaSliderView;
-import com.sampmobile.launcher.ui.widget.GtaTabStrip;
 import com.sampmobile.launcher.utils.GameDataImporter;
 import com.sampmobile.launcher.utils.LauncherThemeManager;
 import com.sampmobile.launcher.utils.Utils;
@@ -81,36 +80,36 @@ import com.sampmobile.launcher.utils.Utils;
 @Obfuscate
 public class SettingsPageFragment extends Fragment implements LauncherThemeManager.ThemeListener {
 
-    private static final int CAT_MULTIPLAYER = 0;
-    private static final int CAT_GRAPHICS    = 1;
-    private static final int CAT_CAMERA      = 2;
-    private static final int CAT_CONTROLS    = 3;
-    private static final int CAT_AUDIO       = 4;
-    private static final int CAT_HUD_CHAT    = 5;
-    private static final int CAT_SCREENSHOTS = 6;
-    private static final int CAT_LOGS        = 7;
-    private static final int CAT_HELP_ABOUT  = 8;
+    private static final int CAT_GENERAL     = 0;
+    private static final int CAT_SCREENSHOTS = 9;
+    private static final int CAT_LOGS        = 10;
+    private static final int CAT_HELP_ABOUT  = 11;
 
     private final String[] CATEGORY_TITLES = {
+            Tr.s(R.string.set_general, "常规"),
+            Tr.s(R.string.set_chat, "聊天"),
+            Tr.s(R.string.set_gamefiles, "游戏文件"),
+            Tr.s(R.string.set_scripts, "脚本"),
             Tr.s(R.string.java_settings_page_fragment_199, "联机"),
             Tr.s(R.string.java_settings_page_fragment_200, "画面"),
             Tr.s(R.string.java_settings_page_fragment_201, "镜头"),
             Tr.s(R.string.java_settings_page_fragment_202, "操作"),
             Tr.s(R.string.java_settings_page_fragment_203, "音频"),
-            Tr.s(R.string.java_settings_page_fragment_204, "界面与聊天"),
             Tr.s(R.string.java_settings_page_fragment_205, "截图库"),
             Tr.s(R.string.java_settings_page_fragment_206, "问题反馈"),
             Tr.s(R.string.java_settings_page_fragment_207, "帮助与关于")
     };
 
-    private int currentCategory = CAT_MULTIPLAYER;
+    private int currentCategory = CAT_GENERAL;
+    private TextView[] categoryRows;
+    private TextView[] versionSegments;
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
     private View rootView;
 
     private View[] categoryPanels;
 
     private EditText et_settings_nickname;
-    private GtaOptionView samp_version, charset, fps_limit;
+    private GtaOptionView charset, fps_limit;
     private MaterialAutoCompleteTextView game_version;
     private GtaOptionView dropdown_aspect_ratio, dropdown_visual_fx, dropdown_shadows, dropdown_car_reflections, dropdown_traffic_mode;
     private GtaOptionView dropdown_ped_cam_zoom, dropdown_veh_cam_height;
@@ -181,7 +180,6 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     private SharedPreferences settings_prefs;
     private RelativeLayout game_version_layout;
 
-    private static final String[] SAMP_VERSION_ITEMS = {"0.3.7", "0.3.7-R4", "0.3.7-R5", "0.3.DL-R1"};
     private static final String[] CHARSET_ITEMS = {"GBK", "UTF-8", "BIG5", "CP1251"};
     private final String[] FPS_ITEMS = {Tr.s(R.string.java_settings_page_fragment_208, "无限制"), "30", "45", "60", "75", "90", "120", "144"};
     private static final int[] FPS_VALUES = {0, 30, 45, 60, 75, 90, 120, 144};
@@ -206,12 +204,15 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     private final String[] FONT_FAMILY_ITEMS = {Tr.s(R.string.java_settings_page_fragment_247, "默认中文黑体"), Tr.s(R.string.java_settings_page_fragment_248, "经典西文粗体"), Tr.s(R.string.java_settings_page_fragment_249, "自定义字体")};
 
     private static final int[] PANEL_LAYOUTS = {
+            R.layout.settings_panel_general,
+            R.layout.settings_panel_hud_chat,
+            R.layout.settings_panel_gamefiles,
+            R.layout.settings_panel_scripts,
             R.layout.settings_panel_multiplayer,
             R.layout.settings_panel_graphics,
             R.layout.settings_panel_camera,
             R.layout.settings_panel_controls,
             R.layout.settings_panel_audio,
-            R.layout.settings_panel_hud_chat,
             R.layout.settings_panel_screenshots,
             R.layout.settings_panel_logs,
             R.layout.settings_panel_help_about
@@ -306,6 +307,10 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         updateGraphicsPresetUI();
         updateScreenshotModeUI();
         updateHudEditorButtonUI();
+        if (categoryRows != null) {
+            styleCategoryRows();
+            styleVersionSegments();
+        }
         if (screenshotAdapter != null) {
             screenshotAdapter.notifyDataSetChanged();
         }
@@ -314,7 +319,6 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     private void initViews(View view) {
 
         et_settings_nickname = view.findViewById(R.id.et_settings_nickname);
-        samp_version = view.findViewById(R.id.samp_version);
         game_version = view.findViewById(R.id.game_version);
         charset = view.findViewById(R.id.charset);
         game_version_layout = view.findViewById(R.id.game_version_layout);
@@ -499,39 +503,55 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
     }
 
     private void setupCategoryNavigation(View view) {
-        categoryPanels = new View[]{
-                view.findViewById(R.id.panel_multiplayer),
-                view.findViewById(R.id.panel_graphics),
-                view.findViewById(R.id.panel_camera),
-                view.findViewById(R.id.panel_controls),
-                view.findViewById(R.id.panel_audio),
-                view.findViewById(R.id.panel_hud_chat),
-                view.findViewById(R.id.panel_screenshots),
-                view.findViewById(R.id.panel_logs),
-                view.findViewById(R.id.panel_help_about)
-        };
+        int[] ids = {R.id.panel_general, R.id.panel_hud_chat, R.id.panel_gamefiles, R.id.panel_scripts,
+                R.id.panel_multiplayer, R.id.panel_graphics, R.id.panel_camera, R.id.panel_controls,
+                R.id.panel_audio, R.id.panel_screenshots, R.id.panel_logs, R.id.panel_help_about};
+        categoryPanels = new View[ids.length];
+        for (int i = 0; i < ids.length; i++) categoryPanels[i] = view.findViewById(ids[i]);
 
-        GtaTabStrip tabs = view.findViewById(R.id.settings_tabs);
-        tabs.setTabs(CATEGORY_TITLES);
-        tabs.setOnTabSelectedListener((index, reselected) -> {
-            if (reselected) {
-                if (categoryPanels[index] instanceof android.widget.ScrollView) {
-                    ((android.widget.ScrollView) categoryPanels[index]).smoothScrollTo(0, 0);
-                }
-                return;
-            }
-            switchCategory(index);
-            View panel = categoryPanels[index];
-            panel.animate().cancel();
-            panel.setAlpha(0f);
-            panel.setTranslationY(8f * getResources().getDisplayMetrics().density);
-            panel.animate().alpha(1f).translationY(0f).setDuration(180).start();
-        });
-        switchCategory(CAT_MULTIPLAYER);
+        ViewGroup list = view.findViewById(R.id.settings_categories);
+        list.removeAllViews();
+        categoryRows = new TextView[ids.length];
+        float dp = getResources().getDisplayMetrics().density;
+        for (int i = 0; i < ids.length; i++) {
+            final int index = i;
+            TextView row = new TextView(view.getContext());
+            row.setText(CATEGORY_TITLES[i]);
+            row.setTextSize(13);
+            row.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            row.setPadding((int) (10 * dp), 0, (int) (6 * dp), 0);
+            row.setOnClickListener(v -> switchCategory(index));
+            list.addView(row, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (36 * dp)));
+            categoryRows[i] = row;
+        }
+
+        versionSegments = new TextView[]{view.findViewById(R.id.set_ver_0), view.findViewById(R.id.set_ver_1),
+                view.findViewById(R.id.set_ver_2), view.findViewById(R.id.set_ver_3)};
+        for (int i = 0; i < versionSegments.length; i++) {
+            final int version = i;
+            versionSegments[i].setOnClickListener(v -> {
+                savePreference("samp_version", version);
+                styleVersionSegments();
+            });
+        }
+        view.findViewById(R.id.btn_open_mods).setOnClickListener(v ->
+                ((com.sampmobile.launcher.MainActivity) requireActivity()).openModManager());
+        switchCategory(CAT_GENERAL);
+    }
+
+    private void styleVersionSegments() {
+        int saved = settings_prefs.getInt("samp_version", 0);
+        com.sampmobile.launcher.ui.Segments.select(Math.min(Math.max(saved, 0), 3), versionSegments);
+    }
+
+    private void styleCategoryRows() {
+        com.sampmobile.launcher.ui.Segments.select(currentCategory, categoryRows);
     }
 
     private void switchCategory(int catIdx) {
         currentCategory = catIdx;
+        styleCategoryRows();
 
         for (int i = 0; i < categoryPanels.length; i++) {
             categoryPanels[i].setVisibility((i == catIdx) ? View.VISIBLE : View.GONE);
@@ -598,7 +618,7 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
             });
         }
 
-        bindIndexedDropdown(samp_version, SAMP_VERSION_ITEMS, "samp_version", 0);
+        styleVersionSegments();
 
         ArrayAdapter<String> charsetAdapter = createDropdownAdapter(CHARSET_ITEMS);
         charset.setAdapter(charsetAdapter);
@@ -1032,7 +1052,8 @@ public class SettingsPageFragment extends Fragment implements LauncherThemeManag
         if (slider_theme_hue != null) slider_theme_hue.setValue(hue);
         if (tv_theme_hue_val != null) tv_theme_hue_val.setText(hue + "°");
 
-        samp_version.setText(SAMP_VERSION_ITEMS[Math.min(Math.max(settings_prefs.getInt("samp_version", 0), 0), SAMP_VERSION_ITEMS.length - 1)], false);
+        styleVersionSegments();
+        et_settings_nickname.setText(settings_prefs.getString("nick_name", "samp_player"));
         charset.setText(settings_prefs.getString("charset", "GBK"), false);
         fps_limit.setText(fpsValueToLabel(settings_prefs.getInt("fps_limit", 0)), false);
 

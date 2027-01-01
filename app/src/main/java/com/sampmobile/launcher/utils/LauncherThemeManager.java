@@ -127,27 +127,16 @@ public class LauncherThemeManager {
     /**
      * Nav rail selection marker: soft accent pill behind the item + accent bar hugging the rail's left edge.
      */
+    /** Selected rail entry: a rounded square, accent fading into a deeper shade. */
     public static Drawable createNavIndicatorDrawable(Context ctx, int accentColor) {
         float dp = ctx.getResources().getDisplayMetrics().density;
-
-        GradientDrawable pill = new GradientDrawable();
-        pill.setColor(withAlpha(accentColor, 0x26));
-        pill.setCornerRadius(12 * dp);
-
-        GradientDrawable bar = new GradientDrawable();
-        bar.setColor(accentColor);
-        float r = 3 * dp;
-        bar.setCornerRadii(new float[]{0, 0, r, r, r, r, 0, 0});
-        int barWidth = Math.max(2, Math.round(3 * dp));
-
-        LayerDrawable layer = new LayerDrawable(new Drawable[]{pill, bar});
-        int padH = Math.round(7 * dp);
-        int padV = Math.round(3 * dp);
-        layer.setLayerInset(0, padH, padV, padH, padV);
-        layer.setLayerGravity(1, Gravity.LEFT | Gravity.FILL_VERTICAL);
-        layer.setLayerWidth(1, barWidth);
-        int barInset = Math.round(11 * dp);
-        layer.setLayerInset(1, 0, barInset, 0, barInset);
+        int deep = Color.rgb(Color.red(accentColor) * 2 / 3, Color.green(accentColor) * 2 / 3,
+                Color.blue(accentColor) * 2 / 3);
+        GradientDrawable square = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{accentColor, deep});
+        square.setCornerRadius(12 * dp);
+        LayerDrawable layer = new LayerDrawable(new Drawable[]{square});
+        layer.setLayerInset(0, Math.round(5 * dp), Math.round(2 * dp), Math.round(5 * dp), Math.round(2 * dp));
         return layer;
     }
 

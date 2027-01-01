@@ -22,6 +22,7 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -51,12 +52,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import com.sampmobile.launcher.ui.GameDataImportDialog;
+import com.sampmobile.launcher.ui.Segments;
+import com.sampmobile.launcher.ui.fragment.FilesFragment;
 import com.sampmobile.launcher.ui.adapter.PlayersAdapter;
 import com.sampmobile.launcher.ui.adapter.RulesAdapter;
 import com.sampmobile.launcher.ui.adapter.ServerAdapter;
 import com.sampmobile.launcher.ui.fragment.ModsManagerFragment;
 import com.sampmobile.launcher.ui.fragment.SettingsPageFragment;
-import com.sampmobile.launcher.ui.widget.GtaTabStrip;
 import com.sampmobile.launcher.utils.GameDataImporter;
 import com.sampmobile.launcher.utils.LauncherFonts;
 import com.sampmobile.launcher.utils.LauncherThemeManager;
@@ -72,18 +74,20 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
     }
 
 
-    private static final int PAGE_SERVERS = 0;
-    private static final int PAGE_MODS = 1;
-    private static final int PAGE_SETTINGS = 2;
+    // the first five pages are the rail entries, in rail order; the mod manager is a sub-page
+    private static final int PAGE_PLAY = 0;
+    private static final int PAGE_SERVERS = 1;
+    private static final int PAGE_FILES = 2;
+    private static final int PAGE_ACCOUNT = 3;
+    private static final int PAGE_SETTINGS = 4;
+    private static final int PAGE_MODS = 5;
+
+    private static final String PREF_SELECTED_SERVER = "selected_server";
+    private static final String PROJECT_URL = "https://github.com/Sechawkn/samp-mobile";
+    private static final String TAG_FILES = "frag_files";
 
     private static final String TAG_MODS = "frag_mods";
     private static final String TAG_SETTINGS = "frag_settings";
-
-    private static final int[] SERVER_TAB_MODES = {
-            ServerAdapter.MODE_FAVORITES,
-            ServerAdapter.MODE_INTERNET,
-            ServerAdapter.MODE_RECENT
-    };
 
     private ServerAdapter serverAdapter;
     private List<ServerModel> serverModel;
@@ -96,7 +100,11 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
 
     private int currentTab = ServerAdapter.MODE_FAVORITES;
 
-    private int currentPage = PAGE_SERVERS;
+    private int currentPage = PAGE_PLAY;
+    private int modsParent = PAGE_FILES;
+    private ServerAdapter homeAdapter;
+    private ServerModel homeServer;
+    private TextView[] serverSegments;
     private SettingsPageFragment.ViewBuilder settingsBuilder;
     private View[] pageViews;
     private ViewGroup[] navItems;
@@ -202,6 +210,7 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
 
         initViews();
         initServerList();
+        initHome();
         initNavigation();
         initButtons();
         LauncherThemeManager.addListener(this);
@@ -308,7 +317,22 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         }
 
         serverAdapter = new ServerAdapter(this, serverModel, ServerAdapter.MODE_FAVORITES);
-        serverAdapter.setOnServerSelectListener(this::onServerSelected);
+        serverAdapter.setOnServerSelectListener(server -> {
+            // only one list may hold the selection, or its query refresh would take the choice back
+            if (server != null && homeAdapter != null) homeAdapter.clearSelection();
+            onServerSelected(server);
+        });
+        serverAdapter.setOnRowActionListener(new ServerAdapter.OnRowActionListener() {
+            @Override
+            public void onConnect(ServerModel server) {
+                connect(server);
+            }
+
+            @Override
+            public void onToggleFavorite(ServerModel server) {
+                toggleFavorite(server);
+            }
+        });
         serverAdapter.setOnListLoadedListener(() -> {
             swipeRefreshLayout.setRefreshing(false);
             listLoading = false;
@@ -318,6 +342,12 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
             @Override
             public void onChanged() {
                 updateListMeta();
+            }
+
+            @Override
+            public void onItemRangeChanged(int positionStart, int itemCount) {
+                updateServersSummary();
+                updateHome();
             }
 
             @Override
@@ -339,6 +369,7 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
     private void updateListMeta() {
         int count = serverAdapter.getItemCount();
         listCount.setText(getString(R.string.servers_count, count));
+        updateServersSummary();
         if (count > 0) {
             listEmpty.setVisibility(View.GONE);
             return;
@@ -359,19 +390,194 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         listEmpty.setVisibility(View.VISIBLE);
     }
 
+    private void updateServersSummary() {
+        ((TextView) findViewById(R.id.servers_summary)).setText(
+                getString(R.string.srv_summary, serverAdapter.getItemCount(), serverAdapter.totalPlayers()));
+    }
+
+    private SharedPreferences prefs() {
+        return getSharedPreferences("samp_settings", Context.MODE_PRIVATE);
+    }
+
+    private void initHome() {
+        RecyclerView list = findViewById(R.id.home_list);
+        list.setLayoutManager(new LinearLayoutManager(this));
+        if (list.getItemAnimator() instanceof SimpleItemAnimator) {
+            ((SimpleItemAnimator) list.getItemAnimator()).setSupportsChangeAnimations(false);
+        }
+        homeAdapter = new ServerAdapter(this, new ArrayList<>(), ServerAdapter.MODE_FAVORITES);
+        homeAdapter.setItemLayout(R.layout.layout_server_item_compact);
+        homeAdapter.setOnServerSelectListener(server -> {
+            if (server == null) return;
+            serverAdapter.clearSelection();
+            chooseHomeServer(server);
+        });
+        homeAdapter.setOnListLoadedListener(() -> {
+            if (homeServer == null) {
+                homeServer = homeAdapter.find(prefs().getString(PREF_SELECTED_SERVER, ""));
+            }
+            updateHome();
+        });
+        homeAdapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override
+            public void onChanged() {
+                updateHome();
+            }
+
+            @Override
+            public void onItemRangeChanged(int positionStart, int itemCount) {
+                updateHome();
+            }
+        });
+        list.setAdapter(homeAdapter);
+        homeAdapter.refresh();
+
+        EditText nickname = findViewById(R.id.home_nickname);
+        nickname.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String nick = s.toString().trim();
+                if (!nick.isEmpty()) prefs().edit().putString("nick_name", nick).apply();
+            }
+        });
+
+        String version = "";
+        try {
+            version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            Log.w("MainActivity", e);
+        }
+        ((TextView) findViewById(R.id.home_version_pill)).setText("v" + version);
+
+        findViewById(R.id.home_primary).setOnClickListener(v -> {
+            if (homeServer == null) {
+                showPage(PAGE_SERVERS);
+            } else if (nickname.getText().toString().trim().isEmpty()) {
+                Toast.makeText(this, R.string.home_need_nickname, Toast.LENGTH_LONG).show();
+            } else {
+                connect(homeServer);
+            }
+        });
+        findViewById(R.id.home_change).setOnClickListener(v -> showPage(PAGE_SERVERS));
+        findViewById(R.id.home_search).setOnClickListener(v -> {
+            showPage(PAGE_SERVERS);
+            searchEditText.requestFocus();
+        });
+        findViewById(R.id.home_add).setOnClickListener(v -> showAddServerDialog());
+
+        findViewById(R.id.acc_redeem).setOnClickListener(v -> showInfo(R.string.acc_redeem, R.string.acc_redeem_info));
+        findViewById(R.id.acc_discord).setOnClickListener(v -> showInfo(R.string.acc_discord, R.string.acc_discord_info));
+        findViewById(R.id.acc_website).setOnClickListener(v -> openLink(PROJECT_URL));
+        findViewById(R.id.acc_nickname).setOnClickListener(v -> {
+            showPage(PAGE_PLAY);
+            nickname.requestFocus();
+        });
+        refreshNickname();
+        updateHome();
+    }
+
+    private void showInfo(int title, int message) {
+        new AlertDialog.Builder(this).setTitle(title).setMessage(message)
+                .setPositiveButton(R.string.fm_ok, null).show();
+    }
+
+    private void refreshNickname() {
+        EditText nickname = findViewById(R.id.home_nickname);
+        String saved = prefs().getString("nick_name", "");
+        if (!saved.contentEquals(nickname.getText())) nickname.setText(saved);
+    }
+
+    private void chooseHomeServer(ServerModel server) {
+        if (server == null) return;
+        homeServer = server;
+        prefs().edit().putString(PREF_SELECTED_SERVER, server.address()).apply();
+        updateHome();
+    }
+
+    private void updateHome() {
+        if (homeAdapter == null) return;
+        TextView name = findViewById(R.id.home_server_name);
+        TextView address = findViewById(R.id.home_server_address);
+        TextView online = findViewById(R.id.home_online);
+        TextView slots = findViewById(R.id.home_slots);
+        ProgressBar bar = findViewById(R.id.home_players_bar);
+        String[] versions = {"0.3.7", "0.3.7-R4", "0.3.7-R5", "0.3.DL"};
+        int version = prefs().getInt("samp_version", 0);
+        ((TextView) findViewById(R.id.home_version)).setText(versions[Math.max(0, Math.min(version, 3))]);
+
+        boolean chosen = homeServer != null;
+        name.setText(chosen ? homeServer.server_name : getString(R.string.home_none));
+        address.setText(chosen ? homeServer.address() : "");
+        boolean known = chosen && !"-".equals(homeServer.server_ping);
+        online.setText(known ? homeServer.server_players : "—");
+        slots.setText(known ? homeServer.server_maxplayers : "—");
+        int progress = 0;
+        if (known) {
+            try {
+                int max = Integer.parseInt(homeServer.server_maxplayers.trim());
+                if (max > 0) progress = Integer.parseInt(homeServer.server_players.trim()) * 100 / max;
+            } catch (NumberFormatException e) {
+                Log.w("MainActivity", e);
+            }
+        }
+        bar.setProgress(Math.min(100, progress));
+        ((TextView) findViewById(R.id.home_primary)).setText(chosen ? R.string.home_connect : R.string.home_choose);
+        findViewById(R.id.home_change).setVisibility(chosen ? View.VISIBLE : View.GONE);
+        findViewById(R.id.home_list_empty).setVisibility(homeAdapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private int favoriteCount() {
+        try {
+            java.io.File file = new java.io.File(getExternalFilesDir(null), "servers.json");
+            if (!file.exists() || file.length() == 0) return 0;
+            return new org.json.JSONObject(Utils.readJSONFromFile(file)).getJSONArray("servers").length();
+        } catch (Exception e) {
+            Log.w("MainActivity", e);
+            return 0;
+        }
+    }
+
+    private void updateAccount() {
+        String nick = prefs().getString("nick_name", "");
+        ((TextView) findViewById(R.id.acc_nickname)).setText(nick.isEmpty() ? getString(R.string.acc_not_set) : nick);
+        ((TextView) findViewById(R.id.acc_favorite_count)).setText(String.valueOf(favoriteCount()));
+        ((TextView) findViewById(R.id.acc_premium_expires)).setText("—");
+    }
+
     private void initNavigation() {
-        GtaTabStrip serverTabs = findViewById(R.id.server_tabs);
-        serverTabs.setTabs(getString(R.string.tab_favorites), getString(R.string.tab_internet), getString(R.string.tab_recent));
-        serverTabs.setOnTabSelectedListener((index, reselected) -> selectTab(SERVER_TAB_MODES[index]));
+        serverSegments = new TextView[]{
+                findViewById(R.id.tab_hosted), findViewById(R.id.tab_fav), findViewById(R.id.tab_recent)};
+        int[] modes = {ServerAdapter.MODE_INTERNET, ServerAdapter.MODE_FAVORITES, ServerAdapter.MODE_RECENT};
+        for (int i = 0; i < serverSegments.length; i++) {
+            final int mode = modes[i];
+            serverSegments[i].setOnClickListener(v -> {
+                selectTab(mode);
+                styleServerSegments();
+            });
+        }
+        styleServerSegments();
 
         pageViews = new View[]{
+                findViewById(R.id.page_home),
                 findViewById(R.id.page_servers),
-                findViewById(R.id.page_mods),
-                findViewById(R.id.page_settings)
+                findViewById(R.id.page_files),
+                findViewById(R.id.page_account),
+                findViewById(R.id.page_settings),
+                findViewById(R.id.page_mods)
         };
         navItems = new ViewGroup[]{
+                findViewById(R.id.nav_play),
                 findViewById(R.id.nav_servers),
-                findViewById(R.id.nav_mods),
+                findViewById(R.id.nav_files),
+                findViewById(R.id.nav_account),
                 findViewById(R.id.nav_settings)
         };
         navIndicator = findViewById(R.id.nav_indicator);
@@ -382,8 +588,21 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
 
         findViewById(R.id.nav_offline).setOnClickListener(v -> showOfflineDialog());
         findViewById(R.id.nav_exit).setOnClickListener(v -> quitApp());
+        findViewById(R.id.btn_close_detail).setOnClickListener(v -> serverAdapter.clearSelection());
 
         updateNavStyles(false);
+    }
+
+    private void styleServerSegments() {
+        int selected = currentTab == ServerAdapter.MODE_INTERNET ? 0
+                : currentTab == ServerAdapter.MODE_FAVORITES ? 1 : 2;
+        Segments.select(selected, serverSegments);
+    }
+
+    /** Opens the mod manager as a sub-page of the page that asked for it. */
+    public void openModManager() {
+        modsParent = currentPage == PAGE_SETTINGS ? PAGE_SETTINGS : PAGE_FILES;
+        showPage(PAGE_MODS);
     }
 
     private void selectTab(int mode) {
@@ -400,14 +619,14 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
     private void updateNavStyles(boolean animate) {
         int accentColor = LauncherThemeManager.getAccentColor(this);
         int dimColor = getColor(R.color.launcher_text_dim);
+        int selectedPage = currentPage == PAGE_MODS ? modsParent : currentPage;
 
         for (int i = 0; i < navItems.length; i++) {
-            int color = i == currentPage ? accentColor : dimColor;
+            int color = i == selectedPage ? getColor(R.color.launcher_on_accent) : dimColor;
             ((ImageView) navItems[i].getChildAt(0)).setImageTintList(ColorStateList.valueOf(color));
-            ((TextView) navItems[i].getChildAt(1)).setTextColor(color);
         }
 
-        View target = navItems[currentPage];
+        View target = navItems[selectedPage];
         if (!target.isLaidOut()) {
             target.post(() -> updateNavStyles(false));
             return;
@@ -415,26 +634,29 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         navIndicator.setVisibility(View.VISIBLE);
         navIndicator.animate().cancel();
         if (animate) {
-            navIndicator.animate().translationY(target.getTop()).setDuration(240)
+            navIndicator.animate().translationY(target.getTop() + ((View) target.getParent()).getTop()).setDuration(240)
                     .setInterpolator(new DecelerateInterpolator(1.8f)).start();
         } else {
-            navIndicator.setTranslationY(target.getTop());
+            navIndicator.setTranslationY(target.getTop() + ((View) target.getParent()).getTop());
         }
     }
 
     private Fragment ensurePageFragment(int page) {
-        String tag = page == PAGE_MODS ? TAG_MODS : TAG_SETTINGS;
+        String tag = page == PAGE_MODS ? TAG_MODS : page == PAGE_FILES ? TAG_FILES : TAG_SETTINGS;
         FragmentManager fm = getSupportFragmentManager();
         Fragment frag = fm.findFragmentByTag(tag);
         if (frag == null && !fm.isStateSaved()) {
-            frag = page == PAGE_MODS ? new ModsManagerFragment() : new SettingsPageFragment();
+            frag = page == PAGE_MODS ? new ModsManagerFragment()
+                    : page == PAGE_FILES ? new FilesFragment() : new SettingsPageFragment();
             if (page == PAGE_SETTINGS && settingsBuilder != null) {
                 ((SettingsPageFragment) frag).setPrebuiltView(settingsBuilder.finish());
                 settingsBuilder = null;
             }
+            int container = page == PAGE_MODS ? R.id.page_mods
+                    : page == PAGE_FILES ? R.id.page_files : R.id.page_settings;
             fm.beginTransaction()
                     .setReorderingAllowed(true)
-                    .add(page == PAGE_MODS ? R.id.page_mods : R.id.page_settings, frag, tag)
+                    .add(container, frag, tag)
                     .commitNowAllowingStateLoss();
         }
         return frag;
@@ -443,10 +665,18 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
     private void showPage(int page) {
         if (page == currentPage) return;
 
-        if (page != PAGE_SERVERS) {
+        if (page == PAGE_PLAY) {
+            refreshNickname();
+            homeAdapter.refresh();
+            updateHome();
+        } else if (page == PAGE_ACCOUNT) {
+            updateAccount();
+        } else if (page == PAGE_FILES || page == PAGE_SETTINGS || page == PAGE_MODS) {
             Fragment frag = ensurePageFragment(page);
             if (frag instanceof SettingsPageFragment) {
                 ((SettingsPageFragment) frag).onPageShown();
+            } else if (frag instanceof FilesFragment) {
+                ((FilesFragment) frag).onPageShown();
             }
         }
 
@@ -484,6 +714,8 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
             navIndicator.setBackground(LauncherThemeManager.createNavIndicatorDrawable(this, accentColor));
             updateNavStyles(false);
         }
+        if (serverSegments != null) styleServerSegments();
+        if (homeAdapter != null) homeAdapter.notifyDataSetChanged();
         View btnJoin = findViewById(R.id.btn_join);
         if (btnJoin != null) {
             btnJoin.setBackgroundTintList(ColorStateList.valueOf(accentColor));
@@ -527,6 +759,8 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
     private void onServerSelected(ServerModel server) {
         int gen = ++detailsGeneration;
         updateDeleteVisibility();
+        findViewById(R.id.info_card).setVisibility(server == null ? View.GONE : View.VISIBLE);
+        chooseHomeServer(server);
 
         if (server == null) {
             detailAddress = null;
@@ -693,6 +927,7 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         if (currentTab == ServerAdapter.MODE_FAVORITES) {
             refreshServers();
         }
+        homeAdapter.refresh();
     }
 
     private void openLink(String url) {
@@ -712,6 +947,10 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
             Toast.makeText(this, R.string.no_server_selected, Toast.LENGTH_LONG).show();
             return;
         }
+        connect(server);
+    }
+
+    private void connect(ServerModel server) {
 
         if (!Utils.isOnline(this)) {
             Toast.makeText(this, R.string.no_internet, Toast.LENGTH_LONG).show();
@@ -857,6 +1096,7 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
                         if (currentTab == ServerAdapter.MODE_FAVORITES) {
                             refreshServers();
                         }
+                        homeAdapter.refresh();
                     } else {
                         Toast.makeText(this, R.string.server_already_exists, Toast.LENGTH_LONG).show();
                     }
@@ -913,13 +1153,22 @@ public class MainActivity extends AppCompatActivity implements LauncherThemeMana
         LauncherThemeManager.removeListener(this);
         detailExecutor.shutdownNow();
         if (serverAdapter != null) serverAdapter.shutdown();
+        if (homeAdapter != null) homeAdapter.shutdown();
         super.onDestroy();
     }
 
     @Override
     public void onBackPressed() {
-        if (currentPage != PAGE_SERVERS) {
-            showPage(PAGE_SERVERS);
+        if (currentPage == PAGE_FILES) {
+            Fragment files = getSupportFragmentManager().findFragmentByTag(TAG_FILES);
+            if (files instanceof FilesFragment && ((FilesFragment) files).goUp()) return;
+        }
+        if (currentPage == PAGE_MODS) {
+            showPage(modsParent);
+            return;
+        }
+        if (currentPage != PAGE_PLAY) {
+            showPage(PAGE_PLAY);
             return;
         }
         quitApp();

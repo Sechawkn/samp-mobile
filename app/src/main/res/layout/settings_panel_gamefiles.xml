@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/panel_gamefiles"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:scrollbars="none">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/_8sdp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/_10sdp" android:background="@drawable/launcher_card" android:orientation="vertical" android:padding="@dimen/_12sdp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingEnd="@dimen/_8sdp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_multiplayer_01" android:textColor="@color/launcher_accent" android:textSize="@dimen/_9ssp" android:textStyle="bold"/>
+
+                    <TextView android:id="@+id/tv_gamedata_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/_2sdp" android:text="@string/ui_multiplayer_02" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_7ssp"/>
+                </LinearLayout>
+
+                <TextView android:id="@+id/btn_open_gamedata" android:layout_width="wrap_content" android:layout_height="@dimen/_26sdp" android:layout_marginEnd="@dimen/_6sdp" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:text="@string/gd_open" android:textColor="@color/launcher_text" android:textSize="@dimen/_8ssp" android:textStyle="bold"/>
+
+                <TextView android:id="@+id/btn_import_gamedata_zip" android:tag="theme_accent_bg" android:layout_width="wrap_content" android:layout_height="@dimen/_26sdp" android:background="@drawable/launcher_btn_primary" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:text="@string/ui_multiplayer_03" android:textColor="@color/launcher_on_accent" android:textSize="@dimen/_8ssp" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+</LinearLayout>
+</ScrollView>

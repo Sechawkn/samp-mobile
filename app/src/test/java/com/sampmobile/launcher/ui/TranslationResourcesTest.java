@@ -23,7 +23,7 @@ public class TranslationResourcesTest {
 
     private static Map<String, List<String>> read(String dir) throws Exception {
         Map<String, List<String>> result = new TreeMap<>();
-        for (String file : new String[]{"strings.xml", "strings_ui.xml", "strings_java.xml", "strings_gamedata.xml"}) {
+        for (String file : new String[]{"strings.xml", "strings_ui.xml", "strings_java.xml", "strings_gamedata.xml", "strings_redesign.xml"}) {
             NodeList nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder()
                     .parse(new File("src/main/res/" + dir + "/" + file))
                     .getElementsByTagName("string");

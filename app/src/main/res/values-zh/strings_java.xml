@@ -310,7 +310,7 @@
     <string name="java_settings_page_fragment_307" formatted="false">"版本: v%s (%s) | 设备: %s %s | 系统: Android %s | 剩余空间: %d MB\n"</string>
     <string name="java_settings_page_fragment_308" formatted="false">"模组开关: Modloader=%b, AML=%b, JPatch=%b, MonetLoader=%b, CLEO=%b"</string>
     <string name="java_settings_page_fragment_309">"1. 在哪里开启和管理模组？\n"</string>
-    <string name="java_settings_page_fragment_310">"请返回启动器主界面，点击最左侧导航栏的「模组」板块。您可以在模组板块中统一开启或关闭各类加载器，并单独管理每一个模组包与脚本。\n\n"</string>
+    <string name="java_settings_page_fragment_310">"请返回启动器，打开「文件」页面并点击「模组管理」。您可以在其中统一开启或关闭各类加载器，并单独管理每一个模组包与脚本。\n\n"</string>
     <string name="java_settings_page_fragment_311">"2. 如何安装车包、人物皮肤、武器与贴图音效模组？\n"</string>
     <string name="java_settings_page_fragment_312">"客户端支持免打包文件替换。只需将下载好的模组文件夹（内含 .dff 模型、.txd 贴图或音效文件）放入游戏数据目录的 modloader/ 文件夹下，随后在主界面「模组」板块开启资源加载器即可自动生效，不会破坏原始数据包。\n\n"</string>
     <string name="java_settings_page_fragment_313">"3. 如何使用 Lua 辅助脚本与原生扩展插件？\n"</string>

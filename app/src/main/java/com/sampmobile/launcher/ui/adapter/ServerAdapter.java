@@ -53,6 +53,13 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
         void onListLoaded();
     }
 
+    /** Row buttons of the full server table. */
+    public interface OnRowActionListener {
+        void onConnect(ServerModel server);
+
+        void onToggleFavorite(ServerModel server);
+    }
+
     static class ViewHolder extends RecyclerView.ViewHolder {
         LinearLayout server_item;
         TextView server_name;
@@ -62,6 +69,8 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
         TextView server_players;
         View server_status;
         ProgressBar server_players_bar;
+        ImageView server_star;
+        View server_connect;
 
         public ViewHolder(View itemView) {
             super(itemView);
@@ -73,6 +82,8 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
             server_players = itemView.findViewById(R.id.server_players);
             server_status = itemView.findViewById(R.id.server_status);
             server_players_bar = itemView.findViewById(R.id.server_players_bar);
+            server_star = itemView.findViewById(R.id.server_star);
+            server_connect = itemView.findViewById(R.id.server_connect);
             LauncherFonts.applyCondensed(server_ping, server_players);
         }
     }
@@ -109,6 +120,9 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
         }
     }
 
+    private int itemLayout = R.layout.layout_server_item;
+    private OnRowActionListener rowActions;
+
     Activity activity;
     public List<ServerModel> serverModel;
     private final List<ServerModel> allServers = new ArrayList<>();
@@ -135,6 +149,38 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
 
     public void setOnListLoadedListener(OnListLoadedListener listener) {
         this.listLoadedListener = listener;
+    }
+
+    public void setItemLayout(int layout) {
+        itemLayout = layout;
+    }
+
+    public void setOnRowActionListener(OnRowActionListener listener) {
+        rowActions = listener;
+    }
+
+    public ServerModel find(String address) {
+        for (ServerModel s : allServers) {
+            if (s.address().equals(address)) return s;
+        }
+        return null;
+    }
+
+    public int totalPlayers() {
+        int total = 0;
+        for (ServerModel s : serverModel) total += Math.max(0, parseIntSafe(s.server_players));
+        return total;
+    }
+
+    private void select(ServerModel server) {
+        String address = server.address();
+        String old = selectedAddress;
+        selectedAddress = address;
+        for (int i = 0; i < serverModel.size(); i++) {
+            String a = serverModel.get(i).address();
+            if (a.equals(old) || a.equals(address)) notifyItemChanged(i);
+        }
+        if (selectListener != null) selectListener.onServerSelected(server);
     }
 
     public int getMode() {
@@ -201,7 +247,7 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
 
     @NonNull
     public ViewHolder onCreateViewHolder(ViewGroup parent, int i) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.layout_server_item, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(itemLayout, parent, false);
         return new ViewHolder(view);
     }
 
@@ -246,22 +292,24 @@ public class ServerAdapter extends RecyclerView.Adapter<ServerAdapter.ViewHolder
             viewHolder.server_item.setBackgroundResource(R.drawable.ui_row_bg);
         }
 
-        viewHolder.server_item.setOnClickListener(v -> {
-            String address = server.address();
-            if (address.equals(selectedAddress)) {
-                return;
-            }
-            String old = selectedAddress;
-            selectedAddress = address;
-            int count = serverModel.size();
-            for (int i = 0; i < count; i++) {
-                String a = serverModel.get(i).address();
-                if (a.equals(old) || a.equals(address)) {
-                    notifyItemChanged(i);
-                }
-            }
-            if (selectListener != null) selectListener.onServerSelected(server);
-        });
+        viewHolder.server_item.setOnClickListener(v -> select(server));
+
+        if (viewHolder.server_star != null) {
+            boolean favorite = Utils.isServerInFavorites(activity, server.address());
+            viewHolder.server_star.setImageResource(favorite ? R.drawable.ic_star : R.drawable.ic_star_outline);
+            viewHolder.server_star.setColorFilter(favorite ? accentColor : activity.getColor(R.color.launcher_text_dim));
+            viewHolder.server_star.setOnClickListener(v -> {
+                if (rowActions != null) rowActions.onToggleFavorite(server);
+                int index = serverModel.indexOf(server);
+                if (index >= 0) notifyItemChanged(index);
+            });
+        }
+        if (viewHolder.server_connect != null) {
+            viewHolder.server_connect.setOnClickListener(v -> {
+                select(server);
+                if (rowActions != null) rowActions.onConnect(server);
+            });
+        }
     }
 
     /**

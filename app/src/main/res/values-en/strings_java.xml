@@ -310,7 +310,7 @@
     <string name="java_settings_page_fragment_307" formatted="false">"Version: v%s (%s) | Device: %s %s | System: Android %s | Free space: %d MB\n"</string>
     <string name="java_settings_page_fragment_308" formatted="false">"Mod switches: Modloader=%b, AML=%b, JPatch=%b, MonetLoader=%b, CLEO=%b"</string>
     <string name="java_settings_page_fragment_309">"1. Where do I enable and manage mods?\n"</string>
-    <string name="java_settings_page_fragment_310">"Go back to the launcher main screen and tap \"Mods\" on the far-left bar. There you can toggle each loader and manage every mod pack and script.\n\n"</string>
+    <string name="java_settings_page_fragment_310">"Go back to the launcher, open Files and tap \"Mod manager\". There you can toggle each loader and manage every mod pack and script.\n\n"</string>
     <string name="java_settings_page_fragment_311">"2. How do I install vehicle, skin, weapon, texture and sound mods?\n"</string>
     <string name="java_settings_page_fragment_312">"Files can be replaced without repacking. Put the mod folder (.dff models, .txd textures or sounds) into modloader/ in the game data folder, then enable the resource loader under \"Mods\". The original data is not damaged.\n\n"</string>
     <string name="java_settings_page_fragment_313">"3. How do I use Lua scripts and native plugins?\n"</string>

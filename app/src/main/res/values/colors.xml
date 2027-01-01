@@ -95,9 +95,9 @@
 
     <!-- launcher palette -->
     <color name="ic_launcher_bg">#0C0D10</color>
-    <color name="launcher_bg">#06100B</color>
-    <color name="launcher_surface">#0E1F16</color>
-    <color name="launcher_surface_2">#163024</color>
+    <color name="launcher_bg">#050706</color>
+    <color name="launcher_surface">#0F1512</color>
+    <color name="launcher_surface_2">#18211C</color>
     <color name="launcher_stroke">#1AFFFFFF</color>
     <color name="launcher_accent">#10B981</color>
     <color name="launcher_accent_dim">#2910B981</color>
@@ -109,9 +109,9 @@
     <color name="launcher_danger">#F0555A</color>
 
     <!-- launcher glass layers (drawn over the sunset backdrop) -->
-    <color name="ui_glass">#A806130D</color>
+    <color name="ui_glass">#E6101613</color>
     <color name="ui_backdrop_scrim">#59000000</color>
-    <color name="ui_glass_strong">#C7040D08</color>
+    <color name="ui_glass_strong">#F20A0F0C</color>
     <color name="ui_glass_hi">#14FFFFFF</color>
     <color name="ui_inset">#47000000</color>
     <color name="ui_hairline">#16FFFFFF</color>

@@ -310,7 +310,7 @@
     <string name="java_settings_page_fragment_307" formatted="false">"Versi: v%s (%s) | Perangkat: %s %s | Sistem: Android %s | Sisa ruang: %d MB\n"</string>
     <string name="java_settings_page_fragment_308" formatted="false">"Sakelar mod: Modloader=%b, AML=%b, JPatch=%b, MonetLoader=%b, CLEO=%b"</string>
     <string name="java_settings_page_fragment_309">"1. Di mana mengaktifkan dan mengelola mod?\n"</string>
-    <string name="java_settings_page_fragment_310">"Kembali ke layar utama launcher, ketuk bagian \"Mod\" di bilah paling kiri. Di sana Anda bisa mengaktifkan tiap loader serta mengelola setiap paket mod dan script.\n\n"</string>
+    <string name="java_settings_page_fragment_310">"Kembali ke launcher, buka File lalu ketuk \"Kelola mod\". Di sana Anda bisa mengaktifkan tiap loader serta mengelola setiap paket mod dan script.\n\n"</string>
     <string name="java_settings_page_fragment_311">"2. Bagaimana memasang mod kendaraan, skin, senjata, tekstur, dan suara?\n"</string>
     <string name="java_settings_page_fragment_312">"Klien mendukung penggantian file tanpa dikemas. Taruh folder mod (berisi model .dff, tekstur .txd, atau suara) di folder modloader/ pada data game, lalu aktifkan loader resource di bagian \"Mod\". Paket data asli tidak rusak.\n\n"</string>
     <string name="java_settings_page_fragment_313">"3. Bagaimana memakai script Lua dan plugin native?\n"</string>
