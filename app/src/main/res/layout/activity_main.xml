@@ -73,7 +73,7 @@
                 android:orientation="vertical">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="@dimen/_8sdp" android:layout_marginTop="@dimen/_8sdp">
-<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1">
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/tab_servers" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_16ssp" />
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_7ssp" android:id="@+id/servers_summary"/>
 </LinearLayout>
@@ -113,7 +113,7 @@
                             android:paddingStart="@dimen/_14sdp"
                             android:paddingEnd="@dimen/_14sdp">
 
-                            <TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/srv_col_server" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" android:layout_weight="1"/>
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content"  android:text="@string/srv_col_server" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" android:layout_weight="1"/>
 <TextView android:layout_width="@dimen/_70sdp" android:layout_height="wrap_content"  android:text="@string/column_players" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" />
 <TextView android:layout_width="@dimen/_44sdp" android:layout_height="wrap_content"  android:text="@string/column_ping" android:textColor="@color/ui_text_faint" android:textSize="@dimen/_7ssp" android:gravity="end"/>
 <Space android:layout_width="@dimen/_36sdp" android:layout_height="@dimen/_1sdp"  />

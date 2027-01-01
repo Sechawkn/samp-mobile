@@ -4,37 +4,37 @@
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/nav_account" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_18ssp" />
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/acc_subtitle" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" />
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:layout_marginTop="@dimen/_10sdp">
-<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:padding="@dimen/_14sdp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:padding="@dimen/_14sdp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="@dimen/_8sdp">
 <ImageView android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp"  android:background="@drawable/rd_icon_tile" android:padding="@dimen/_8sdp" android:src="@drawable/ic_nav_account" android:tint="@color/launcher_accent" />
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/acc_premium" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_13ssp" android:layout_marginStart="@dimen/_10sdp"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_28sdp"  android:orientation="horizontal" android:gravity="center_vertical">
-<TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/acc_status" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content"  android:text="@string/acc_status" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/acc_unavailable" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_premium_status"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_28sdp"  android:orientation="horizontal" android:gravity="center_vertical">
-<TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/acc_expires" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content"  android:text="@string/acc_expires" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_premium_expires"/>
 </LinearLayout>
 <TextView android:layout_width="match_parent" android:layout_height="@dimen/_32sdp"  android:text="@string/acc_redeem" android:textStyle="bold" android:textColor="@color/launcher_on_accent" android:textSize="@dimen/_9ssp" android:id="@+id/acc_redeem" android:background="@drawable/launcher_btn_primary" android:tag="theme_accent_bg" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_marginTop="@dimen/_8sdp"/>
 </LinearLayout>
-<LinearLayout android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:padding="@dimen/_14sdp" android:layout_marginStart="@dimen/_8sdp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"  android:orientation="vertical" android:layout_weight="1" android:background="@drawable/launcher_card" android:padding="@dimen/_14sdp" android:layout_marginStart="@dimen/_8sdp">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="@dimen/_8sdp">
 <ImageView android:layout_width="@dimen/_34sdp" android:layout_height="@dimen/_34sdp"  android:background="@drawable/rd_icon_tile" android:padding="@dimen/_8sdp" android:src="@drawable/ic_person" android:tint="@color/launcher_accent" />
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:text="@string/acc_profile" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_13ssp" android:layout_marginStart="@dimen/_10sdp"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_28sdp"  android:orientation="horizontal" android:gravity="center_vertical">
-<TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/home_nickname" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content"  android:text="@string/home_nickname" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_nickname"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="@dimen/_28sdp"  android:orientation="horizontal" android:gravity="center_vertical">
-<TextView android:layout_width="@dimen/_0sdp" android:layout_height="wrap_content"  android:text="@string/acc_favorites" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
+<TextView android:layout_width="0dp" android:layout_height="wrap_content"  android:text="@string/acc_favorites" android:textColor="@color/launcher_text_dim" android:textSize="@dimen/_8ssp" android:layout_weight="1"/>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"  android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_favorite_count"/>
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"  android:orientation="horizontal" android:layout_marginTop="@dimen/_8sdp">
-<TextView android:layout_width="@dimen/_0sdp" android:layout_height="@dimen/_32sdp"  android:text="@string/acc_discord" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_discord" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_weight="1"/>
-<TextView android:layout_width="@dimen/_0sdp" android:layout_height="@dimen/_32sdp"  android:text="@string/acc_website" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_website" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp"/>
+<TextView android:layout_width="0dp" android:layout_height="@dimen/_32sdp"  android:text="@string/acc_discord" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_discord" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_weight="1"/>
+<TextView android:layout_width="0dp" android:layout_height="@dimen/_32sdp"  android:text="@string/acc_website" android:textStyle="bold" android:textColor="@color/launcher_text" android:textSize="@dimen/_9ssp" android:id="@+id/acc_website" android:background="@drawable/launcher_btn_outline" android:gravity="center" android:paddingHorizontal="@dimen/_12sdp" android:layout_weight="1" android:layout_marginStart="@dimen/_8sdp"/>
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>
